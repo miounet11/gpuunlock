@@ -20,6 +20,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 SITE_AVAIL="/etc/nginx/sites-available/gpuunlock.conf"
 SITE_ENABLED="/etc/nginx/sites-enabled/gpuunlock.conf"
 SNIPPET="/etc/nginx/snippets/gpuunlock-analytics.conf"
+FLEET_SNIPPET="/etc/nginx/snippets/gpuunlock-fleet.conf"
 LOGFORMAT="/etc/nginx/conf.d/gpu-unlock-logformat.conf"
 WEBROOT="/var/www/letsencrypt"
 CERT="/etc/letsencrypt/live/$HOSTNAME_SITE/fullchain.pem"
@@ -87,6 +88,21 @@ fi
 echo "==> installing the gpuunlock.com vhost"
 install_file "$HERE/nginx/gpuunlock-analytics.conf" "$SNIPPET"
 install_file "$HERE/nginx/logformat.conf" "$LOGFORMAT"
+
+# The fleet dashboard shares this vhost at /_fleet/ (there is no DNS record for a subdomain).
+#
+# The file is ALWAYS written, because the vhost includes it unconditionally and nginx has no
+# optional include: on a host without the dashboard an absent snippet makes `nginx -t` fail and
+# takes the whole site deploy down. Without the app the snippet is a 404 stub, so a URL that
+# looks like part of the site never answers 502.
+if [ -d /opt/fleet ]; then
+  install_file "$HERE/../fleet/nginx-snippet.conf" "$FLEET_SNIPPET"
+else
+  printf '%s\n' \
+    '# Placeholder: the fleet dashboard is not installed on this host.' \
+    'location /_fleet/ { return 404; }' > "$FLEET_SNIPPET"
+  chmod 0644 "$FLEET_SNIPPET"
+fi
 
 # Keep the previous file: `nginx -t` reading a broken config is fine, but a reload that
 # succeeded with a truncated server block is not, and the revert has to be ready in hand.

@@ -1,0 +1,18 @@
+# Copy to /opt/fleet/.env on the host, chmod 600, owned by root.
+#
+# The webhook is a credential: it goes here, never in the repo and never in ecosystem.config.cjs.
+# The name must be FLEET_WEBHOOK — that is what server.mjs reads. It also falls back to
+# NOTIFY_WEBHOOK / FEISHU_WEBHOOK_URL from the environment, so an existing alert channel works
+# without configuring a second bot.
+FLEET_WEBHOOK=
+
+# Public name the dashboard is reachable under (the board lives at /_fleet/ on this vhost).
+# Used in alert links. There is no separate subdomain: it would need its own DNS and certificate.
+FLEET_HOST=gpuunlock.com
+
+# How often the server rescans on its own, in milliseconds (default 300000 = 5 minutes).
+# Alerts fire from this scan, so it is also the detection latency.
+# FLEET_INTERVAL_MS=300000
+
+# Quiet period for a standing alert before it is pushed again (default 21600000 = 6 hours).
+# FLEET_ALERT_COOLDOWN_MS=21600000
