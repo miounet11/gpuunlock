@@ -9,7 +9,7 @@
 // Plus the log parsing, which is where a wrong regex silently reports zero instead of failing.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { parseLine, classifyBot, selectAlertsToPush } from "../../deploy/fleet/server.mjs";
 
@@ -140,9 +140,17 @@ test("the site deploy always writes the fleet snippet, so a host without the app
   // "anything is missing" branch that skips the install makes `nginx -t` fail on a clean
   // host, which rolls back the entire site deploy for an optional dashboard.
   const sh = read("../deploy/nginx-install.sh");
-  assert.match(sh, /if \[ -d \/opt\/fleet \]; then/, "presence of the app decides the content");
+  assert.match(sh, /if \[ -d \/opt\/fleet \] && \[ -f "\$FLEET_SRC" \]; then/, "presence decides the content");
   assert.match(sh, /else[\s\S]*?return 404;[\s\S]*?fi/, "absence must install a stub, not skip");
   assert.match(sh, /FLEET_SNIPPET"$/m, "the stub must land at the same path the vhost includes");
+
+  // The script runs from site/deploy/, so the repo-root fleet dir is ../../deploy/fleet.
+  // ../../fleet/../fleet would be right if the source sat under site/, and it does not.
+  assert.match(sh, /FLEET_SRC="\$HERE\/\.\.\/\.\.\/deploy\/fleet\/nginx-snippet\.conf"/);
+  assert.ok(
+    existsSync(new URL("../../deploy/fleet/nginx-snippet.conf", import.meta.url)),
+    "the path the script installs from must exist in the repo",
+  );
 
   // The config the vhost includes must parse without the app being present.
   assert.doesNotMatch(read("../../deploy/fleet/nginx-snippet.conf"), /__\w+__/);

@@ -95,8 +95,12 @@ install_file "$HERE/nginx/logformat.conf" "$LOGFORMAT"
 # optional include: on a host without the dashboard an absent snippet makes `nginx -t` fail and
 # takes the whole site deploy down. Without the app the snippet is a 404 stub, so a URL that
 # looks like part of the site never answers 502.
-if [ -d /opt/fleet ]; then
-  install_file "$HERE/../fleet/nginx-snippet.conf" "$FLEET_SNIPPET"
+#
+# The snippet lives at deploy/fleet/, not under site/: this script sits in site/deploy/, so the
+# repo root is two levels up. It is an optional tool, so a checkout without it must not fail.
+FLEET_SRC="$HERE/../../deploy/fleet/nginx-snippet.conf"
+if [ -d /opt/fleet ] && [ -f "$FLEET_SRC" ]; then
+  install_file "$FLEET_SRC" "$FLEET_SNIPPET"
 else
   printf '%s\n' \
     '# Placeholder: the fleet dashboard is not installed on this host.' \
