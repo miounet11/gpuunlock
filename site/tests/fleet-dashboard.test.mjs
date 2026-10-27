@@ -305,6 +305,17 @@ test("a rebuild is not publication: only paths never seen before count as new", 
   else process.env.FLEET_STATE_DIR = savedDir;
 });
 
+test("rotated logs are read, so yesterday is not always zero", () => {
+  // logrotate moves yesterday into access.log.1 and older days into .gz. Reading only the live
+  // file made yesterday 0 forever, which also disabled the no-crawl rule (it needs yesterday
+  // to have traffic) and left the 14-day chart with one bar.
+  const server = read("../../deploy/fleet/server.mjs");
+  assert.match(server, /function logCandidates/, "candidate discovery must exist");
+  assert.match(server, /\.\$\{i\}\.gz/, "compressed rotations must be included");
+  assert.match(server, /createGunzip/, "a .gz rotation must be decompressed");
+  assert.match(server, /for \(const path of paths\)/, "every candidate must be scanned");
+});
+
 test("a line in an unknown shape is skipped, not counted as a 200", () => {
   assert.equal(parseLine("garbage"), null);
   assert.equal(parseLine(""), null);

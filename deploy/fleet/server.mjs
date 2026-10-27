@@ -22,6 +22,7 @@
  */
 import { createServer } from "node:http";
 import { createReadStream, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { createGunzip } from "node:zlib";
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -229,21 +230,53 @@ const dayOf = (iso) => (iso && iso.length >= 10 ? iso.slice(0, 10) : null);
  * polled by a browser. Lines are counted, not stored — nothing here holds per-request state
  * beyond the counters returned.
  */
+/**
+ * The log plus its rotated companions, newest first.
+ *
+ * logrotate moves yesterday's traffic into `access.log.1` and then `.2.gz`, so reading only the
+ * live file made "yesterday" permanently zero. That is not cosmetic: the no-crawl rule needs
+ * yesterday to be non-zero before it can fire, so the rule could never fire, and the 14-day
+ * chart had a single bar.
+ */
+function logCandidates(file) {
+  const base = `${LOG_DIR}/${file}`;
+  const out = [];
+  if (existsSync(base)) out.push(base);
+  for (let i = 1; i <= DAYS + 1; i++) {
+    for (const suffix of [`.${i}`, `.${i}.gz`]) {
+      const p = base + suffix;
+      if (existsSync(p)) {
+        out.push(p);
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+/** Lines of a log, transparently decompressing the rotated .gz files. */
+async function* linesOf(path) {
+  const raw = createReadStream(path);
+  const stream = (path.endsWith(".gz") ? raw.pipe(createGunzip()) : raw).setEncoding("utf8");
+  let carry = "";
+  for await (const chunk of stream) {
+    const lines = (carry + chunk).split("\n");
+    carry = lines.pop() ?? "";
+    for (const line of lines) yield line;
+  }
+  if (carry) yield carry;
+}
+
 async function scanLog(file, hostFilter) {
-  const path = `${LOG_DIR}/${file}`;
-  if (!existsSync(path)) return { present: false, path, days: {}, bots: {}, total: 0 };
+  const paths = logCandidates(file);
+  if (!paths.length) return { present: false, path: `${LOG_DIR}/${file}`, days: {}, bots: {}, total: 0 };
 
   const days = {};
   const bots = {};
   let total = 0;
 
-  const stream = createReadStream(path, { encoding: "utf8" });
-  let carry = "";
-  for await (const chunk of stream) {
-    const text = carry + chunk;
-    const lines = text.split("\n");
-    carry = lines.pop() ?? "";
-    for (const line of lines) {
+  for (const path of paths) {
+    for await (const line of linesOf(path)) {
       if (!line) continue;
       if (hostFilter && !hostFilter.test(line)) continue;
       const rec = parseLine(line);
@@ -258,16 +291,12 @@ async function scanLog(file, hostFilter) {
       else if (rec.status < 500) d.s4xx++;
       else d.s5xx++;
       const bot = classifyBot(rec.ua);
-      if (bot) {
-        const b = (bots[day] ||= {});
-        b[bot.name] = (b[bot.name] || 0) + 1;
-      } else {
-        const b = (bots[day] ||= {});
-        b._human = (b._human || 0) + 1;
-      }
+      const b = (bots[day] ||= {});
+      if (bot) b[bot.name] = (b[bot.name] || 0) + 1;
+      else b._human = (b._human || 0) + 1;
     }
   }
-  return { present: true, path, days, bots, total };
+  return { present: true, path: `${LOG_DIR}/${file}`, days, bots, total };
 }
 
 /** Merge several logs of one site by day. */
