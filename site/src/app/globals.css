@@ -40,6 +40,23 @@
   --radius-sm: 6px;
   --radius: 12px;
   --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Type scale. The site reads as a reference document, so the steps are named by
+     role rather than by index: a display headline, a section head, and body copy.
+     Sizes are fluid because the same headings appear in a 360px column and a
+     1120px one. */
+  --text-display: clamp(2.35rem, 5.2vw, 4.1rem);
+  --text-h2: clamp(1.45rem, 2.4vw, 1.95rem);
+  --text-h3: 1.12rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-kicker: 0.72rem;
+
+  /* Vertical rhythm. Sections sit far enough apart to read as chapters, which is
+     what makes a long reference page scannable. */
+  --section-gap: 4.25rem;
+  --section-gap-lg: 5.5rem;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -161,7 +178,55 @@ hr {
 }
 
 .page {
-  padding-block: 2.5rem 5rem;
+  padding-block: 3rem 6rem;
+}
+
+/* Hero: the opening of a page. A soft radial wash pulls the eye to the headline
+   without tinting the whole page, which keeps long-form text on flat ground. */
+.hero {
+  position: relative;
+  padding-block: 1.5rem 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -2rem auto -2rem;
+  height: 22rem;
+  background: radial-gradient(
+    60% 100% at 50% 0%,
+    var(--accent-soft) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero .lead {
+  margin-bottom: 0;
+}
+
+/* Hero action row: primary call to action first, secondary as a quiet outline. */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+/* A page-level section wrapper, so a page can group its h2 blocks without
+   repeating margin rules inline. */
+.section {
+  margin-top: var(--section-gap);
+}
+
+.section > h2:first-child {
+  margin-top: 0;
+}
+
+.section-lg {
+  margin-top: var(--section-gap-lg);
 }
 
 .stack > * + * {
@@ -200,25 +265,48 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  margin: 0 0 1rem;
-  font-weight: 750;
+  font-size: var(--text-display);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.9rem;
+  font-weight: 780;
 }
 
 h2 {
-  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  margin: 3rem 0 0.85rem;
-  font-weight: 680;
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  margin: var(--section-gap) 0 0.9rem;
+  font-weight: 700;
+}
+
+/* The rule above every section head: it draws the eye down a long page and makes
+   the chapters legible when someone scrolls quickly. Suppressed inside cards, steps
+   and the footer, where an h2 is a block label rather than a chapter. */
+h2::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  opacity: 0.55;
+  margin-bottom: 1rem;
+}
+
+.card h2::before,
+.card h3::before,
+.step h2::before,
+.site-footer h2::before,
+.site-footer h3::before {
+  display: none;
 }
 
 h3 {
-  font-size: 1.1rem;
-  margin: 1.75rem 0 0.5rem;
-  font-weight: 650;
+  font-size: var(--text-h3);
+  margin: 2rem 0 0.55rem;
+  font-weight: 680;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -227,30 +315,37 @@ p {
 }
 
 .lead {
-  font-size: 1.15rem;
+  font-size: clamp(1.1rem, 1.45vw, 1.3rem);
   color: var(--muted);
-  max-width: var(--measure);
-  line-height: 1.6;
+  max-width: 60ch;
+  line-height: 1.62;
+  letter-spacing: -0.005em;
 }
 
 .page-intro {
   color: var(--muted);
-  max-width: var(--measure);
-  font-size: 1.05rem;
+  max-width: 62ch;
+  font-size: 1.06rem;
+  line-height: 1.6;
 }
 
 .meta {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-small);
 }
 
 .eyebrow {
-  font-size: 0.75rem;
+  font-size: var(--text-kicker);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.85rem;
+}
+
+/* A muted variant for kickers that label without accenting, e.g. above a table. */
+.eyebrow-quiet {
+  color: var(--faint);
 }
 
 .mono {
@@ -344,8 +439,8 @@ li {
 }
 
 .nav-link {
-  padding: 0.4rem 0.65rem;
-  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.75rem;
+  border-radius: var(--radius-pill);
   color: var(--muted);
   white-space: nowrap;
   transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
@@ -377,7 +472,7 @@ li {
   height: 34px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--muted);
   cursor: pointer;
@@ -403,17 +498,19 @@ li {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.55rem 0.95rem;
-  border-radius: var(--radius-sm);
+  padding: 0.62rem 1.15rem;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 0.92rem;
+  font-size: var(--text-small);
   font-weight: 600;
+  letter-spacing: -0.005em;
   cursor: pointer;
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease),
-    color var(--dur) var(--ease), transform var(--dur) var(--ease);
+    color var(--dur) var(--ease), transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 .btn:hover {
   background: var(--surface-2);
@@ -422,14 +519,20 @@ li {
 .btn:active {
   transform: translateY(1px);
 }
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
   color: #06110a;
+  box-shadow: 0 6px 20px -8px var(--accent-glow);
 }
 .btn-primary:hover {
   background: var(--accent);
   filter: brightness(1.08);
+  box-shadow: 0 8px 26px -8px var(--accent-glow);
 }
 .btn-ghost {
   background: transparent;
@@ -441,8 +544,8 @@ li {
   color: var(--text-strong);
 }
 .btn-sm {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.82rem;
+  padding: 0.34rem 0.72rem;
+  font-size: 0.8rem;
 }
 
 .badge {
@@ -465,6 +568,16 @@ li {
   color: var(--text);
   border-color: var(--border-strong);
 }
+
+/* "Transcribed" is a provenance claim, not a status, and it shares its class with
+   the untested chips on the home list. Giving `.reported` a warm tone would have
+   recoloured those chips too, so the provenance mark gets its own class and its
+   own tone: warm, quiet, legible next to measured rows. */
+.badge.source {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+  background: var(--warn-soft);
+}
 .badge.partial {
   color: var(--warn);
   border-color: color-mix(in srgb, var(--warn) 45%, transparent);
@@ -484,10 +597,11 @@ li {
 --------------------------------------------------------------------------- */
 
 .card {
-  background: var(--surface);
+  position: relative;
+  background: linear-gradient(180deg, var(--surface), var(--bg-elevated));
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.45rem;
 }
 
 .card-link {
@@ -511,19 +625,33 @@ li {
 }
 
 .stat-card {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, var(--surface), var(--bg-elevated));
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
 }
+
+/* A hairline of accent across the top edge marks a number as measured, and it is
+   the only chrome these tiles get; the value itself must stay the loudest thing. */
+.stat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent 65%);
+  opacity: 0.5;
+}
+
 .stat-card .v {
   display: block;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  font-weight: 750;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 780;
+  letter-spacing: -0.04em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+  line-height: 1;
 }
 .stat-card .k {
   display: block;
@@ -538,6 +666,26 @@ li {
   color: var(--muted);
   margin-top: 0.3rem;
   line-height: 1.5;
+}
+
+/* The home page builds its tiles as `.card > .stat`; the stat-card rules above apply
+   to the dedicated grid elsewhere. Both need the same number treatment, or the same
+   figure reads at two different sizes depending on which page it appears on. */
+.stat .v {
+  display: block;
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 780;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.stat .k {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 0.35rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -562,7 +710,7 @@ table {
 th,
 td {
   text-align: left;
-  padding: 0.6rem 0.8rem;
+  padding: 0.72rem 0.95rem;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
   white-space: nowrap;
@@ -575,13 +723,14 @@ tbody tr:last-child td {
 th {
   color: var(--muted);
   font-weight: 650;
-  font-size: 0.75rem;
+  font-size: var(--text-kicker);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   background: var(--bg-elevated);
   position: sticky;
   top: 0;
   z-index: 1;
+  border-bottom-color: var(--border-strong);
 }
 
 tbody tr {
@@ -594,6 +743,56 @@ tbody tr:hover {
 td.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* The gain column is the page's whole point, so it carries the accent. The table
+   wraps it in <strong>; the raw stock/unlocked columns stay quiet beside it. */
+td.num strong {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Key–value tables (card facts, PCI ID details). A row header here is a label, not
+   a column head, so it must not inherit the uppercase treatment above; it reads as
+   quiet text on the left with the value carrying the weight. */
+.facts {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  margin: 1.15rem 0 1.5rem;
+}
+.facts th,
+.facts td {
+  padding: 0.78rem 1.15rem;
+  white-space: normal;
+}
+.facts th {
+  width: 40%;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: var(--text-small);
+  text-transform: none;
+  letter-spacing: 0;
+  background: transparent;
+  position: static;
+  border-bottom: 1px solid var(--border);
+}
+.facts td {
+  color: var(--text-strong);
+  font-size: var(--text-small);
+  font-weight: 550;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.facts tr:last-child th,
+.facts tr:last-child td {
+  border-bottom: 0;
+}
+.facts tr:hover th,
+.facts tr:hover td {
+  background: var(--surface-2);
 }
 
 .sort-btn {
@@ -624,7 +823,9 @@ td.num {
 
 .gain-positive {
   color: var(--accent);
-  font-weight: 650;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
 }
 .gain-flat {
   color: var(--faint);
@@ -653,7 +854,7 @@ td.num {
 }
 .search-field svg {
   position: absolute;
-  left: 0.65rem;
+  left: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
   color: var(--faint);
@@ -664,17 +865,21 @@ input[type="search"],
 input[type="text"],
 select {
   width: 100%;
-  padding: 0.5rem 0.7rem;
-  border-radius: var(--radius-sm);
+  padding: 0.56rem 0.95rem;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
   font: inherit;
-  font-size: 0.9rem;
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  font-size: var(--text-small);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+    background var(--dur) var(--ease);
 }
 input[type="search"] {
-  padding-left: 2.1rem;
+  padding-left: 2.35rem;
+}
+input::placeholder {
+  color: var(--faint);
 }
 input[type="search"]::-webkit-search-cancel-button {
   cursor: pointer;
@@ -907,6 +1112,49 @@ pre:hover .copy-btn,
   color: var(--faint);
 }
 
+/* Interior pages share one head shape: breadcrumb, title, standfirst, then a row of
+   figures. It is deliberately quieter than the home hero — a reader arriving from
+   search already knows what page they asked for, so the title anchors rather than
+   performs. */
+.page-head {
+  position: relative;
+  padding-bottom: 0.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.page-head h1 {
+  margin-bottom: 0.7rem;
+}
+
+.page-head .page-intro {
+  margin-bottom: 0;
+}
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 2.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.stat-row .stat {
+  min-width: 0;
+}
+
+.stat-row .stat .v {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.03em;
+}
+
+.stat-row .stat .k {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 0.3rem;
+}
+
 .lang-switch {
   display: flex;
   gap: 0.15rem;
@@ -940,9 +1188,9 @@ pre:hover .copy-btn,
 
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 2.5rem 0;
+  padding: 3.25rem 0 2.5rem;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--text-small);
   background: var(--bg-elevated);
 }
 .site-footer .inner {
@@ -952,22 +1200,27 @@ pre:hover .copy-btn,
 }
 .site-footer a {
   color: var(--muted);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
 }
 .site-footer a:hover {
-  color: var(--text);
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .footer-grid {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  margin-bottom: 1.5rem;
+  gap: 2rem 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-bottom: 2.25rem;
 }
 .footer-grid h3 {
-  font-size: 0.78rem;
+  font-size: var(--text-kicker);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--faint);
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.7rem;
+  font-weight: 650;
 }
 .footer-grid ul {
   list-style: none;
@@ -975,7 +1228,19 @@ pre:hover .copy-btn,
   margin: 0;
 }
 .footer-grid li {
-  margin: 0.3rem 0;
+  margin: 0.45rem 0;
+  line-height: 1.5;
+}
+
+/* The legal line closes the footer: a hairline above it keeps the licence note
+   visually separate from the link columns instead of trailing off as more text. */
+.site-footer .inner > .meta {
+  margin: 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  max-width: 78ch;
 }
 
 /* ---------------------------------------------------------------------------

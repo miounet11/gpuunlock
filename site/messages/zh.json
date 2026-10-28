@@ -27,7 +27,11 @@
     "footerFriend_stratat": "在自有 NVIDIA GPU 上算推理的经济账",
     "footerFriend_cleanyourtv": "安静的 Android TV 桌面，没有广告与推荐流",
     "footerFriend_jevcode": "clavue-jev 的概念、API 与生态笔记",
-    "footerFriend_androidadcleaner": "用 adb 关掉厂商广告，无需 root"
+    "footerFriend_androidadcleaner": "用 adb 关掉厂商广告，无需 root",
+    "deviceIds": "设备 ID",
+    "compares": "对比",
+    "bestFor": "按负载选卡",
+    "howWeMeasure": "我们如何测量"
   },
   "home": {
     "title": "GPU Unlock — 支持的 NVIDIA 显卡、实测提速与安装步骤",
@@ -36,8 +40,8 @@
     "lead": "三个上游内核模块让消费级 GeForce 显卡达到 NVIDIA 保留给其他产品的张量吞吐。本站收集它们支持什么、同一张卡在解锁前后的实测结果，以及会出什么问题。",
     "statIds": "个 PCI ID 被接受",
     "statIdsNote": "覆盖合并版 Ampere/Ada 模块的 AD102、GA102、GA103、GA104、GA106，以及独立 Turing 模块的 TU102、TU104、TU106。「被接受」不等于「已验证」。",
-    "statMeasured": "张卡有公开的同卡实测",
-    "statMeasuredNote": "RTX 4090、RTX 4070 Ti SUPER 与 RTX 2080 Ti。其余依据用户报告，或根本没有报告。",
+    "statMeasured": "张卡有同卡数字",
+    "statMeasuredNote": "RTX 4090 与 RTX 4070 Ti SUPER 由本项目实测。RTX 2080 Ti 的数据转述自上游项目公布的表格，并非在此重新运行。其余依据用户报告，或根本没有报告。",
     "statGain": "峰值张量提升",
     "statGainNote": "RTX 4090 的 f16/f32 与 bf16/f32。FP32 与 INT8 本来就没有被限速，不会变化。",
     "whatTitle": "解锁做了什么",
@@ -45,7 +49,7 @@
     "whatWarnTitle": "硬件风险真实存在且有据可查",
     "whatWarnBody": "解锁会写入速率选择寄存器，并在驱动加载前执行 FLR。请保留一个未修改的官方启动项；在做任何持久化之前先验证一次冷启动；AD103 路径属于实验性，仅在单张卡上验证过。",
     "benchTitle": "同卡实测",
-    "benchBody": "下表每一行都是同一张卡、同一份程序在解锁前后的对比。本来就满速的模式在此省略，完整数据见性能实测页。",
+    "benchBody": "下表每一行都是同一张卡、同一份程序在解锁前后的对比。本来就满速的模式在此省略，完整数据见性能实测页。RTX 2080 Ti 的行转述自上游表格，并非本项目实测。",
     "colCard": "显卡",
     "colMode": "模式",
     "colStock": "解锁前",
@@ -70,7 +74,8 @@
     "chartStock": "原厂 = 1.00×",
     "chartPeak": "峰值",
     "faqExpand": "全部展开",
-    "faqCollapse": "全部收起"
+    "faqCollapse": "全部收起",
+    "chartTranscribed": "转述"
   },
   "gpus": {
     "title": "支持的 NVIDIA 显卡",
@@ -131,6 +136,12 @@
     "statusTitle": "状态与说明",
     "benchTitle": "实测吞吐",
     "benchMeta": "{sms} 个 SM · 驱动 {driver}",
+    "benchPower": "{power} W 功耗上限",
+    "benchNoPower": "功耗上限未记录",
+    "benchIters": "{iters} 次迭代",
+    "provFirstParty": "本项目硬件实测",
+    "provTranscribed": "转述自上游表格",
+    "provNote": "以下数字转述自上游项目公布的表格，并非在本项目硬件上重新测量。引用时请视作该项目的测量结果。",
     "colMode": "模式",
     "colStock": "解锁前",
     "colUnlocked": "解锁后",
@@ -203,7 +214,7 @@
     "tableTitle": "全部数据行，可筛选",
     "runsTitle": "这些数据来自哪里",
     "statRows": "行数据",
-    "statCards": "张实测显卡",
+    "statCards": "有数据的显卡",
     "statPeak": "最高增益",
     "statFlat": "未变化的行",
     "modes": {
@@ -219,7 +230,7 @@
       "colGain": "增益",
       "colCard": "显卡",
       "tableTitle": "该模式下所有实测显卡",
-      "tableNote": "同一张卡、同一驱动、同一二进制，唯一变量是是否解锁。",
+      "tableNote": "同一张卡、同一驱动、同一二进制，唯一变量是是否解锁。标注为「转述」的行并非在此运行，而是抄录自上游项目公布的表格，不构成本项目的复现。",
       "coverageTitle": "覆盖范围",
       "coverageBody": "表中只出现有同卡实测的显卡。未出现在表里的卡表示这条路径尚未测过，不等于测失败。",
       "otherModes": "其他已实测模式",
@@ -264,10 +275,13 @@
         "body": "与上面发射率行是不同测量：Turing 上真实 cuBLAS GEMM，四个 M.N.K 尺寸。其 1.36–1.64× 不可与 Ada 的发射率数字混算。"
       },
       "ceilingTitle": "与规格峰值的距离",
-      "ceilingRow": "{card}：实测 {value} {unit}，规格峰值为 {ceiling} {unit}，达到 {pct}%。"
+      "ceilingRow": "{card}：{value} {unit}，规格峰值为 {ceiling} {unit}，达到 {pct}%。",
+      "provTranscribed": "转述",
+      "transcribedSuffix": "（转述，非本项目实测）"
     },
     "modesTitle": "按计算路径分组的跑分",
-    "modesBody": "每张卡都在多条指令路径上做过测量，而解锁只让其中一部分变化。按「实际测的是什么」把数据行分组，可以避免把某一条融合乘加路径上的 2.0× 误读成所有路径都 2.0×。"
+    "modesBody": "每张卡都在多条指令路径上做过测量，而解锁只让其中一部分变化。按「实际测的是什么」把数据行分组，可以避免把某一条融合乘加路径上的 2.0× 误读成所有路径都 2.0×。",
+    "provNote": "RTX 2080 Ti 是例外：它的四行数据转述自上游项目公布的表格，并非本项目实测。表中其余数据均由本项目运行得到。"
   },
   "install": {
     "title": "安装 GPU Unlock",
@@ -336,5 +350,124 @@
     "licenseTitle": "许可证",
     "repoLink": "GitHub 上的 impacifist/Windows-GPU-UNLOCK",
     "faqLink": "常见问题"
+  },
+  "geo": {
+    "id": {
+      "metaTitle": "PCI ID {id} — {chip} {module} 支持情况",
+      "metaDescription": "芯片 {chip} 上的 PCI 设备 ID {id}：状态 {status}。{cardLine}",
+      "title": "PCI ID {id}",
+      "intro": "这个设备 ID 属于 {chip} 芯片，属于 {family} 代。",
+      "moduleSentence": "它被 {module} 接受。",
+      "cardKnown": "这里把这块卡描述为 {card}。",
+      "cardUnknown": "这个 ID 没有对应的卡片页面。模块接受它，但没有人写过这块卡。",
+      "factsTitle": "速览",
+      "factChip": "芯片",
+      "factVendor": "厂商",
+      "factModule": "解锁模块",
+      "factStatus": "状态",
+      "factFamily": "代际",
+      "factCard": "卡片页面",
+      "seeCard": "打开卡片页面",
+      "seeAll": "全部接受的 PCI ID",
+      "relatedTitle": "同一芯片上的相关设备 ID",
+      "status": {
+        "measured": "已实测",
+        "reported": "已报告",
+        "partial": "部分生效",
+        "untested": "未测试",
+        "unsupported": "不支持"
+      },
+      "metaNoCard": "没有卡片页面"
+    },
+    "compare": {
+      "metaTitle": "{a} 与 {b} — 解锁支持对比",
+      "metaDescription": "{a} 与 {b}：各自用哪个解锁模块、测了什么、哪块卡公布了数字。",
+      "title": "{a} 与 {b}",
+      "intro": "两块卡都被 {module} 接受。",
+      "differentModule": "两块卡使用不同的解锁模块：{aModule} 和 {bModule}。",
+      "verdictBoth": "两块卡都公布了同卡解锁前后实测。",
+      "verdictOne": "只有 {name} 公布了同卡实测。",
+      "verdictNone": "两块卡都没有公布同卡实测。",
+      "factsTitle": "逐项对比",
+      "colCard": "显卡",
+      "colChip": "芯片",
+      "colStatus": "状态",
+      "colGain": "最高同卡增益",
+      "noGain": "未公布",
+      "relatedTitle": "其他对比",
+      "methodNote": "增益是同一张卡、同一份程序下解锁前后对比。缺数字不等于 0。"
+    },
+    "best": {
+      "metaTitle": "{title} — GPU Unlock",
+      "metaDescription": "{description}",
+      "title": "{title}",
+      "intro": "{intro}",
+      "tableTitle": "按同卡增益排序",
+      "colCard": "显卡",
+      "colChip": "芯片",
+      "colGain": "增益",
+      "colModes": "有变化的路径",
+      "colStatus": "状态",
+      "methodNote": "按已公布的同卡数字排序。转述行用同样的算法参与排名，但不代表本项目复现；没有数字的卡列在最后，而不是记为 0。",
+      "relatedTitle": "其他使用场景",
+      "notPublished": "无已公布数字",
+      "provTranscribed": "转述",
+      "provNote": "标注为「转述」的行来自上游项目公布的表格，并非本项目实测。它们用同样的算法参与排名，但不代表本项目复现了该结果。"
+    },
+    "method": {
+      "metaTitle": "我们如何测量 — GPU Unlock",
+      "metaDescription": "测试装置、使用的显卡、同卡前后对比一行代表什么、我们拒绝公布什么，以及已知局限。",
+      "title": "我们如何测量",
+      "intro": "本站的每个数字都对应仓库里某一行数据。本页说明是哪个文件、哪套装置，以及这个数字没有覆盖什么。",
+      "sectionHarness": "两套测试装置",
+      "sectionStatus": "各状态的含义",
+      "sectionRefused": "我们拒绝公布的内容",
+      "sectionLimits": "已知局限",
+      "colCard": "显卡",
+      "colChip": "芯片",
+      "colConfig": "运行配置",
+      "colProvenance": "数据来源",
+      "colEvidence": "证据文件",
+      "provFirstParty": "本项目实测",
+      "provTranscribed": "转述",
+      "provExplain": "标为「转述」的运行，是从上游项目公布的表格抄录而来，并非在本项目硬件上测量。它的证据强度低于本项目实测：仓库里没有原始日志，只有这份抄录。这类行在站内任何位置出现时，都会标注为转述。"
+    },
+    "ids": {
+      "title": "NVIDIA PCI 设备 ID",
+      "metaTitle": "{count} 个已支持的 NVIDIA 设备 ID — GPU Unlock",
+      "metaDescription": "解锁模块接受的全部 PCI 设备 ID，按芯片分组：共 {count} 个，并标明哪些已有卡片详情页。",
+      "intro": "下面每个 ID 都是模块可匹配的设备，共 {count} 个。按芯片分组，因为芯片才决定用哪个模块。",
+      "statIds": "已接受 ID",
+      "statWithCard": "有详情页",
+      "statChips": "芯片",
+      "installLink": "编译与安装",
+      "backLink": "全部显卡",
+      "status": {
+        "measured": "已实测",
+        "reported": "已报告",
+        "partial": "部分生效",
+        "untested": "未测试",
+        "unsupported": "不支持"
+      }
+    },
+    "compares": {
+      "title": "显卡对比",
+      "metaTitle": "{count} 组解锁对比 — GPU Unlock",
+      "metaDescription": "{count} 组同代显卡两两对比：实测解锁支持、已公布的增益，以及哪些卡根本没有数据。",
+      "intro": "对比只在同一代内配对，两半来自同一套测试环境，共 {count} 组。",
+      "noGain": "未公布",
+      "methodNote": "1.00× 表示实测过且没有变化；“未公布”表示没人测过。两者含义完全不同。"
+    },
+    "bests": {
+      "title": "按负载选卡",
+      "metaTitle": "各类负载该选哪张 NVIDIA 卡 — GPU Unlock",
+      "metaDescription": "哪些 NVIDIA 卡在 GPU Unlock 下张量吞吐翻倍，按已发布的同卡实测排名；哪些路径从来没有变化。",
+      "intro": "共 {count} 页，每页对应一个真实会被输入的问题。实测组按已发布的数字排名；世代组列出某一代的卡，并在没有实测时直接说明。",
+      "groupMeasured": "按实测增益排名",
+      "groupBoards": "按世代列出",
+      "ratedCount": "{count} 项有排名",
+      "unmeasuredCount": "{count} 项未实测",
+      "noRated": "这里没有实测数据"
+    }
   }
 }

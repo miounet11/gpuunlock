@@ -66,8 +66,10 @@ export default async function Windows({ params }: { params: Promise<{ locale: st
         <span className="sep">/</span>
         <span aria-current="page">{t("title")}</span>
       </nav>
+      <header className="page-head">
       <h1>{t("h1")}</h1>
       <p className="page-intro">{t("lead")}</p>
+      </header>
 
       <div className="callout">
         <p>

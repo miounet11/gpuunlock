@@ -3,7 +3,7 @@
 //
 //   RTX 4090    docs/evidence/rtx4090/{baseline,unlocked-20000,unlocked-40000}.txt
 //   RTX 4070 Ti SUPER  docs/evidence/ada2705/tensor-modes-comparison.json
-//   RTX 2080 Ti  nlzy/turing-unlock README, cuBLAS FP16-with-FP32-accumulate table
+//   RTX 2080 Ti  docs/evidence/turing2080ti/rows.tsv — transcribed from nlzy/turing-unlock
 
 /**
  * Which program produced the number. This is not cosmetic: the MMA-loop rows are the
@@ -55,6 +55,17 @@ export interface BenchRun {
   driver: string;
   powerLimitW: number | null;
   source: string;
+  /**
+   * Path under `docs/evidence/` whose files contain these rows. It lives in the data
+   * because the method page promises every number is a line of a repo file: that promise
+   * is only checkable if each run names its file, and `tests/evidence-chain.test.mjs`
+   * checks it. An external `source` URL alone is not enough — it can 404 or change.
+   */
+  evidence: string;
+  /** True when the rows are transcribed from an upstream table rather than produced by
+   *  this repository's own hardware run. Stated in the data so the distinction survives
+   *  into every page that renders the run. */
+  transcribed: boolean;
   rows: BenchRow[];
 }
 
@@ -66,7 +77,9 @@ export const BENCH_RUNS: BenchRun[] = [
     sms: 128,
     driver: "unrecorded in the evidence file",
     powerLimitW: 450,
-    source: "https://github.com/JustAResearcher/gpu-unlock-ada/tree/main/docs/evidence/rtx4090",
+    source: "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/docs/evidence/rtx4090/README.md",
+    evidence: "rtx4090",
+    transcribed: false,
     rows: [
       // FP16 tensor rate: 330.3 TFLOP/s is the Ada whitepaper's dense figure for this
       // chip at 128 SMs and 2.52 GHz, i.e. 1024 FLOP/cycle/SM. Measured values sit at or
@@ -94,7 +107,9 @@ export const BENCH_RUNS: BenchRun[] = [
     sms: 66,
     driver: "580.178.04",
     powerLimitW: 240,
-    source: "https://github.com/JustAResearcher/gpu-unlock-ada/tree/main/docs/evidence/ada2705",
+    source: "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/docs/evidence/ada2705/README.md",
+    evidence: "ada2705",
+    transcribed: false,
     rows: [
       // 1024 FLOP/cycle/SM (the whitepaper's own 330.3 ÷ 128 ÷ 2.52 GHz) × 66 SMs ×
       // 2.82 GHz = 190.6 TFLOP/s. Two independent facts support this divisor: this card's
@@ -122,13 +137,16 @@ export const BENCH_RUNS: BenchRun[] = [
     sms: 68,
     driver: "575.51.03",
     powerLimitW: 250,
-    source: "https://github.com/nlzy/turing-unlock",
+    source: "https://github.com/nlzy/turing-unlock#performance",
+    evidence: "turing2080ti",
+    transcribed: true,
     rows: [
       // The ceiling these four rows already quote as a percentage. It derives exactly:
       // 68 SMs × 512 FLOP/cycle/SM (Turing tensor core, FP16 in / FP32 accumulate) ×
       // 1.635 GHz = 56.92 TFLOP/s. Every percentage in the notes below reproduces from
-      // this divisor to one decimal, which is why it is trusted despite the number
-      // itself living only in the upstream README rather than a file in this repo.
+      // this divisor to one decimal, which is why it is trusted. These rows are a
+      // transcription of an upstream table, not this repo's own hardware run — see
+      // docs/evidence/turing2080ti/README.md, which states that limit explicitly.
       // Unlocked values above 100% are real: the ceiling is the stock spec, and that is
       // the finding, so it is shown rather than trimmed.
       { card: "RTX 2080 Ti", cardSlug: "rtx-2080-ti", pciId: "10de:1e07", mode: "f16/f32", unit: "TFLOP/s", stock: 50.3, unlocked: 68.3, ratio: 1.36, iters: 1024, ceiling: 56.9, ceilingKind: "derived", ceilingBasis: "68 SMs × 512 FLOP/cycle/SM × 1.635 GHz = 56.92 TFLOP/s (Turing FP16→FP32 tensor rate)", note: "M.N.K 1024: 88.4% to 120.0% of the 56.9 TFLOP/s peak" },

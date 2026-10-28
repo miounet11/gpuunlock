@@ -25,10 +25,14 @@ export interface BenchLabels {
   emptyBody: string;
   clear: string;
   sortLabel: string;
+  /** Qualifier for a row whose run was copied from an upstream table. Without it the
+   *  explorer's 14-row matrix is the one place the copied rows look like measurements. */
+  transcribed: string;
 }
 
 export interface BenchTableRow extends BenchRow {
   slug: string;
+  transcribed?: boolean;
 }
 
 /**
@@ -175,6 +179,12 @@ export function BenchExplorer({ rows, labels }: { rows: BenchTableRow[]; labels:
                 <tr key={`${r.slug}-${r.mode}-${r.iters}-${i}`}>
                   <td>
                     <Link href={`/gpus/${r.slug}`}>{r.card}</Link>
+                    {r.transcribed && (
+                      <>
+                        {" "}
+                        <span className="badge source">{labels.transcribed}</span>
+                      </>
+                    )}
                   </td>
                   <td>
                     <span className="mono">{r.mode}</span>

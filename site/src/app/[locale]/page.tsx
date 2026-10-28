@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { DEVICES, acceptedCount } from "@/data/devices";
 import { BENCH_RUNS } from "@/data/benchmarks";
+import { isTranscribed } from "@/data/intents";
 import { GainChart } from "@/components/gain-chart";
 import { jsonLdGraph, organizationLd, pageLd, websiteLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
@@ -30,7 +31,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const HEADLINE_GAINS = BENCH_RUNS.flatMap((run) =>
   run.rows
     .filter((r) => r.ratio > 1.1)
-    .map((r) => ({ label: r.mode, sub: `${r.card} · ${r.unit}`, ratio: r.ratio })),
+    .map((r) => ({
+      label: r.mode,
+      sub: `${r.card} · ${r.unit}`,
+      ratio: r.ratio,
+      transcribed: run.transcribed,
+    })),
 );
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -63,8 +69,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         }}
       />
 
-      <h1>{t("h1")}</h1>
-      <p className="lead">{t("lead")}</p>
+      <header className="hero">
+        <h1>{t("h1")}</h1>
+        <p className="lead">{t("lead")}</p>
+        <div className="hero-actions">
+          <Link className="btn btn-primary" href="/gpus">
+            {t("startStep1")}
+          </Link>
+          <Link className="btn" href="/benchmarks">
+            {t("startStep2")}
+          </Link>
+        </div>
+      </header>
 
       <div className="grid" style={{ marginTop: "2rem" }}>
         <div className="card">
@@ -90,6 +106,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </div>
 
+      <section className="section">
       <h2>{t("whatTitle")}</h2>
       <p>{t("whatBody")}</p>
       <div className="callout">
@@ -98,7 +115,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </p>
         <p>{t("whatWarnBody")}</p>
       </div>
+      </section>
 
+      <section className="section">
       <h2>{t("chartTitle")}</h2>
       <p>{t("benchBody")}</p>
       {/* Only the paths the override actually moves. A 1.00× row rendered as a full bar
@@ -109,12 +128,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           stock: t("chartStock"),
           peak: t("chartPeak"),
           caption: t("chartCaption"),
+          transcribed: t("chartTranscribed"),
         }}
       />
       <p className="meta">
         <Link href="/benchmarks">{t("seeAllBench")}</Link>
       </p>
+      </section>
 
+      <section className="section">
       <h2>{t("cardsTitle")}</h2>
       <p>{t("cardsBody")}</p>
       <ul className="gpu-list">
@@ -129,6 +151,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <span className="meta">
                 +{d.gainMin}
                 {d.gainMax && d.gainMax !== d.gainMin ? `–${d.gainMax}` : ""}%
+                {/* This group is "cards with a same-card figure", and the chart above each
+                    such bar already carries the qualifier. The list repeats the same numbers
+                    without it, which made the chart and the list disagree. */}
+                {isTranscribed(d.slug) && ` · ${t("chartTranscribed")}`}
               </span>
             ) : null}
           </li>
@@ -146,7 +172,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <p className="meta">
         <Link href="/gpus">{t("cardCount", { count: DEVICES.length })}</Link>
       </p>
+      </section>
 
+      <section className="section">
       <h2>{t("startTitle")}</h2>
       <ol>
         <li>
@@ -161,7 +189,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </a>
         </li>
       </ol>
+      </section>
 
+      <section className="section">
       <h2>{t("upstreamTitle")}</h2>
       <p>{t("upstreamBody")}</p>
       <ul>
@@ -190,6 +220,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           — {t("upstreamTuring")}
         </li>
       </ul>
+      </section>
     </div>
   );
 }

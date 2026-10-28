@@ -24,6 +24,7 @@ export default async function Benchmarks({ params }: { params: Promise<{ locale:
   const t = await getTranslations("bench");
   const tEx = await getTranslations("bench.explorer");
   const tModes = await getTranslations("bench.modes");
+  const tBest = await getTranslations("geo.best");
 
   const labels: BenchLabels = {
     colCard: tEx("colCard"),
@@ -43,6 +44,7 @@ export default async function Benchmarks({ params }: { params: Promise<{ locale:
     emptyBody: tEx("emptyBody"),
     clear: tEx("clear"),
     sortLabel: tEx("sortLabel"),
+    transcribed: tBest("provTranscribed"),
   };
 
   // One flat row list: the explorer filters across cards, which a per-card table cannot do.
@@ -60,6 +62,9 @@ export default async function Benchmarks({ params }: { params: Promise<{ locale:
       ratio: r.ratio,
       iters: r.iters,
       note: r.note,
+      // The explorer sorts and filters all 14 rows together; without this the four copied
+      // rows are indistinguishable from the ten measured here.
+      transcribed: run.transcribed,
     })),
   );
 
@@ -123,6 +128,10 @@ export default async function Benchmarks({ params }: { params: Promise<{ locale:
           <strong>{t("methodTitle")}</strong>
         </p>
         <p>{t("methodBody")}</p>
+        {/* `methodBody` describes the two first-party harnesses and never mentions the
+            2080 Ti, so a reader could only conclude every row was run here. The stat above
+            counts "cards with rows" rather than "cards measured" for the same reason. */}
+        {BENCH_RUNS.some((run) => run.transcribed) && <p>{t("provNote")}</p>}
       </div>
 
       <section className="section">

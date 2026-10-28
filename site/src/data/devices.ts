@@ -197,7 +197,10 @@ export const DEVICES: Device[] = [
     fork: "turing",
     notes:
       "Turing is a separate module, not a build of the GA10x/AD10x one: the booter payload constants, code addresses and teardown differ per architecture. Measured on a 22 GB board with driver 575.51.03, where FP16 accumulate went from 88-98% of peak to 120-161% of peak depending on matrix size. Same-card rows are on the benchmarks page.",
-    sources: ["https://github.com/nlzy/turing-unlock"],
+    // The other two measured cards cite a specific evidence README. This repository has no
+    // evidence folder — the rows sit in the README's "Performance" section — so this points
+    // at that section instead of the repo root, which leaves the reader with nothing to check.
+    sources: ["https://github.com/nlzy/turing-unlock#performance"],
   },
   {
     slug: "tu102-1e04",

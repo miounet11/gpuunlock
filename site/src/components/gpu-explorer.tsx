@@ -24,6 +24,9 @@ export interface GpuExplorerLabels {
   clear: string;
   noGain: string;
   status: Record<DeviceStatus, string>;
+  /** Qualifier for a card whose rows are a transcription. The status badge alone reads
+   *  "measured" for the 2080 Ti, which is what this table used to show on its own. */
+  transcribed: string;
 }
 
 const STATUS_ORDER: Record<DeviceStatus, number> = {
@@ -38,7 +41,17 @@ const STATUS_ORDER: Record<DeviceStatus, number> = {
  * Client-side card index. The full device list is serialised into the server payload, so
  * filtering and sorting never hit the network and the same markup is crawlable without JS.
  */
-export function GpuExplorer({ devices, labels }: { devices: Device[]; labels: GpuExplorerLabels }) {
+/** `transcribed` is derived from BENCH_RUNS on the server rather than stored on `Device`,
+ *  so there is still one source of truth for provenance. */
+export type ExplorerDevice = Device & { transcribed?: boolean };
+
+export function GpuExplorer({
+  devices,
+  labels,
+}: {
+  devices: ExplorerDevice[];
+  labels: GpuExplorerLabels;
+}) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<DeviceStatus | "all">("all");
   const [sort, setSort] = useState<SortKey>("status");
@@ -195,6 +208,12 @@ export function GpuExplorer({ devices, labels }: { devices: Device[]; labels: Gp
                   </td>
                   <td>
                     <span className={`badge ${d.status}`}>{labels.status[d.status]}</span>
+                    {d.transcribed && (
+                      <>
+                        {" "}
+                        <span className="badge source">{labels.transcribed}</span>
+                      </>
+                    )}
                   </td>
                   <td className="num">
                     {d.gainMin !== null ? (

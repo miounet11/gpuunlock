@@ -82,3 +82,93 @@ export function breadcrumbLd(
     })),
   };
 }
+
+/**
+ * A Dataset node for the measurement corpus. Answer engines that cite figures prefer a
+ * machine-readable container over prose: the node names the variable measured, the unit,
+ * and the licence, which is what makes a quoted number attributable rather than orphaned.
+ *
+ * `measurementTechnique` describes the stock-versus-unlocked protocol. It applies to the
+ * first-party rows only: a transcribed run was copied from an upstream table and this
+ * project never ran the two passes. Saying otherwise would make the Dataset node assert a
+ * protocol that four of its rows did not go through, so the transcribed rows are called
+ * out in `distribution` and in `size` rather than silently folded into the total.
+ */
+export function datasetLd(opts: {
+  name: string;
+  description: string;
+  url: string;
+  rows: number;
+  cards: number;
+  transcribedRows: number;
+  transcribedCards: number;
+}) {
+  const firstPartyRows = opts.rows - opts.transcribedRows;
+  const size =
+    opts.transcribedRows === 0
+      ? `${opts.rows} measurement rows across ${opts.cards} cards`
+      : `${opts.rows} measurement rows across ${opts.cards} cards: ${firstPartyRows} rows measured here under the protocol below, ${opts.transcribedRows} rows on ${opts.transcribedCards} card transcribed from an upstream project's published table`;
+  return {
+    "@type": "Dataset",
+    "@id": `${opts.url}#dataset`,
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    creator: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    isAccessibleForFree: true,
+    license: "https://github.com/miounet11/gpuunlock/blob/main/LICENSE",
+    measurementTechnique:
+      "Two runs of the same binary on the same card, one with the kernel module unloaded and one with it loaded; the published ratio is unlocked throughput divided by stock throughput. This protocol was run by this project for the first-party rows only; transcribed rows were not re-measured.",
+    variableMeasured: [
+      { "@type": "PropertyValue", name: "Tensor throughput, stock", unitText: "TF/s or TOP/s" },
+      { "@type": "PropertyValue", name: "Tensor throughput, unlocked", unitText: "TF/s or TOP/s" },
+      { "@type": "PropertyValue", name: "Stock-to-unlocked ratio", unitText: "ratio" },
+    ],
+    size,
+    distribution: [
+      { "@type": "DataDownload", contentUrl: `${SITE}/llms-full.txt`, encodingFormat: "text/plain" },
+    ],
+  };
+}
+
+/**
+ * FAQPage. Only questions whose answer is a fact already on the page: an answer engine
+ * may lift these verbatim, so a vague answer here becomes a vague answer in someone
+ * else's output.
+ */
+export function faqLd(pairs: { question: string; answer: string }[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${SITE}/#faq`,
+    mainEntity: pairs.map((p) => ({
+      "@type": "Question",
+      name: p.question,
+      acceptedAnswer: { "@type": "Answer", text: p.answer },
+    })),
+  };
+}
+
+/**
+ * ItemList for a ranked table. `position` is the ranking the page renders, and a board
+ * with no measurement is left out rather than placed last with a zero — the omission is
+ * the fact.
+ */
+export function itemListLd(opts: {
+  url: string;
+  name: string;
+  items: { name: string; url: string }[];
+}) {
+  return {
+    "@type": "ItemList",
+    "@id": `${opts.url}#list`,
+    name: opts.name,
+    numberOfItems: opts.items.length,
+    itemListElement: opts.items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}

@@ -27,7 +27,11 @@
     "footerFriend_stratat": "自前の NVIDIA GPU で推論コストを計算",
     "footerFriend_cleanyourtv": "広告も推薦もない、静かな Android TV ランチャー",
     "footerFriend_jevcode": "clavue-jev の概念・API・エコシステム",
-    "footerFriend_androidadcleaner": "adb でメーカー広告を停止、root 不要"
+    "footerFriend_androidadcleaner": "adb でメーカー広告を停止、root 不要",
+    "deviceIds": "デバイス ID",
+    "compares": "比較",
+    "bestFor": "用途別に選ぶ",
+    "howWeMeasure": "測定方法"
   },
   "home": {
     "title": "GPU Unlock — 対応 NVIDIA カード、実測の高速化、導入手順",
@@ -36,8 +40,8 @@
     "lead": "3 つの上流カーネルモジュールにより、コンシューマー向け GeForce カードが、NVIDIA が他の製品向けに確保しているテンソルスループットに到達できるようになります。本サイトは、対応範囲、同一カードでの導入前後の実測値、そして壊れる箇所をまとめたものです。",
     "statIds": "受け付ける PCI ID",
     "statIdsNote": "統合 Ampere/Ada モジュールの AD102、GA102、GA103、GA104、GA106 と、独立した Turing モジュールの TU102、TU104、TU106 にまたがります。受け付けることと、結果が確認されていることは別です。",
-    "statMeasured": "同一カードの公開実測があるカード",
-    "statMeasuredNote": "RTX 4090、RTX 4070 Ti SUPER、RTX 2080 Ti。それ以外はユーザー報告に依存するか、未検証です。",
+    "statMeasured": "同一カードの数値があるカード",
+    "statMeasuredNote": "RTX 4090 と RTX 4070 Ti SUPER は本プロジェクトで実測しました。RTX 2080 Ti は上流プロジェクトが公開した表からの転記であり、ここで再実行したものではありません。それ以外はユーザー報告か未テストです。",
     "statGain": "テンソル性能の最大向上",
     "statGainNote": "RTX 4090 の f16/f32 と bf16/f32。FP32 と INT8 は元々制限されておらず、変化しません。",
     "whatTitle": "アンロックが行うこと",
@@ -45,7 +49,7 @@
     "whatWarnTitle": "ハードウェアリスクは現実であり、文書化されています",
     "whatWarnBody": "アンロックは speed-select レジスタに書き込み、ドライバ読み込み前に FLR を実行します。未変更の純正ブートエントリを残し、永続化する前にコールドブートで 1 回検証し、AD103 の経路は実験的（1 枚のカードでのみ検証）として扱ってください。",
     "benchTitle": "同一カードでの実測",
-    "benchBody": "以下の各行は、同じカード・同じバイナリで純正とアンロック後を比較したものです。元々フルレートだったモードはここでは省略し、ベンチマークページにすべて掲載しています。",
+    "benchBody": "以下の各行は同一カード・同一バイナリでのアンロック前後の比較です。すでにフルレートのモードはここでは省略し、性能実測ページに全文を掲載しています。RTX 2080 Ti の行は上流の表からの転記であり、本プロジェクトでの実測ではありません。",
     "colCard": "カード",
     "colMode": "モード",
     "colStock": "純正",
@@ -70,7 +74,8 @@
     "chartStock": "純正 = 1.00×",
     "chartPeak": "最大",
     "faqExpand": "すべて開く",
-    "faqCollapse": "すべて閉じる"
+    "faqCollapse": "すべて閉じる",
+    "chartTranscribed": "転記"
   },
   "gpus": {
     "title": "対応 NVIDIA カード",
@@ -131,6 +136,12 @@
     "statusTitle": "状況と注記",
     "benchTitle": "実測スループット",
     "benchMeta": "{sms} SM · ドライバ {driver}",
+    "benchPower": "{power} W 上限",
+    "benchNoPower": "電力上限の記録なし",
+    "benchIters": "{iters} 回の反復",
+    "provFirstParty": "本プロジェクトの実機で測定",
+    "provTranscribed": "上流の表からの転記",
+    "provNote": "これらの値は上流プロジェクトが公開した表からの転記であり、本プロジェクトの実機で再測定したものではありません。引用時は当該プロジェクトの測定として扱ってください。",
     "colMode": "モード",
     "colStock": "純正",
     "colUnlocked": "アンロック後",
@@ -203,7 +214,7 @@
     "tableTitle": "全行を絞り込み表示",
     "runsTitle": "計測データの出典",
     "statRows": "行",
-    "statCards": "実測カード",
+    "statCards": "数値のあるカード",
     "statPeak": "最大向上",
     "statFlat": "変化なしの行",
     "modes": {
@@ -219,7 +230,7 @@
       "colGain": "ゲイン",
       "colCard": "カード",
       "tableTitle": "このモードで実測された全カード",
-      "tableNote": "同一カード、同一ドライバー、同一バイナリ。唯一の変数はアンロックの有無です。",
+      "tableNote": "同一カード、同一ドライバー、同一バイナリ。唯一の変数はアンロックの有無です。「転記」と記された行はここでは実行されておらず、上流プロジェクトが公開した表からの写しであり、再現ではありません。",
       "coverageTitle": "対象範囲",
       "coverageBody": "表には同一カードでの実測があるものだけを載せています。載っていないカードは未測定であり、失敗したという意味ではありません。",
       "otherModes": "実測済みの他のモード",
@@ -264,10 +275,13 @@
         "body": "上記の発行レート行とは別の測定です。Turing 上の実 cuBLAS GEMM を 4 つの M.N.K サイズで測ったもので、1.36–1.64× を Ada の発行レート数値と平均してはいけません。"
       },
       "ceilingTitle": "仕様ピークとの距離",
-      "ceilingRow": "{card}：実測 {value} {unit}、仕様ピーク {ceiling} {unit} に対して {pct}% です。"
+      "ceilingRow": "{card}：{value} {unit}、仕様ピーク {ceiling} {unit} に対して {pct}% です。",
+      "provTranscribed": "転記",
+      "transcribedSuffix": "（転記、本プロジェクトでの実測ではありません）"
     },
     "modesTitle": "計算パス別のベンチマーク",
-    "modesBody": "各カードは複数の命令パスで測定されており、アンロックが動かすのはその一部だけです。「実際に何を測ったか」で行をまとめることで、融合積和パスでの 2.0× を全パスの 2.0× と読み違えるのを防ぎます。"
+    "modesBody": "各カードは複数の命令パスで測定されており、アンロックが動かすのはその一部だけです。「実際に何を測ったか」で行をまとめることで、融合積和パスでの 2.0× を全パスの 2.0× と読み違えるのを防ぎます。",
+    "provNote": "RTX 2080 Ti だけが例外です。4 行は上流プロジェクトが公開した表からの転記であり、本プロジェクトでの実測ではありません。それ以外は本プロジェクトが実行したものです。"
   },
   "install": {
     "title": "GPU Unlock のインストール",
@@ -336,5 +350,124 @@
     "licenseTitle": "ライセンス",
     "repoLink": "GitHub の impacifist/Windows-GPU-UNLOCK",
     "faqLink": "よくある質問"
+  },
+  "geo": {
+    "id": {
+      "metaTitle": "PCI ID {id} — {chip} {module} 対応",
+      "metaDescription": "チップ {chip} の PCI デバイス ID {id}：状態 {status}。{cardLine}",
+      "title": "PCI ID {id}",
+      "intro": "このデバイス ID は {chip} チップ、{family} 世代に属します。",
+      "moduleSentence": "{module} が受け付けています。",
+      "cardKnown": "このボードはここでは {card} として説明されています。",
+      "cardUnknown": "この ID に対応するカードページはありません。モジュールはこれを受け付けていますが、ボードについて書いた人はいません。",
+      "factsTitle": "概要",
+      "factChip": "チップ",
+      "factVendor": "ベンダー",
+      "factModule": "アンロックモジュール",
+      "factStatus": "状態",
+      "factFamily": "世代",
+      "factCard": "カードページ",
+      "seeCard": "カードページを開く",
+      "seeAll": "受け付けているすべての PCI ID",
+      "relatedTitle": "同じチップの関連デバイス ID",
+      "status": {
+        "measured": "実測済み",
+        "reported": "報告あり",
+        "partial": "部分対応",
+        "untested": "未検証",
+        "unsupported": "非対応"
+      },
+      "metaNoCard": "カードページなし"
+    },
+    "compare": {
+      "metaTitle": "{a} と {b} — アンロック対応の比較",
+      "metaDescription": "{a} と {b}：どのアンロックモジュールか、何を実測したか、どちらのボードが数値を公開しているか。",
+      "title": "{a} と {b}",
+      "intro": "どちらのボードも {module} が受け付けています。",
+      "differentModule": "2 枚のボードは別のアンロックモジュールを使っています：{aModule} と {bModule}。",
+      "verdictBoth": "どちらのボードも、同一カードでの純正対アンロック後の実測を公開しています。",
+      "verdictOne": "同一カードの実測を公開しているのは {name} だけです。",
+      "verdictNone": "どちらのボードも同一カードの実測を公開していません。",
+      "factsTitle": "並べて比較",
+      "colCard": "カード",
+      "colChip": "チップ",
+      "colStatus": "状態",
+      "colGain": "同一カードの最大ゲイン",
+      "noGain": "未公開",
+      "relatedTitle": "その他の比較",
+      "methodNote": "ゲインは同一カード・同一バイナリでの純正対アンロック後の値です。数値がないことはゼロを意味しません。"
+    },
+    "best": {
+      "metaTitle": "{title} — GPU Unlock",
+      "metaDescription": "{description}",
+      "title": "{title}",
+      "intro": "{intro}",
+      "tableTitle": "同一カードの向上率で順位付け",
+      "colCard": "カード",
+      "colChip": "チップ",
+      "colGain": "ゲイン",
+      "colModes": "変化した経路",
+      "colStatus": "状態",
+      "methodNote": "公開されている同一カードの数値で順位付けしています。転記された行は同じ計算で順位付けしますが、再現ではありません。数値のないカードは最後に並べ、0 とはしません。",
+      "relatedTitle": "その他の用途",
+      "notPublished": "公開数値なし",
+      "provTranscribed": "転記",
+      "provNote": "「転記」と記された行は、上流プロジェクトが公開した表からの写しであり、本プロジェクトでの実測ではありません。同じ計算で順位付けしていますが、結果を再現したものではありません。"
+    },
+    "method": {
+      "metaTitle": "測定方法 — GPU Unlock",
+      "metaDescription": "測定ハーネス、使用したカード、純正対アンロック後の 1 行が意味するもの、公開しないもの、既知の限界。",
+      "title": "測定方法",
+      "intro": "本サイトの数値はすべて、リポジトリ内のファイルの 1 行に対応しています。本ページでは、どのファイルの、どのハーネスによる値か、そしてその数値が何を対象外にしているかを説明します。",
+      "sectionHarness": "2 つのハーネス",
+      "sectionStatus": "各ステータスの意味",
+      "sectionRefused": "公開しないもの",
+      "sectionLimits": "既知の限界",
+      "colCard": "カード",
+      "colChip": "チップ",
+      "colConfig": "実行構成",
+      "colProvenance": "データの由来",
+      "colEvidence": "証拠ファイル",
+      "provFirstParty": "本プロジェクトで実測",
+      "provTranscribed": "転記",
+      "provExplain": "「転記」と記された実行は、本プロジェクトの実機で測ったものではなく、上流プロジェクトが公開した表から書き写したものです。一次実行より証拠として弱く、リポジトリ内に生ログはなく、この写しだけがあります。この種の行は、サイト内のどこに表示されても転記と明示されます。"
+    },
+    "ids": {
+      "title": "NVIDIA PCI デバイス ID",
+      "metaTitle": "対応 NVIDIA デバイス ID {count} 件 — GPU Unlock",
+      "metaDescription": "アンロックモジュールが対応する PCI デバイス ID の全件をチップ別に掲載。計 {count} 件と、カード解説ページの有無。",
+      "intro": "以下はモジュールが照合するデバイス ID です。計 {count} 件をチップ別に並べています。どのモジュールが適用されるかはチップで決まるためです。",
+      "statIds": "対応 ID",
+      "statWithCard": "カードページあり",
+      "statChips": "チップ",
+      "installLink": "ビルドとインストール",
+      "backLink": "カード一覧",
+      "status": {
+        "measured": "実測済み",
+        "reported": "報告あり",
+        "partial": "部分対応",
+        "untested": "未検証",
+        "unsupported": "非対応"
+      }
+    },
+    "compares": {
+      "title": "カード比較",
+      "metaTitle": "アンロック比較 {count} 組 — GPU Unlock",
+      "metaDescription": "同世代カードの {count} 組を、実測された対応状況・公開済みの向上率・数値のないカードを明示して比較。",
+      "intro": "比較は同世代内のみ。両方が同じ計測環境で測られているためです。全 {count} 組。",
+      "noGain": "未公開",
+      "methodNote": "1.00× は実測して変化なし、「未公開」は誰も測っていないという意味です。両者は同じではありません。"
+    },
+    "bests": {
+      "title": "用途別のカード選び",
+      "metaTitle": "用途別に選ぶ NVIDIA カード — GPU Unlock",
+      "metaDescription": "GPU Unlock でテンソルスループットが倍になる NVIDIA カードを、公開済みの同一カード実測値で順位付け。変化しない経路も明記します。",
+      "intro": "全 {count} ページ、実際に検索される問いに 1 ページずつ対応します。実測グループは公開された数値で順位付けし、世代グループは実測がない場合にそのまま明記します。",
+      "groupMeasured": "実測ゲイン順",
+      "groupBoards": "世代別のボード",
+      "ratedCount": "{count} 件を順位付け",
+      "unmeasuredCount": "{count} 件は未実測",
+      "noRated": "ここに実測はありません"
+    }
   }
 }

@@ -5,6 +5,7 @@ import { DEVICES, getDevice } from "@/data/devices";
 import { BENCH_RUNS, splitByHarness } from "@/data/benchmarks";
 import { MODE_GROUPS, groupForRow } from "@/data/modes";
 import { familyCoverage, familyOf, referenceCardFor } from "@/data/families";
+import { comparisonsFor, pciIdsOnChip, pciSlug } from "@/data/intents";
 import { breadcrumbLd, jsonLdGraph, nodeId, pageLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { SITE, installUrl } from "@/lib/site";
@@ -55,8 +56,15 @@ export default async function DevicePage({
   const t = await getTranslations("device");
   const tModes = await getTranslations("bench.modes");
   const tStatus = await getTranslations("gpus");
+  const tGeoId = await getTranslations("geo.id");
+  const tGeoCmp = await getTranslations("geo.compare");
   const run = BENCH_RUNS.find((r) => r.cardSlug === d.slug);
   const url = `${SITE}/${locale}/gpus/${d.slug}`;
+
+  // Neighbouring long-tail pages. Siblings are capped so a chip that accepts two dozen
+  // IDs does not turn the card page into a link farm; the full set lives on /id.
+  const siblingIds = pciIdsOnChip(d.chip, pciSlug(d.pciId)).slice(0, 6);
+  const siblingComparisons = comparisonsFor(d.slug, 6);
 
   // The standard loop and the CUTLASS profile are shown as separate tables.
   const byHarness = splitByHarness(run?.rows ?? []);
@@ -105,6 +113,48 @@ export default async function DevicePage({
                   { "@type": "PropertyValue", name: "PCI ID", value: d.pciId },
                   { "@type": "PropertyValue", name: "Chip", value: d.chip },
                   { "@type": "PropertyValue", name: "Unlock status", value: d.status },
+                  // The configuration travels with the product node because a ratio with no
+                  // driver/power/SM/iteration context cannot be compared against another
+                  // card's ratio. Without these, a consumer sees 1.36x and has no way to
+                  // know whether it was measured under the same conditions as any other.
+                  ...(run
+                    ? [
+                        { "@type": "PropertyValue", name: "Measured on SMs", value: run.sms },
+                        ...(run.powerLimitW === null
+                          ? []
+                          : [
+                              {
+                                "@type": "PropertyValue",
+                                name: "Power limit",
+                                value: run.powerLimitW,
+                                unitText: "W",
+                              },
+                            ]),
+                        ...(run.driver.startsWith("unrecorded")
+                          ? []
+                          : [
+                              {
+                                "@type": "PropertyValue",
+                                name: "Driver version",
+                                value: run.driver,
+                              },
+                            ]),
+                        {
+                          "@type": "PropertyValue",
+                          name: "Iteration counts",
+                          value: [...new Set(run.rows.map((r) => r.unlockedIters ?? r.iters))]
+                            .sort((a, b) => a - b)
+                            .join(", "),
+                        },
+                        {
+                          "@type": "PropertyValue",
+                          name: "Measurement provenance",
+                          value: run.transcribed
+                            ? "transcribed from the upstream project's published table"
+                            : "measured on this project's hardware",
+                        },
+                      ]
+                    : []),
                 ],
               },
             ]),
@@ -129,7 +179,7 @@ export default async function DevicePage({
           VRAM) are deliberately absent: they would have to come from memory or an
           uncited external database, and a wrong number there reads as fact. */}
       <h2>{t("factsTitle")}</h2>
-      <table>
+      <table className="facts">
         <tbody>
           <tr>
             <th scope="row">{t("factPci")}</th>
@@ -187,7 +237,28 @@ export default async function DevicePage({
           <h2>{t("benchTitle")}</h2>
           <p className="meta">
             {t("benchMeta", { sms: run.sms, driver: run.driver })}
+            {" · "}
+            {run.powerLimitW === null
+              ? t("benchNoPower")
+              : t("benchPower", { power: run.powerLimitW })}
+            {" · "}
+            {t("benchIters", {
+              iters: [...new Set(run.rows.map((r) => r.unlockedIters ?? r.iters))]
+                .sort((a, b) => a - b)
+                .join(", "),
+            })}
+            {" · "}
+            {run.transcribed ? t("provTranscribed") : t("provFirstParty")}
           </p>
+          {run.transcribed && (
+            <p className="meta">
+              <span className="badge source">{t("provTranscribed")}</span>{" "}
+              {t("provNote")}{" "}
+              <a href={run.source} rel="noopener noreferrer" target="_blank">
+                {run.source}
+              </a>
+            </p>
+          )}
           {mmaGroups.map(({ group, rows: gRows }) => {
             const peak = gRows.reduce((a, b) => (b.ratio > a.ratio ? b : a), gRows[0]);
             return (
@@ -306,7 +377,7 @@ export default async function DevicePage({
 
       <h2>{t("sourcesTitle")}</h2>
       <ul>
-        {d.sources.map((s) => (
+        {[...new Set(d.sources)].map((s) => (
           <li key={s}>
             <a href={s} rel="noopener noreferrer">
               {s.replace("https://github.com/", "")}
@@ -314,6 +385,37 @@ export default async function DevicePage({
           </li>
         ))}
       </ul>
+
+      {/* The long-tail pages answer the narrow questions this card page cannot: what a
+          bare PCI ID means, and how this board compares to its generation. Linking them
+          here is what keeps 500+ derived pages from being sitemap-only orphans. */}
+      <section className="section">
+        <h2>{tGeoId("relatedTitle")}</h2>
+        <ul>
+          <li>
+            <Link href={`/id/${pciSlug(d.pciId)}`}>
+              {tGeoId("title", { id: d.pciId })}
+            </Link>{" "}
+            · <code>{d.pciId}</code>
+          </li>
+          {siblingIds.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/id/${p.slug}`}>
+                <code>{p.pciId}</code>
+              </Link>{" "}
+              · {p.chip} · {tGeoId(`status.${p.status}`)}
+            </li>
+          ))}
+          {siblingComparisons.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/compare/${c.slug}`}>
+                {c.a.slug === d.slug ? c.b.name : c.a.name}
+              </Link>{" "}
+              · {tGeoCmp("title", { a: c.a.name, b: c.b.name })}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <p className="meta">
         <a href={installUrl(locale, "/install")} rel="noopener noreferrer">

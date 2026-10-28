@@ -1,0 +1,8 @@
+# Transcribed from https://github.com/nlzy/turing-unlock README, "FP16 with FP32 accumulate".
+# Card: RTX 2080 Ti, 22 GB, TU102, 68 SMs, driver 575.51.03, 250 W cap.
+# Columns: matrix (M.N.K) / stock / unlocked / ratio / stock % of 56.92 peak / unlocked % of peak
+# The percentage columns are the upstream notes; the ratio is recomputed from the two rates.
+1024	50.3	68.3	1.36	88.4	120.0
+2048	55.7	91.4	1.64	97.9	160.6
+4096	53.7	81.7	1.52	94.4	143.6
+8192	52.8	77.9	1.48	92.8	136.9

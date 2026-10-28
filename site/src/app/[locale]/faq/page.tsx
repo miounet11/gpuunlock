@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { FAQS } from "@/data/faq";
 import { FaqList } from "@/components/faq-list";
-import { breadcrumbLd, jsonLdGraph, pageLd } from "@/lib/jsonld";
+import { breadcrumbLd, faqLd, jsonLdGraph, pageLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -34,14 +34,7 @@ export default async function Faq({ params }: { params: Promise<{ locale: string
                 { name: "GPU Unlock", path: "" },
                 { name: t("title"), path: "/faq" },
               ]),
-              {
-                "@type": "FAQPage",
-                mainEntity: FAQS.map((f) => ({
-                  "@type": "Question",
-                  name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
-                })),
-              },
+              faqLd(FAQS.map((f) => ({ question: f.q, answer: f.a }))),
             ]),
           ),
         }}

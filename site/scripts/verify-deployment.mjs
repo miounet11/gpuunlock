@@ -15,12 +15,29 @@
 // check (network). Same split as the evidence check: an outage must not read as a bad deploy,
 // and must not pass silently either.
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const HOST = process.env.DEPLOY_HOST ?? "https://gpuunlock.com";
 const distDir = process.env.NEXT_DIST_DIR || ".next";
-const sitemapBody = join(process.cwd(), distDir, "server", "app", "sitemap.xml.body");
+// The sitemap is sharded, so the build emits `sitemap/<id>.xml.body` plus an index rather
+// than one `sitemap.xml.body`. Reading the old single path would have made this script
+// print "run npm run build first" against a perfectly good build.
+const sitemapDir = join(process.cwd(), distDir, "server", "app", "sitemap");
+
+function builtSitemapBodies() {
+  // Shards first. `sitemap.xml.body` also exists now that the index route was added, but
+  // it holds six shard URLs rather than the pages, so preferring it made `built` look like
+  // a six-URL site.
+  if (existsSync(sitemapDir)) {
+    const shards = readdirSync(sitemapDir)
+      .filter((f) => f.endsWith(".xml.body"))
+      .map((f) => join(sitemapDir, f));
+    if (shards.length > 0) return shards;
+  }
+  const single = join(process.cwd(), distDir, "server", "app", "sitemap.xml.body");
+  return existsSync(single) ? [single] : [];
+}
 
 const sampleArg = process.argv.indexOf("--sample");
 const sampleSize = sampleArg > -1 ? Number(process.argv[sampleArg + 1]) : null;
@@ -29,8 +46,9 @@ if (sampleArg > -1 && (!Number.isInteger(sampleSize) || sampleSize < 1)) {
   process.exit(2);
 }
 
-if (!existsSync(sitemapBody)) {
-  console.error(`no sitemap at ${sitemapBody} — run \`npm run build\` first`);
+const sitemapBodies = builtSitemapBodies();
+if (sitemapBodies.length === 0) {
+  console.error(`no sitemap under ${sitemapDir} or sitemap.xml.body — run \`npm run build\` first`);
   process.exit(2);
 }
 
@@ -38,8 +56,8 @@ if (!existsSync(sitemapBody)) {
 // else (a local server, a staging host), only the path is meaningful, so the origin is
 // rewritten — otherwise the "check HOST" flag would read the sitemap from one host and then
 // request every page from another, which is exactly the bug this flag exists to avoid.
-const builtOrigin = [...readFileSync(sitemapBody, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(
-  (m) => m[1],
+const builtOrigin = sitemapBodies.flatMap((body) =>
+  [...readFileSync(body, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]),
 );
 const built = builtOrigin.map((u) => u.replace(/^https?:\/\/[^/]+/, HOST));
 if (built.length === 0) {
@@ -68,17 +86,34 @@ async function getWithRetry(url, method) {
 
 // A stale deploy is the expected failure, so read the live sitemap first: it names the URLs
 // that exist over there, which is more useful than 203 individual 404s.
-let live;
-try {
-  const res = await get(`${HOST}/sitemap.xml`);
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${HOST}/sitemap.xml`);
-  // Normalised the same way as `built`: a server on any host still emits absolute URLs for
-  // the production origin, so comparing full strings would call every URL "missing".
-  live = new Set(
-    [...((await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g))].map((m) =>
+// A sharded site serves /sitemap.xml as a <sitemapindex>: its <loc> entries are shard
+// URLs, not pages. Reading that as a page list made every URL look missing, so the index
+// is followed one level down. Both hosts are normalised the same way as `built`: a server
+// on any host still emits absolute URLs for the production origin, so comparing full
+// strings would call every URL "missing".
+async function fetchLocs(url) {
+  const res = await getWithRetry(url);
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
+  const xml = await res.text();
+  return {
+    isIndex: /<sitemapindex[\s>]/.test(xml),
+    locs: [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
       m[1].replace(/^https?:\/\/[^/]+/, HOST),
     ),
-  );
+  };
+}
+
+let live;
+try {
+  const root = await fetchLocs(`${HOST}/sitemap.xml`);
+  if (root.isIndex) {
+    live = new Set();
+    for (const shard of root.locs) {
+      for (const page of (await fetchLocs(shard)).locs) live.add(page);
+    }
+  } else {
+    live = new Set(root.locs);
+  }
 } catch (err) {
   console.error(`could not read the live sitemap: ${err.message}`);
   console.error("This is an outage or a network block, not evidence that a deploy is missing.");

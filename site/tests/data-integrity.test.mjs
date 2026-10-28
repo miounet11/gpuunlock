@@ -11,6 +11,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { DEVICES, ACCEPTED_IDS, acceptedCount, getDevice } from "../src/data/devices.ts";
 import { BENCH_RUNS, FP8_CUTLASS } from "../src/data/benchmarks.ts";
 import { INSTALL_STEPS, REQUIREMENTS } from "../src/data/install.ts";
+import { FAQS } from "../src/data/faq.ts";
 
 const LOCALES = ["en", "zh", "ja", "de", "fr", "es", "pt"];
 const loadMessages = (loc) =>
@@ -260,6 +261,22 @@ test("the FAQ agrees with the measured-device list", () => {
     );
   }
   assert.match(faq, /turing_unlock\.targets/, "the FAQ must mention the Turing opt-in");
+
+  // The FAQ is also a JSON-LD FAQPage, so its answers are machine-read verbatim by answer
+  // engines. A transcribed card listed next to measured ones reads as first-party unless the
+  // answer says otherwise, and the gain answer quotes its numbers directly.
+  for (const run of BENCH_RUNS.filter((r) => r.transcribed)) {
+    const short = run.card.replace(/^GeForce\s+/, "");
+    const answers = FAQS.map((f) => `${f.q} ${f.a}`);
+    for (const [i, text] of answers.entries()) {
+      if (!text.includes(short)) continue;
+      assert.match(
+        text,
+        /transcribed/i,
+        `FAQ entry ${i} names ${short} without saying its numbers are transcribed`,
+      );
+    }
+  }
 });
 
 test("every benchmark row's stored ratio matches its own stock and unlocked numbers", () => {

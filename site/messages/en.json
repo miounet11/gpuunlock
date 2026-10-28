@@ -27,7 +27,11 @@
     "footerFriend_stratat": "Inference economics on your own NVIDIA GPUs",
     "footerFriend_cleanyourtv": "A quiet Android TV launcher, without ads or recommendations",
     "footerFriend_jevcode": "Concepts, API and ecosystem notes for clavue-jev",
-    "footerFriend_androidadcleaner": "Turn off vendor bloat ads over adb, no root required"
+    "footerFriend_androidadcleaner": "Turn off vendor bloat ads over adb, no root required",
+    "deviceIds": "Device IDs",
+    "compares": "Comparisons",
+    "bestFor": "Best by workload",
+    "howWeMeasure": "How we measure"
   },
   "home": {
     "title": "GPU Unlock — which NVIDIA cards are supported, and the measured numbers",
@@ -36,8 +40,8 @@
     "lead": "Three upstream kernel modules unlock the tensor throughput NVIDIA reserves for other parts of the chip. This site is the evidence side of the project: the accepted device IDs, how well each card is actually known, and the before-and-after numbers measured on the same card. How to build and install the module is on gpu-unlock.com.",
     "statIds": "PCI IDs accepted",
     "statIdsNote": "Across AD102, GA102, GA103, GA104 and GA106 from the merged Ampere/Ada module, plus TU102, TU104 and TU106 from the separate Turing module. Acceptance is not the same as a confirmed card — see the card list.",
-    "statMeasured": "cards with published same-card numbers",
-    "statMeasuredNote": "RTX 4090, RTX 4070 Ti SUPER and RTX 2080 Ti. Everything else rests on user reports or is untested.",
+    "statMeasured": "cards with same-card numbers",
+    "statMeasuredNote": "RTX 4090 and RTX 4070 Ti SUPER were measured by this project. RTX 2080 Ti carries a published table transcribed from the upstream project, not re-run here. Everything else rests on user reports or is untested.",
     "statGain": "peak tensor gain",
     "statGainNote": "f16/f32 and bf16/f32 on RTX 4090. FP32 and INT8 were never rate-limited and do not move.",
     "whatTitle": "What the unlock does",
@@ -45,7 +49,7 @@
     "whatWarnTitle": "Hardware risk is real and documented",
     "whatWarnBody": "The unlock writes speed-select registers and performs an FLR before the driver loads. Keep an unmodified stock boot entry, validate one cold boot before making anything persistent, and read the Turing module's own warning about sustained tensor power draw before you enable it on an RTX 20 series card.",
     "benchTitle": "Same-card measurements",
-    "benchBody": "Every row below compares stock and unlocked on the same card with the same binary. Modes that were already at full rate are omitted here and shown in full on the benchmarks page.",
+    "benchBody": "Every row below compares stock and unlocked on the same card with the same binary. Modes that were already at full rate are omitted here and shown in full on the benchmarks page. Rows for RTX 2080 Ti are transcribed from the upstream table, not measured here.",
     "colCard": "Card",
     "colMode": "Mode",
     "colStock": "Stock",
@@ -70,7 +74,8 @@
     "chartStock": "stock = 1.00×",
     "chartPeak": "peak",
     "faqExpand": "Expand all",
-    "faqCollapse": "Collapse all"
+    "faqCollapse": "Collapse all",
+    "chartTranscribed": "transcribed"
   },
   "gpus": {
     "title": "Supported NVIDIA cards",
@@ -131,6 +136,12 @@
     "statusTitle": "Status and notes",
     "benchTitle": "Measured throughput",
     "benchMeta": "{sms} SMs · driver {driver}",
+    "benchPower": "{power} W cap",
+    "benchNoPower": "power cap not recorded",
+    "benchIters": "{iters} iterations",
+    "provFirstParty": "measured on this project's hardware",
+    "provTranscribed": "transcribed from the upstream table",
+    "provNote": "These rows are copied from the upstream project's published table, not re-measured here. Cite them as that project's measurement.",
     "colMode": "Mode",
     "colStock": "Stock",
     "colUnlocked": "Unlocked",
@@ -203,7 +214,7 @@
     "tableTitle": "Every row, filterable",
     "runsTitle": "Where these runs came from",
     "statRows": "rows total",
-    "statCards": "cards measured",
+    "statCards": "cards with rows",
     "statPeak": "peak gain",
     "statFlat": "rows that did not move",
     "modes": {
@@ -219,7 +230,7 @@
       "colGain": "Gain",
       "colCard": "Card",
       "tableTitle": "Every card measured on this mode",
-      "tableNote": "Same card, same driver, same binary. The unlocked figure is the only variable.",
+      "tableNote": "Same card, same driver, same binary. The unlocked figure is the only variable. Rows marked “transcribed” were not run here — they are copied from the upstream project's published table and are not a reproduction.",
       "coverageTitle": "Which cards this covers",
       "coverageBody": "Only cards with a same-card measurement on this mode appear in the table. A card missing from it has not been measured on this path, which is not the same as failing.",
       "otherModes": "Other measured modes",
@@ -264,10 +275,13 @@
         "body": "A different measurement from the issue-rate rows above: a real cuBLAS GEMM at four M.N.K sizes on Turing. Its 1.36–1.64× must not be averaged with the Ada issue-rate numbers."
       },
       "ceilingTitle": "Distance to the specification peak",
-      "ceilingRow": "{card}: {value} {unit} measured against a {ceiling} {unit} specification peak — {pct}% of it."
+      "ceilingRow": "{card}: {value} {unit} against a {ceiling} {unit} specification peak — {pct}% of it.",
+      "provTranscribed": "transcribed",
+      "transcribedSuffix": " (transcribed, not measured here)"
     },
     "modesTitle": "Benchmarks by compute path",
-    "modesBody": "Each card was measured on several instruction paths, and the unlock moves only some of them. Grouping the rows by what they actually exercise keeps a 2.0× on a fused-multiply path from being read as a 2.0× on everything."
+    "modesBody": "Each card was measured on several instruction paths, and the unlock moves only some of them. Grouping the rows by what they actually exercise keeps a 2.0× on a fused-multiply path from being read as a 2.0× on everything.",
+    "provNote": "RTX 2080 Ti is the exception: its four rows are transcribed from the upstream project's published table, not measured here. Everything else in the table was run by this project."
   },
   "install": {
     "title": "Install GPU Unlock",
@@ -336,5 +350,124 @@
     "licenseTitle": "Licence",
     "repoLink": "impacifist/Windows-GPU-UNLOCK on GitHub",
     "faqLink": "Common questions"
+  },
+  "geo": {
+    "id": {
+      "metaTitle": "PCI ID {id} — {chip} {module} support",
+      "metaDescription": "PCI device ID {id} on chip {chip}: status {status}. {cardLine}",
+      "title": "PCI ID {id}",
+      "intro": "This device ID belongs to the {chip} chip, in the {family} generation.",
+      "moduleSentence": "It is accepted by the {module}.",
+      "cardKnown": "The board is described here as {card}.",
+      "cardUnknown": "No card page exists for this ID. The module matches it, but nobody has written up the board.",
+      "factsTitle": "Quick facts",
+      "factChip": "Chip",
+      "factVendor": "Vendor",
+      "factModule": "Unlock module",
+      "factStatus": "Status",
+      "factFamily": "Generation",
+      "factCard": "Card page",
+      "seeCard": "Open the card page",
+      "seeAll": "Every accepted PCI ID",
+      "relatedTitle": "Related device IDs on the same chip",
+      "status": {
+        "measured": "measured",
+        "reported": "reported",
+        "partial": "partial",
+        "untested": "untested",
+        "unsupported": "unsupported"
+      },
+      "metaNoCard": "No card page"
+    },
+    "compare": {
+      "metaTitle": "{a} vs {b} — unlock support compared",
+      "metaDescription": "{a} and {b}: which unlock module, what is measured, and which board has published numbers.",
+      "title": "{a} vs {b}",
+      "intro": "Both boards are accepted by the {module}.",
+      "differentModule": "The two boards are on different unlock modules: {aModule} and {bModule}.",
+      "verdictBoth": "Both have published same-card, stock-versus-unlocked measurements.",
+      "verdictOne": "Only {name} has a published same-card measurement.",
+      "verdictNone": "Neither board has a published same-card measurement.",
+      "factsTitle": "Side by side",
+      "colCard": "Card",
+      "colChip": "Chip",
+      "colStatus": "Status",
+      "colGain": "Peak same-card gain",
+      "noGain": "not published",
+      "relatedTitle": "Other comparisons",
+      "methodNote": "Gains are stock versus unlocked on the same card and the same binary. A missing number is not a zero."
+    },
+    "best": {
+      "metaTitle": "{title} — GPU Unlock",
+      "metaDescription": "{description}",
+      "title": "{title}",
+      "intro": "{intro}",
+      "tableTitle": "Ranked by same-card gain",
+      "colCard": "Card",
+      "colChip": "Chip",
+      "colGain": "Gain",
+      "colModes": "Paths that moved",
+      "colStatus": "Status",
+      "methodNote": "Ranked on published same-card figures. A transcribed row is ranked with the same arithmetic but is not a reproduction; a board without a number is listed last, not scored as zero.",
+      "relatedTitle": "Other use cases",
+      "notPublished": "no published figure",
+      "provTranscribed": "transcribed",
+      "provNote": "Rows marked “transcribed” were copied from the upstream project's published table, not measured here. They are ranked with the same arithmetic, but they are not a reproduction of the result."
+    },
+    "method": {
+      "metaTitle": "How we measure — GPU Unlock",
+      "metaDescription": "The harness, the cards, what a stock-versus-unlocked row means, what we refuse to publish, and the known limits.",
+      "title": "How we measure",
+      "intro": "Every number on this site is one line of a file in the repository. This page says which file, which harness, and what the number does not cover.",
+      "sectionHarness": "The two harnesses",
+      "sectionStatus": "What the statuses mean",
+      "sectionRefused": "What we refuse to publish",
+      "sectionLimits": "Known limits",
+      "colCard": "Card",
+      "colChip": "Chip",
+      "colConfig": "Configuration",
+      "colProvenance": "Provenance",
+      "colEvidence": "Evidence",
+      "provFirstParty": "measured here",
+      "provTranscribed": "transcribed",
+      "provExplain": "A transcribed run is one copied from the upstream project's published table rather than measured on this project's hardware. It is weaker evidence than a first-party run: there is no raw log behind it in this repository, only the copy. Rows from such a run are labelled as transcribed wherever they appear."
+    },
+    "ids": {
+      "title": "NVIDIA PCI device IDs",
+      "metaTitle": "{count} accepted NVIDIA device IDs — GPU Unlock",
+      "metaDescription": "Every PCI device ID the unlock module accepts, grouped by chip: {count} IDs, and which ones have a written-up card page.",
+      "intro": "Each ID below is a device the module matches. {count} of them, grouped by chip, because the chip is what decides which module applies.",
+      "statIds": "accepted IDs",
+      "statWithCard": "with a card page",
+      "statChips": "chips",
+      "installLink": "Build and install",
+      "backLink": "All cards",
+      "status": {
+        "measured": "measured",
+        "reported": "reported",
+        "partial": "partial",
+        "untested": "untested",
+        "unsupported": "unsupported"
+      }
+    },
+    "compares": {
+      "title": "Card comparisons",
+      "metaTitle": "{count} unlock comparisons — GPU Unlock",
+      "metaDescription": "{count} same-generation card pairs compared on measured unlock support, published gains, and which board has no number at all.",
+      "intro": "Pairs are drawn from one generation only, so both halves were measured on the same harness. {count} pairs.",
+      "noGain": "not published",
+      "methodNote": "A figure of 1.00× means measured and unchanged. “not published” means nobody measured it — the two are never the same."
+    },
+    "bests": {
+      "title": "Best card by workload",
+      "metaTitle": "Best NVIDIA card for each workload — GPU Unlock",
+      "metaDescription": "Which NVIDIA board doubles tensor throughput under GPU Unlock, ranked by published same-card measurements, and which paths never moved at all.",
+      "intro": "{count} pages, one per question people actually type. The measured group ranks boards on a published number; the board group lists a generation and says plainly when nothing was measured.",
+      "groupMeasured": "Ranked on a measured gain",
+      "groupBoards": "Boards by generation",
+      "ratedCount": "{count} ranked",
+      "unmeasuredCount": "{count} unmeasured",
+      "noRated": "nothing measured here"
+    }
   }
 }

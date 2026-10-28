@@ -19,6 +19,10 @@ function measuredFor(group: ModeGroup) {
         chip: run.chip,
         sms: run.sms,
         driver: run.driver,
+        // Carried through so the table can say which rows are a transcription. Dropping it
+        // here put the 2080 Ti's four copied rows under a heading that implies this project
+        // measured them, which is the same defect the ranking pages had.
+        transcribed: run.transcribed,
         mode: r.mode,
         unit: r.unit,
         stock: r.stock,
@@ -181,6 +185,10 @@ export default async function ModePage({
                   ceiling: num(r.ceiling!),
                   pct: ((r.unlocked / r.ceiling!) * 100).toFixed(1),
                 })}
+                {/* The sentence states a number against the spec peak. For a transcribed
+                    run that number is the upstream project's, and the sentence used to say
+                    "measured", which contradicted the badge on the same page. */}
+                {r.transcribed && t("transcribedSuffix")}
               </li>
             ))}
           </ul>
@@ -225,6 +233,12 @@ export default async function ModePage({
                   <td>
                     <Link href={`/gpus/${r.cardSlug}`}>{r.card}</Link>
                     <span className="meta"> · {r.sms} SMs</span>
+                    {r.transcribed && (
+                      <>
+                        {" "}
+                        <span className="badge source">{t("provTranscribed")}</span>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))}

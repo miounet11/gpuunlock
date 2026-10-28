@@ -135,6 +135,24 @@ export default async function LocaleLayout({
                     <li>
                       <Link href="/windows">{nav.windows ?? "Windows port"}</Link>
                     </li>
+                    {/* Both hubs sit in the footer rather than the header: they are entry
+                        points for a reader who already knows the project, and they give
+                        every long-tail page a crawlable parent from every page on the site. */}
+                    <li>
+                      <Link href="/id">{nav.deviceIds ?? "Device IDs"}</Link>
+                    </li>
+                    <li>
+                      <Link href="/compare">{nav.compares ?? "Comparisons"}</Link>
+                    </li>
+                    <li>
+                      <Link href="/best">{nav.bestFor ?? "Best by workload"}</Link>
+                    </li>
+                    {/* The method page is the citation target for every number on the site,
+                        so it needs the same reach as the hubs: reachable from every page,
+                        not only from the pages that happen to mention it. */}
+                    <li>
+                      <Link href="/how-we-measure">{nav.howWeMeasure ?? "How we measure"}</Link>
+                    </li>
                   </ul>
                 </div>
                 <div>

@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { DEVICES, acceptedCount, type DeviceStatus } from "@/data/devices";
+import { isTranscribed } from "@/data/intents";
 import { GpuExplorer, type GpuExplorerLabels } from "@/components/gpu-explorer";
 import { breadcrumbLd, jsonLdGraph, pageLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
@@ -25,6 +26,7 @@ export default async function GpusIndex({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const t = await getTranslations("gpus");
   const tExplorer = await getTranslations("gpus.explorer");
+  const tBest = await getTranslations("geo.best");
 
   const labels: GpuExplorerLabels = {
     searchPlaceholder: tExplorer("searchPlaceholder"),
@@ -43,6 +45,7 @@ export default async function GpusIndex({ params }: { params: Promise<{ locale: 
     emptyBody: tExplorer("emptyBody"),
     clear: tExplorer("clear"),
     noGain: tExplorer("noGain"),
+    transcribed: tBest("provTranscribed"),
     status: {
       measured: t("status.measured"),
       reported: t("status.reported"),
@@ -66,6 +69,8 @@ export default async function GpusIndex({ params }: { params: Promise<{ locale: 
     fork: d.fork,
     notes: d.notes,
     sources: [],
+    // Derived, not copied: BENCH_RUNS remains the only place that says a run was transcribed.
+    transcribed: isTranscribed(d.slug),
   }));
 
   return (

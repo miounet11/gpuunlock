@@ -6,6 +6,10 @@ export interface GainDatum {
   label: string;
   sub: string;
   ratio: number;
+  /** Set when the underlying rows were copied from an upstream table rather than measured
+   *  by this project. Shown on the bar because a bar of the same length otherwise reads as
+   *  equally strong evidence. */
+  transcribed?: boolean;
 }
 
 /**
@@ -18,7 +22,7 @@ export function GainChart({
   labels,
 }: {
   data: GainDatum[];
-  labels: { stock: string; peak: string; caption: string };
+  labels: { stock: string; peak: string; caption: string; transcribed: string };
 }) {
   const [hover, setHover] = useState<string | null>(null);
   const max = Math.max(...data.map((d) => d.ratio), 1.01);
@@ -50,6 +54,9 @@ export function GainChart({
               <div className="chart-meta">
                 <code>{d.label}</code>
                 <span className="chart-sub">{d.sub}</span>
+                {d.transcribed && (
+                  <span className="badge source">{labels.transcribed}</span>
+                )}
               </div>
               <div className="chart-track" role="img" aria-label={`${d.label}: ${d.ratio.toFixed(2)}x`}>
                 <div className="chart-bar" style={{ width: `${Math.max(pct, 1.5)}%` }} />

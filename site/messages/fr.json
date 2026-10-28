@@ -27,7 +27,11 @@
     "footerFriend_stratat": "Le coût de l’inférence sur vos propres GPU NVIDIA",
     "footerFriend_cleanyourtv": "Un lanceur Android TV sobre, sans publicité ni recommandations",
     "footerFriend_jevcode": "Concepts, API et notes d’écosystème pour clavue-jev",
-    "footerFriend_androidadcleaner": "Couper les publicités du constructeur via adb, sans root"
+    "footerFriend_androidadcleaner": "Couper les publicités du constructeur via adb, sans root",
+    "deviceIds": "Identifiants",
+    "compares": "Comparaisons",
+    "bestFor": "Meilleur par usage",
+    "howWeMeasure": "Notre méthode"
   },
   "home": {
     "title": "GPU Unlock — cartes NVIDIA prises en charge, accélérations mesurées, étapes d'installation",
@@ -36,8 +40,8 @@
     "lead": "Trois modules noyau en amont permettent à des cartes GeForce grand public d'atteindre un débit tensoriel que NVIDIA réserve à d'autres produits. Ce site rassemble ce qu'ils prennent en charge, ce qui a été mesuré sur la même carte avant et après, et ce qui casse.",
     "statIds": "ID PCI acceptés",
     "statIdsNote": "Sur AD102, GA102, GA103, GA104 et GA106 du module Ampere/Ada fusionné, plus TU102, TU104 et TU106 du module Turing séparé. Être accepté n'équivaut pas à un résultat confirmé.",
-    "statMeasured": "cartes avec des chiffres publiés sur carte identique",
-    "statMeasuredNote": "RTX 4090, RTX 4070 Ti SUPER et RTX 2080 Ti. Tout le reste repose sur des rapports d'utilisateurs ou n'est pas testé.",
+    "statMeasured": "cartes avec valeurs sur la même carte",
+    "statMeasuredNote": "Les RTX 4090 et RTX 4070 Ti SUPER ont été mesurées par ce projet. La RTX 2080 Ti porte une table publiée, recopiée du projet amont et non réexécutée ici. Le reste repose sur des rapports d'utilisateurs ou n'est pas testé.",
     "statGain": "gain tensoriel maximal",
     "statGainNote": "f16/f32 et bf16/f32 sur RTX 4090. FP32 et INT8 n'ont jamais été bridés et ne bougent pas.",
     "whatTitle": "Ce que fait le déblocage",
@@ -45,7 +49,7 @@
     "whatWarnTitle": "Le risque matériel est réel et documenté",
     "whatWarnBody": "Le déblocage écrit des registres speed-select et effectue un FLR avant le chargement du pilote. Conservez une entrée de démarrage d'origine non modifiée, validez un démarrage à froid avant de rendre quoi que ce soit persistant, et traitez le chemin AD103 comme expérimental — il n'a été validé que sur une seule carte.",
     "benchTitle": "Mesures sur carte identique",
-    "benchBody": "Chaque ligne ci-dessous compare l'origine et le déblocage sur la même carte avec le même binaire. Les modes déjà à pleine cadence sont omis ici et figurent en entier sur la page des benchmarks.",
+    "benchBody": "Chaque ligne ci-dessous compare origine et débloqué sur la même carte avec le même binaire. Les modes déjà à plein régime sont omis ici et figurent en entier sur la page de mesure. Les lignes de la RTX 2080 Ti sont recopiées de la table amont, non mesurées ici.",
     "colCard": "Carte",
     "colMode": "Mode",
     "colStock": "Origine",
@@ -70,7 +74,8 @@
     "chartStock": "série = 1,00×",
     "chartPeak": "maximum",
     "faqExpand": "Tout déplier",
-    "faqCollapse": "Tout replier"
+    "faqCollapse": "Tout replier",
+    "chartTranscribed": "transcrit"
   },
   "gpus": {
     "title": "Cartes NVIDIA prises en charge",
@@ -131,6 +136,12 @@
     "statusTitle": "État et notes",
     "benchTitle": "Débit mesuré",
     "benchMeta": "{sms} SM · pilote {driver}",
+    "benchPower": "limite {power} W",
+    "benchNoPower": "limite de puissance non relevée",
+    "benchIters": "{iters} itérations",
+    "provFirstParty": "mesuré sur le matériel de ce projet",
+    "provTranscribed": "transcrit depuis la table amont",
+    "provNote": "Ces valeurs sont recopiées de la table publiée par le projet amont et n'ont pas été remesurées ici. Citez-les comme une mesure de ce projet-là.",
     "colMode": "Mode",
     "colStock": "Origine",
     "colUnlocked": "Débloqué",
@@ -203,7 +214,7 @@
     "tableTitle": "Toutes les lignes, filtrables",
     "runsTitle": "Origine de ces mesures",
     "statRows": "lignes",
-    "statCards": "cartes mesurées",
+    "statCards": "cartes avec valeurs",
     "statPeak": "gain maximal",
     "statFlat": "lignes inchangées",
     "modes": {
@@ -219,7 +230,7 @@
       "colGain": "Gain",
       "colCard": "Carte",
       "tableTitle": "Toutes les cartes mesurées sur ce mode",
-      "tableNote": "Même carte, même pilote, même binaire. Le déverrouillage est la seule variable.",
+      "tableNote": "Même carte, même pilote, même binaire. Le déverrouillage est la seule variable. Les lignes marquées « transcrites » n'ont pas été exécutées ici : elles sont recopiées de la table publiée par le projet amont et ne constituent pas une reproduction.",
       "coverageTitle": "Couverture",
       "coverageBody": "Seules les cartes ayant une mesure sur la même carte figurent dans le tableau. Une carte absente n'a pas été mesurée sur ce chemin, ce qui n'est pas un échec.",
       "otherModes": "Autres modes mesurés",
@@ -264,10 +275,13 @@
         "body": "Une mesure différente des lignes de débit d'émission ci-dessus : un vrai GEMM cuBLAS sur Turing à quatre tailles M.N.K. Son 1,36–1,64× ne doit pas être moyenné avec les valeurs Ada."
       },
       "ceilingTitle": "Distance au pic de spécification",
-      "ceilingRow": "{card} : {value} {unit} mesurés face à un pic de spécification de {ceiling} {unit} — {pct}% de celui-ci."
+      "ceilingRow": "{card} : {value} {unit} face à un pic de spécification de {ceiling} {unit} — {pct}% de celui-ci.",
+      "provTranscribed": "transcrit",
+      "transcribedSuffix": " (transcrit, non mesuré ici)"
     },
     "modesTitle": "Benchmarks par chemin de calcul",
-    "modesBody": "Chaque carte a été mesurée sur plusieurs chemins d'instructions, et le déverrouillage n'en modifie qu'une partie. Regrouper les lignes selon ce qu'elles mesurent réellement évite de lire un 2,0× sur un chemin multiply-add fusionné comme un 2,0× sur tout."
+    "modesBody": "Chaque carte a été mesurée sur plusieurs chemins d'instructions, et le déverrouillage n'en modifie qu'une partie. Regrouper les lignes selon ce qu'elles mesurent réellement évite de lire un 2,0× sur un chemin multiply-add fusionné comme un 2,0× sur tout.",
+    "provNote": "La RTX 2080 Ti fait exception : ses quatre lignes sont recopiées de la table publiée par le projet amont et n'ont pas été mesurées ici. Tout le reste du tableau a été exécuté par ce projet."
   },
   "install": {
     "title": "Installer GPU Unlock",
@@ -336,5 +350,124 @@
     "licenseTitle": "Licence",
     "repoLink": "impacifist/Windows-GPU-UNLOCK sur GitHub",
     "faqLink": "Questions fréquentes"
+  },
+  "geo": {
+    "id": {
+      "metaTitle": "ID PCI {id} — compatibilité {chip}, {module}",
+      "metaDescription": "ID de périphérique PCI {id} sur la puce {chip} : état {status}. {cardLine}",
+      "title": "ID PCI {id}",
+      "intro": "Cet ID de périphérique appartient à la puce {chip}, génération {family}.",
+      "moduleSentence": "Il est accepté par le {module}.",
+      "cardKnown": "La carte est décrite ici comme {card}.",
+      "cardUnknown": "Aucune page de carte n'existe pour cet ID. Le module l'accepte, mais personne n'a documenté la carte.",
+      "factsTitle": "En bref",
+      "factChip": "Puce",
+      "factVendor": "Fabricant",
+      "factModule": "Module de déverrouillage",
+      "factStatus": "Statut",
+      "factFamily": "Génération",
+      "factCard": "Page de la carte",
+      "seeCard": "Ouvrir la page de la carte",
+      "seeAll": "Tous les ID PCI acceptés",
+      "relatedTitle": "ID de périphériques associés sur la même puce",
+      "status": {
+        "measured": "mesuré",
+        "reported": "rapporté",
+        "partial": "partiel",
+        "untested": "non testé",
+        "unsupported": "non pris en charge"
+      },
+      "metaNoCard": "Aucune page de carte"
+    },
+    "compare": {
+      "metaTitle": "{a} vs {b} — prise en charge comparée",
+      "metaDescription": "{a} et {b} : quel module de déverrouillage, ce qui est mesuré et quelle carte a publié des chiffres.",
+      "title": "{a} vs {b}",
+      "intro": "Les deux cartes sont acceptées par le {module}.",
+      "differentModule": "Les deux cartes utilisent des modules de déverrouillage différents : {aModule} et {bModule}.",
+      "verdictBoth": "Les deux cartes ont des mesures publiées sur la même carte, origine contre débloqué.",
+      "verdictOne": "Seule {name} a une mesure publiée sur la même carte.",
+      "verdictNone": "Aucune des deux cartes n'a de mesure publiée sur la même carte.",
+      "factsTitle": "Côte à côte",
+      "colCard": "Carte",
+      "colChip": "Puce",
+      "colStatus": "Statut",
+      "colGain": "Gain maximal sur la même carte",
+      "noGain": "non publié",
+      "relatedTitle": "Autres comparaisons",
+      "methodNote": "Les gains comparent l'origine et le débloqué sur la même carte avec le même binaire. Un chiffre absent n'est pas un zéro."
+    },
+    "best": {
+      "metaTitle": "{title} — GPU Unlock",
+      "metaDescription": "{description}",
+      "title": "{title}",
+      "intro": "{intro}",
+      "tableTitle": "Classé par gain sur la même carte",
+      "colCard": "Carte",
+      "colChip": "Puce",
+      "colGain": "Gain",
+      "colModes": "Chemins qui ont bougé",
+      "colStatus": "Statut",
+      "methodNote": "Classé selon les valeurs publiées sur la même carte. Une ligne transcrite est classée avec le même calcul mais n’est pas une reproduction ; une carte sans valeur figure en dernier, sans être notée zéro.",
+      "relatedTitle": "Autres cas d'usage",
+      "notPublished": "aucun chiffre publié",
+      "provTranscribed": "transcrit",
+      "provNote": "Les lignes marquées « transcrites » proviennent de la table publiée par le projet amont et n'ont pas été mesurées ici. Elles sont classées avec le même calcul, mais ne constituent pas une reproduction du résultat."
+    },
+    "method": {
+      "metaTitle": "Comment nous mesurons — GPU Unlock",
+      "metaDescription": "Le banc de test, les cartes, ce que signifie une ligne origine contre débloqué, ce que nous refusons de publier et les limites connues.",
+      "title": "Comment nous mesurons",
+      "intro": "Chaque chiffre de ce site correspond à une ligne d'un fichier du dépôt. Cette page précise quel fichier, quel banc de test, et ce que le chiffre ne couvre pas.",
+      "sectionHarness": "Les deux bancs de test",
+      "sectionStatus": "Ce que signifient les statuts",
+      "sectionRefused": "Ce que nous refusons de publier",
+      "sectionLimits": "Limites connues",
+      "colCard": "Carte",
+      "colChip": "Puce",
+      "colConfig": "Configuration",
+      "colProvenance": "Provenance",
+      "colEvidence": "Fichier de preuve",
+      "provFirstParty": "mesuré ici",
+      "provTranscribed": "transcrit",
+      "provExplain": "Une exécution marquée « transcrite » est recopiée de la table publiée par le projet amont et n'a pas été mesurée sur le matériel de ce projet. Sa preuve est plus faible : le dépôt ne contient aucun journal brut, seulement la copie. Les lignes concernées sont signalées comme transcrites partout où elles apparaissent."
+    },
+    "ids": {
+      "title": "Identifiants PCI NVIDIA",
+      "metaTitle": "{count} identifiants de périphérique NVIDIA pris en charge — GPU Unlock",
+      "metaDescription": "Tous les identifiants PCI acceptés par le module de déverrouillage, groupés par puce : {count} identifiants, et lesquels ont une fiche carte.",
+      "intro": "Chaque identifiant ci-dessous correspond à un périphérique reconnu par le module. {count} au total, groupés par puce, car la puce détermine le module applicable.",
+      "statIds": "identifiants acceptés",
+      "statWithCard": "avec fiche carte",
+      "statChips": "puces",
+      "installLink": "Compiler et installer",
+      "backLink": "Toutes les cartes",
+      "status": {
+        "measured": "mesuré",
+        "reported": "rapporté",
+        "partial": "partiel",
+        "untested": "non testé",
+        "unsupported": "non pris en charge"
+      }
+    },
+    "compares": {
+      "title": "Comparaisons de cartes",
+      "metaTitle": "{count} comparaisons de déverrouillage — GPU Unlock",
+      "metaDescription": "{count} paires de cartes d'une même génération : prise en charge mesurée, gains publiés, et cartes sans aucune valeur.",
+      "intro": "Les paires restent dans une même génération, pour que les deux moitiés aient été mesurées sur le même banc. {count} paires.",
+      "noGain": "non publié",
+      "methodNote": "1,00× signifie mesuré et inchangé. « non publié » signifie que personne n'a mesuré — ce n'est jamais la même chose."
+    },
+    "bests": {
+      "title": "Meilleure carte par charge de travail",
+      "metaTitle": "Meilleure carte NVIDIA par usage — GPU Unlock",
+      "metaDescription": "Quelle carte NVIDIA double le débit tensoriel sous GPU Unlock, classée par mesures publiées sur la même carte, et quels chemins n’ont jamais bougé.",
+      "intro": "{count} pages, une par question réellement tapée. Le groupe mesuré classe selon un chiffre publié ; le groupe par génération énumère une série et dit clairement quand rien n’a été mesuré.",
+      "groupMeasured": "Classées sur un gain mesuré",
+      "groupBoards": "Cartes par génération",
+      "ratedCount": "{count} classées",
+      "unmeasuredCount": "{count} non mesurées",
+      "noRated": "rien de mesuré ici"
+    }
   }
 }
