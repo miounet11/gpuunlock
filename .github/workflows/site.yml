@@ -2,15 +2,27 @@ name: site
 
 # The site carries factual claims (card status, measured ratios, upstream release pins).
 # Those drift silently when someone edits a data file and forgets the copy, so run the
-# checks on every push that touches the site or its data.
+# checks on every push that touches the site or its data. site/tests/ also reads
+# deploy/fleet/, kernel/gpu_unlock/ and docs/evidence/ directly, so those paths must
+# trigger the same checks even when no site/ file changed.
 on:
   push:
     paths:
       - "site/**"
+      - "deploy/**"
+      - "kernel/**"
+      - "docs/evidence/**"
+      - "Makefile"
+      - "tests/**"
       - ".github/workflows/site.yml"
   pull_request:
     paths:
       - "site/**"
+      - "deploy/**"
+      - "kernel/**"
+      - "docs/evidence/**"
+      - "Makefile"
+      - "tests/**"
       - ".github/workflows/site.yml"
   schedule:
     # Upstream can re-run a benchmark at any time. Without this, the copied evidence and
@@ -88,3 +100,17 @@ jobs:
           else
             gh issue create --title "$title" --body "$body"
           fi
+
+  # The host-side Python suite is Linux-only (GNU install -D, linux/*.h).
+  # It is not part of the `check` job, whose working-directory is site/.
+  core:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Host-side suite
+        run: make test

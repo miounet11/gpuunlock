@@ -242,10 +242,14 @@ fresh hardware state.
 
 ## Development and credits
 
-`make test` runs the host-side suite without accessing a GPU. With generated
-firmware available, it also exercises complete unlock transactions against mocked
-hardware. `make LLVM=1 -C kernel/gpu_unlock` builds the module with LLVM against
-the running kernel's headers.
+`make test` runs the host-side suite without accessing a GPU. It requires
+GNU/Linux: the packaging checks call GNU `install -D`, and the C shims under
+`tests/unlock_shim/` compile against the system's `linux/*.h` headers. On macOS
+those checks fail with `install: illegal option -- D` and missing
+`linux/types.h`; use a Linux container or the `core` CI job instead. With
+generated firmware available, it also exercises complete unlock transactions
+against mocked hardware. `make LLVM=1 -C kernel/gpu_unlock` builds the module
+with LLVM against the running kernel's headers.
 
 The Linux module and packaging derive from
 [Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock). The AD102 four-PLM
