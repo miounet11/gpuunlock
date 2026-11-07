@@ -37,7 +37,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # running build mid-flight.
 REMOTE=/opt/gpuunlock/site
 
-SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=accept-new -p "$PORT")
+SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=accept-new
+  -o ServerAliveInterval=10 -o ServerAliveCountMax=6 -p "$PORT")
 
 # `.git` never leaves this machine, so the sitemap's per-page dates have to be exported here
 # and travel as a file. Without it every URL falls back to one fixed date on the host — which
