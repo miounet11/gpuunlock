@@ -62,46 +62,52 @@ const LOCALES = ["en", "zh", "ja", "de", "fr", "es", "pt"] as const;
 // Which files actually feed each route. A page whose data changes should move its own
 // lastmod, not drag the whole sitemap forward.
 const DATA = ["src/data/devices.ts", "src/data/benchmarks.ts"];
-const MESSAGES = ["messages/en.json"];
 const INTENT_DATA = ["src/data/intents.ts", "src/data/families.ts"];
+const MESSAGES_BASE = "messages/en.json";
+
+/**
+ * next-intl falls back to en for untranslated keys, so a page depends on its own locale file
+ * first and on en for whatever is still missing. Registering only en meant a commit that
+ * touched zh.json alone left every Chinese page's lastmod where it was.
+ */
+function messagesFor(locale: string): string[] {
+  return locale === "en" ? [MESSAGES_BASE] : [`messages/${locale}.json`, MESSAGES_BASE];
+}
 
 const coreSources: Record<string, string[]> = {
-  "": [...DATA, ...MESSAGES, "src/app/[locale]/page.tsx"],
-  "/gpus": [...DATA, ...MESSAGES, "src/app/[locale]/gpus/page.tsx"],
+  "": [...DATA, "src/app/[locale]/page.tsx"],
+  "/gpus": [...DATA, "src/app/[locale]/gpus/page.tsx"],
   // The two hubs name every long-tail child, so a crawler that lands here reaches the
   // ID and comparison sets without waiting for a sitemap pass.
-  "/id": [...INTENT_DATA, ...DATA, ...MESSAGES, "src/app/[locale]/id/page.tsx"],
-  "/compare": [...INTENT_DATA, ...DATA, ...MESSAGES, "src/app/[locale]/compare/page.tsx"],
-  "/best": [...INTENT_DATA, ...DATA, ...MESSAGES, "src/app/[locale]/best/page.tsx"],
-  "/benchmarks": [...DATA, ...MESSAGES, "src/app/[locale]/benchmarks/page.tsx"],
-  "/windows": ["src/data/windows-port.ts", ...MESSAGES, "src/app/[locale]/windows/page.tsx"],
+  "/id": [...INTENT_DATA, ...DATA, "src/app/[locale]/id/page.tsx"],
+  "/compare": [...INTENT_DATA, ...DATA, "src/app/[locale]/compare/page.tsx"],
+  "/best": [...INTENT_DATA, ...DATA, "src/app/[locale]/best/page.tsx"],
+  "/benchmarks": [...DATA, "src/app/[locale]/benchmarks/page.tsx"],
+  "/windows": ["src/data/windows-port.ts", "src/app/[locale]/windows/page.tsx"],
   // Shared across every locale: the hub's lastmod follows its data, not the
   // home page's device data.
   "/downloads": [
     "src/data/categories.ts",
     "src/data/downloads.ts",
-    ...MESSAGES,
     "src/app/[locale]/downloads/page.tsx",
   ],
   // The measurement method page is what an answer engine cites when it needs to know
   // whether a number is comparable. It changes with the harness, not with the data.
-  "/how-we-measure": [...MESSAGES, "src/app/[locale]/how-we-measure/page.tsx"],
+  "/how-we-measure": ["src/app/[locale]/how-we-measure/page.tsx"],
 };
-const cardSource = [...DATA, ...MESSAGES, "src/app/[locale]/gpus/[slug]/page.tsx"];
+const cardSource = [...DATA, "src/app/[locale]/gpus/[slug]/page.tsx"];
 const modeSource = [
   "src/data/modes.ts",
   ...DATA,
-  ...MESSAGES,
   "src/app/[locale]/benchmarks/[mode]/page.tsx",
 ];
-const idSource = [...INTENT_DATA, ...DATA, ...MESSAGES, "src/app/[locale]/id/[pciId]/page.tsx"];
+const idSource = [...INTENT_DATA, ...DATA, "src/app/[locale]/id/[pciId]/page.tsx"];
 const compareSource = [
   ...INTENT_DATA,
   ...DATA,
-  ...MESSAGES,
   "src/app/[locale]/compare/[pair]/page.tsx",
 ];
-const bestSource = [...INTENT_DATA, ...DATA, ...MESSAGES, "src/app/[locale]/best/[useCase]/page.tsx"];
+const bestSource = [...INTENT_DATA, ...DATA, "src/app/[locale]/best/[useCase]/page.tsx"];
 
 /**
  * Six shards instead of one file. The old single sitemap was ~900 URLs and grew with
@@ -138,7 +144,7 @@ function shardPaths(id: ShardId): string[] {
 function shardSource(id: ShardId, path: string): string[] {
   switch (id) {
     case "core":
-      return coreSources[path] ?? MESSAGES;
+      return coreSources[path] ?? [];
     case "cards":
       return cardSource;
     case "modes":
@@ -166,10 +172,11 @@ export default async function sitemap({
   id: ShardId;
 }): Promise<MetadataRoute.Sitemap> {
   const paths = shardPaths(id);
-  // One git call per distinct source set, not per URL.
+  // One lookup per distinct source set, not per URL: 7 locales x N paths collapse to a
+  // handful of keys because the message files are part of the key.
   const stamp = new Map<string, Date>();
-  const modifiedFor = (path: string): Date => {
-    const sources = shardSource(id, path);
+  const modifiedFor = (locale: string, path: string): Date => {
+    const sources = [...shardSource(id, path), ...messagesFor(locale)];
     const key = sources.join("|");
     if (!stamp.has(key)) stamp.set(key, lastCommitFor(sources));
     return stamp.get(key)!;
@@ -178,7 +185,7 @@ export default async function sitemap({
   return LOCALES.flatMap((locale) =>
     paths.map((path) => ({
       url: `${SITE}/${locale}${path}`,
-      lastModified: modifiedFor(path),
+      lastModified: modifiedFor(locale, path),
       changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
       priority: priorityFor(id, path),
       alternates: {

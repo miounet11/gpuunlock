@@ -53,6 +53,34 @@ test("the deployed build reads dates exported from git, not the host's git", () 
   assert.match(exporter, /if \(!\(rel in dates\)\)/, "first sighting of a path must win");
 });
 
+test("each locale's own messages file feeds its lastmod", () => {
+  // next-intl falls back to en for untranslated keys but prefers the locale's own file.
+  // Registering only messages/en.json meant a commit touching zh.json alone left every
+  // Chinese page's lastmod where it was. Verified by rebuilding with one locale's date
+  // pushed forward: that locale's URLs moved, the other six stayed put.
+  assert.match(
+    sitemap,
+    /function messagesFor\(locale: string\)/,
+    "messages must be resolved per locale",
+  );
+  assert.match(
+    sitemap,
+    /`messages\/\$\{locale\}\.json`/,
+    "the locale's own messages file must be in its source set",
+  );
+  assert.match(
+    sitemap,
+    /\.\.\.messagesFor\(locale\)/,
+    "modifiedFor must fold the locale's messages into the source set",
+  );
+  // A missing entry must not silently reuse one shared array for every locale.
+  assert.doesNotMatch(
+    code,
+    /MESSAGES\b(?!_BASE)/,
+    "the old shared MESSAGES constant must be gone",
+  );
+});
+
 test("a build without git history still yields a valid date", () => {
   // Shallow clones and tarballs have no history; the fallback must be a fixed date so the
   // output stays deterministic instead of injecting the build clock.
