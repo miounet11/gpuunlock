@@ -14,7 +14,7 @@
     "sync:evidence": "node scripts/sync-upstream-evidence.mjs",
     "check:evidence": "node scripts/check-upstream-evidence.mjs",
     "verify:deploy": "node scripts/verify-deployment.mjs",
-    "submit:indexnow": "node scripts/indexnow.mjs"
+    "submit:indexnow": "node --dns-result-order=ipv4first scripts/indexnow.mjs"
   },
   "dependencies": {
     "next": "^15.5.4",
