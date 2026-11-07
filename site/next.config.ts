@@ -29,6 +29,20 @@ const nextConfig: NextConfig = {
         destination: "https://gpu-unlock.com/:locale/faq",
         statusCode: 301,
       },
+      // robots.txt and sitemap.xml exist once, at the root. next-intl's middleware still
+      // catches the locale-prefixed guesses and the app answers 404, which the access log
+      // shows crawlers walking into (21 hits each in 14 days). Send them to the real file.
+      // `redirects()` runs before middleware, so these never reach the locale router.
+      {
+        source: "/:locale(en|zh|ja|de|fr|es|pt)/robots.txt",
+        destination: "/robots.txt",
+        statusCode: 301,
+      },
+      {
+        source: "/:locale(en|zh|ja|de|fr|es|pt)/sitemap.xml",
+        destination: "/sitemap.xml",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

@@ -39,6 +39,13 @@ REMOTE=/opt/gpuunlock/site
 
 SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=accept-new -p "$PORT")
 
+# `.git` never leaves this machine, so the sitemap's per-page dates have to be exported here
+# and travel as a file. Without it every URL falls back to one fixed date on the host — which
+# is exactly what the live sitemap showed until this was added. Generated before the rsync
+# because `--delete` would otherwise remove the copy already on the server.
+echo "==> exporting git dates for lastmod"
+cd "$ROOT" && npm run --silent export:dates
+
 echo "==> syncing source to $USER@$HOST:$REMOTE"
 rsync -az --delete \
   --exclude node_modules \

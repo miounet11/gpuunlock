@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import type { MetadataRoute } from "next";
 import { DEVICES } from "@/data/devices";
 import { BENCH_RUNS } from "@/data/benchmarks";
@@ -14,7 +15,36 @@ import { SITE } from "@/lib/site";
  */
 const FALLBACK = new Date("2026-10-25T00:00:00Z");
 
+/**
+ * Committed alongside the source by `scripts/export-git-dates.mjs`, because deploy.sh syncs
+ * with `--exclude '.git'` and builds on the host: `git log` fails there and every URL would
+ * otherwise collapse onto FALLBACK, which is what the live sitemap did until now.
+ */
+let manifest: Record<string, string> | null | undefined;
+function dateManifest(): Record<string, string> | null {
+  if (manifest !== undefined) return manifest;
+  try {
+    manifest = JSON.parse(readFileSync(".git-dates.json", "utf8")) as Record<string, string>;
+  } catch {
+    manifest = null;
+  }
+  return manifest;
+}
+
 function lastCommitFor(paths: string[]): Date {
+  // A page is as current as its most recently changed input.
+  const dates = dateManifest();
+  if (dates) {
+    let newest = 0;
+    for (const path of paths) {
+      const iso = dates[path];
+      if (!iso) continue;
+      const at = Date.parse(iso);
+      if (at > newest) newest = at;
+    }
+    if (newest) return new Date(newest);
+  }
+
   try {
     const out = execFileSync(
       "git",
@@ -45,6 +75,14 @@ const coreSources: Record<string, string[]> = {
   "/best": [...INTENT_DATA, ...DATA, ...MESSAGES, "src/app/[locale]/best/page.tsx"],
   "/benchmarks": [...DATA, ...MESSAGES, "src/app/[locale]/benchmarks/page.tsx"],
   "/windows": ["src/data/windows-port.ts", ...MESSAGES, "src/app/[locale]/windows/page.tsx"],
+  // Shared across every locale: the hub's lastmod follows its data, not the
+  // home page's device data.
+  "/downloads": [
+    "src/data/categories.ts",
+    "src/data/downloads.ts",
+    ...MESSAGES,
+    "src/app/[locale]/downloads/page.tsx",
+  ],
   // The measurement method page is what an answer engine cites when it needs to know
   // whether a number is comparable. It changes with the harness, not with the data.
   "/how-we-measure": [...MESSAGES, "src/app/[locale]/how-we-measure/page.tsx"],

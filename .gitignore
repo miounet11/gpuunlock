@@ -29,3 +29,9 @@ Module.symvers
 site/node_modules/
 site/.next/
 site/tsconfig.tsbuildinfo
+# Generated per-deploy from git history by scripts/export-git-dates.mjs
+site/.git-dates.json
+
+# Editor / agent scratch state (not project source)
+/.clavue/
+/.cursor/

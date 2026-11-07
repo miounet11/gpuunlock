@@ -36,6 +36,23 @@ test("each route declares the files it is built from", () => {
   assert.match(sitemap, /cardSource/, "per-card pages need their own source set");
 });
 
+test("the deployed build reads dates exported from git, not the host's git", () => {
+  // deploy.sh syncs with --exclude '.git' and builds on the server, so `git log` cannot work
+  // there. The manifest is the only thing that carries the dates across; if this lookup
+  // disappears the live sitemap silently goes back to one date for every URL.
+  assert.match(code, /\.git-dates\.json/, "sitemap must read the exported date manifest");
+  assert.match(code, /readFileSync/, "the manifest is read from disk");
+
+  const exporter = readFileSync(
+    new URL("../scripts/export-git-dates.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.match(exporter, /--format=__%cI|__%cI/, "exporter must use committer ISO dates");
+  assert.match(exporter, /site\//, "exporter must strip the repo-root prefix");
+  // Newest-first traversal is what makes "first sighting wins" correct.
+  assert.match(exporter, /if \(!\(rel in dates\)\)/, "first sighting of a path must win");
+});
+
 test("a build without git history still yields a valid date", () => {
   // Shallow clones and tarballs have no history; the fallback must be a fixed date so the
   // output stays deterministic instead of injecting the build clock.
