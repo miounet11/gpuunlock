@@ -6,6 +6,11 @@ import { BENCH_RUNS } from "@/data/benchmarks";
 import { measuredGroups } from "@/data/modes";
 import { BEST_FOR, COMPARISONS, PCI_INTENTS } from "@/data/intents";
 import { SITE } from "@/lib/site";
+import {
+  messagesFor,
+  newestFromManifest,
+  type DateManifest,
+} from "@/lib/sitemap-dates";
 
 /**
  * `lastModified: new Date()` stamps every URL with the build time, so each deploy told
@@ -20,11 +25,11 @@ const FALLBACK = new Date("2026-10-25T00:00:00Z");
  * with `--exclude '.git'` and builds on the host: `git log` fails there and every URL would
  * otherwise collapse onto FALLBACK, which is what the live sitemap did until now.
  */
-let manifest: Record<string, string> | null | undefined;
-function dateManifest(): Record<string, string> | null {
+let manifest: DateManifest | null | undefined;
+function dateManifest(): DateManifest | null {
   if (manifest !== undefined) return manifest;
   try {
-    manifest = JSON.parse(readFileSync(".git-dates.json", "utf8")) as Record<string, string>;
+    manifest = JSON.parse(readFileSync(".git-dates.json", "utf8")) as DateManifest;
   } catch {
     manifest = null;
   }
@@ -32,18 +37,8 @@ function dateManifest(): Record<string, string> | null {
 }
 
 function lastCommitFor(paths: string[]): Date {
-  // A page is as current as its most recently changed input.
-  const dates = dateManifest();
-  if (dates) {
-    let newest = 0;
-    for (const path of paths) {
-      const iso = dates[path];
-      if (!iso) continue;
-      const at = Date.parse(iso);
-      if (at > newest) newest = at;
-    }
-    if (newest) return new Date(newest);
-  }
+  const fromManifest = newestFromManifest(paths, dateManifest());
+  if (fromManifest) return fromManifest;
 
   try {
     const out = execFileSync(
@@ -63,17 +58,6 @@ const LOCALES = ["en", "zh", "ja", "de", "fr", "es", "pt"] as const;
 // lastmod, not drag the whole sitemap forward.
 const DATA = ["src/data/devices.ts", "src/data/benchmarks.ts"];
 const INTENT_DATA = ["src/data/intents.ts", "src/data/families.ts"];
-const MESSAGES_BASE = "messages/en.json";
-
-/**
- * next-intl falls back to en for untranslated keys, so a page depends on its own locale file
- * first and on en for whatever is still missing. Registering only en meant a commit that
- * touched zh.json alone left every Chinese page's lastmod where it was.
- */
-function messagesFor(locale: string): string[] {
-  return locale === "en" ? [MESSAGES_BASE] : [`messages/${locale}.json`, MESSAGES_BASE];
-}
-
 const coreSources: Record<string, string[]> = {
   "": [...DATA, "src/app/[locale]/page.tsx"],
   "/gpus": [...DATA, "src/app/[locale]/gpus/page.tsx"],
@@ -144,7 +128,10 @@ function shardPaths(id: ShardId): string[] {
 function shardSource(id: ShardId, path: string): string[] {
   switch (id) {
     case "core":
-      return coreSources[path] ?? [];
+      // `shardPaths("core")` is `Object.keys(coreSources)`, so a miss is unreachable today.
+      // Falling back to the route's own page file rather than to `[]` keeps a future entry
+      // that forgets its source list from silently getting a lastmod that ignores its code.
+      return coreSources[path] ?? [`src/app/[locale]${path}/page.tsx`];
     case "cards":
       return cardSource;
     case "modes":
