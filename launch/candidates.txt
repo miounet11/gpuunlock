@@ -1,0 +1,18 @@
+# Candidate submission URLs triaged by scan_eligible.py (2026-11-01).
+# One URL per line; blank lines and # comments are ignored.
+# Keep this list in sync with the runs recorded in launch/REPORT.md §2.1.
+
+# --- eligible (E1-E6 all pass) ---
+https://www.opensourcealternative.to/submit
+https://morefunz.com/submit-url
+https://www.zearches.com/submit-website-free.php
+https://www.jayde.com/submit.html
+
+# --- excluded, with the first blocker that fired ---
+https://gainweb.org/submit.php          # login
+https://scrubtheweb.com/addurl.html     # login
+https://www.tinystartups.com/submit     # login
+https://pitchwall.co/submit             # no_form (paid plan gate)
+https://aitoolsdirectory.com/submit-tool  # no_form (JS-rendered)
+https://www.exactseek.com/add.html      # captcha (turnstile)
+https://www.launchingnext.com/submit/   # captcha (math challenge)
