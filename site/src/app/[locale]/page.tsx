@@ -4,6 +4,8 @@ import { DEVICES, acceptedCount } from "@/data/devices";
 import { BENCH_RUNS } from "@/data/benchmarks";
 import { isTranscribed } from "@/data/intents";
 import { GainChart } from "@/components/gain-chart";
+import { CategoryGrid } from "@/components/category-grid";
+import { Header } from "@/components/header";
 import { jsonLdGraph, organizationLd, pageLd, websiteLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { REPOS, SITE , INSTALL_SITE } from "@/lib/site";
@@ -43,6 +45,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("home");
+  const nav = await getTranslations("nav");
+  const d = await getTranslations("downloads");
   const measured = DEVICES.filter((d) => d.status === "measured");
   const reported = DEVICES.filter((d) => d.status === "reported");
 
@@ -220,6 +224,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           — {t("upstreamTuring")}
         </li>
       </ul>
+      </section>
+
+      {/* Fleet-wide download hub: the shared category and the recommended trio
+          are visible from the home page of every locale. */}
+      <section className="section" id="ai-software-downloads">
+        <Header label={nav("downloads")} />
+        <h2>{d("title")}</h2>
+        <p>{d("body")}</p>
+        <CategoryGrid label={d("categoriesLabel")} />
+        <p className="hero-actions">
+          <Link className="btn" href="/downloads">
+            {d("softwareTitle")}
+          </Link>
+        </p>
       </section>
     </div>
   );

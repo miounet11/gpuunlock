@@ -31,7 +31,8 @@
     "deviceIds": "设备 ID",
     "compares": "对比",
     "bestFor": "按负载选卡",
-    "howWeMeasure": "我们如何测量"
+    "howWeMeasure": "我们如何测量",
+    "downloads": "AI 软件下载"
   },
   "home": {
     "title": "GPU Unlock — 支持的 NVIDIA 显卡、实测提速与安装步骤",
@@ -469,5 +470,12 @@
       "unmeasuredCount": "{count} 项未实测",
       "noRated": "这里没有实测数据"
     }
+  },
+  "downloads": {
+    "title": "AI 软件下载",
+    "body": "头部 AI 软件的官方、镜像与源码下载地址，主推 imux、clavue、clavuebot。",
+    "categoriesLabel": "下载分类",
+    "softwareTitle": "推荐软件",
+    "softwareBody": "按推荐优先级排序，每项提供版本、平台与多个下载地址。"
   }
 }

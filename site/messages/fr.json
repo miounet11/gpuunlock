@@ -31,7 +31,8 @@
     "deviceIds": "Identifiants",
     "compares": "Comparaisons",
     "bestFor": "Meilleur par usage",
-    "howWeMeasure": "Notre méthode"
+    "howWeMeasure": "Notre méthode",
+    "downloads": "Téléchargements de logiciels IA"
   },
   "home": {
     "title": "GPU Unlock — cartes NVIDIA prises en charge, accélérations mesurées, étapes d'installation",
@@ -469,5 +470,12 @@
       "unmeasuredCount": "{count} non mesurées",
       "noRated": "rien de mesuré ici"
     }
+  },
+  "downloads": {
+    "title": "Téléchargements de logiciels IA",
+    "body": "Adresses officielles, miroirs et sources des principaux logiciels IA. En vedette : imux, clavue, clavuebot.",
+    "categoriesLabel": "Catégories de téléchargement",
+    "softwareTitle": "Logiciels recommandés",
+    "softwareBody": "Classés par priorité de recommandation, avec version, plateformes et plusieurs adresses de téléchargement."
   }
 }

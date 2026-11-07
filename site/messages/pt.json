@@ -31,7 +31,8 @@
     "deviceIds": "IDs de dispositivo",
     "compares": "Comparações",
     "bestFor": "Melhor por carga",
-    "howWeMeasure": "Como medimos"
+    "howWeMeasure": "Como medimos",
+    "downloads": "Downloads de software de IA"
   },
   "home": {
     "title": "GPU Unlock — placas NVIDIA suportadas, ganhos medidos e passos de instalação",
@@ -469,5 +470,12 @@
       "unmeasuredCount": "{count} sem medição",
       "noRated": "nada medido aqui"
     }
+  },
+  "downloads": {
+    "title": "Downloads de software de IA",
+    "body": "Endereços oficiais, espelhos e de código-fonte dos principais softwares de IA. Destaques: imux, clavue, clavuebot.",
+    "categoriesLabel": "Categorias de download",
+    "softwareTitle": "Software recomendado",
+    "softwareBody": "Ordenado por prioridade de recomendação, com versão, plataformas e vários endereços de download."
   }
 }

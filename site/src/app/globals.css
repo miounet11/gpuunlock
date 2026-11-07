@@ -1664,3 +1664,137 @@ pre:hover .copy-btn,
     top: 1.6rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   AI software download hub — shared by every locale / site
+--------------------------------------------------------------------------- */
+
+.download-featured {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.download-featured-lead {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.download-featured-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.download-featured-list a {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.download-category-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.download-category-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.download-category-body {
+  padding: 1.1rem;
+}
+
+.download-category-body h3 {
+  margin: 0.6rem 0 0.4rem;
+}
+
+.download-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem;
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.download-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.download-card-head h3 {
+  margin: 0;
+}
+
+.download-recommended {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--accent-dim);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.download-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.download-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.download-link-kind {
+  flex: none;
+  min-width: 5rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+  .download-featured {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .download-list {
+    grid-template-columns: 1fr;
+  }
+}

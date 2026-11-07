@@ -31,7 +31,8 @@
     "deviceIds": "Device IDs",
     "compares": "Comparisons",
     "bestFor": "Best by workload",
-    "howWeMeasure": "How we measure"
+    "howWeMeasure": "How we measure",
+    "downloads": "AI software downloads"
   },
   "home": {
     "title": "GPU Unlock — which NVIDIA cards are supported, and the measured numbers",
@@ -469,5 +470,12 @@
       "unmeasuredCount": "{count} unmeasured",
       "noRated": "nothing measured here"
     }
+  },
+  "downloads": {
+    "title": "AI software downloads",
+    "body": "Official, mirror and source download addresses for leading AI software. Featured: imux, clavue, clavuebot.",
+    "categoriesLabel": "Download categories",
+    "softwareTitle": "Recommended software",
+    "softwareBody": "Ranked by recommendation priority. Every entry lists its version, platforms and multiple download addresses."
   }
 }

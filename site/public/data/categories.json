@@ -1,0 +1,12 @@
+{
+  "categories": [
+    {
+      "id": "ai-software-downloads",
+      "title": "AI 软件下载",
+      "description": "头部 AI 软件的官方、镜像与源码下载地址，主推 imux、clavue、clavuebot。",
+      "image": "/images/downloads/ai-software.webp",
+      "scope": "all-sites",
+      "href": "/downloads"
+    }
+  ]
+}

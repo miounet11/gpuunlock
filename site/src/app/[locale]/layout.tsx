@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { SITE_NAME, REPOS, INSTALL_SITE } from "@/lib/site";
 import { FRIEND_SITES, friendUrl } from "@/data/friends";
 import { NavShell } from "@/components/nav-shell";
+import { Navigation } from "@/components/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 
@@ -109,6 +110,8 @@ export default async function LocaleLayout({
                 <a href={REPOS.usage} className="nav-link" rel="noopener noreferrer">
                   GitHub
                 </a>
+                {/* Shared across the fleet: the hub is not a per-host page. */}
+                <Navigation label={nav.downloads ?? "AI software downloads"} />
               </NavShell>
             </div>
           </header>
@@ -126,6 +129,9 @@ export default async function LocaleLayout({
                 <div>
                   <h3>{nav.footerExplore ?? "Explore"}</h3>
                   <ul>
+                    <li>
+                      <Link href="/downloads">{nav.downloads ?? "AI software downloads"}</Link>
+                    </li>
                     <li>
                       <Link href="/gpus">{nav.gpus ?? "Cards"}</Link>
                     </li>

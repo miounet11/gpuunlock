@@ -31,7 +31,8 @@
     "deviceIds": "デバイス ID",
     "compares": "比較",
     "bestFor": "用途別に選ぶ",
-    "howWeMeasure": "測定方法"
+    "howWeMeasure": "測定方法",
+    "downloads": "AI ソフトウェア ダウンロード"
   },
   "home": {
     "title": "GPU Unlock — 対応 NVIDIA カード、実測の高速化、導入手順",
@@ -469,5 +470,12 @@
       "unmeasuredCount": "{count} 件は未実測",
       "noRated": "ここに実測はありません"
     }
+  },
+  "downloads": {
+    "title": "AI ソフトウェア ダウンロード",
+    "body": "主要 AI ソフトウェアの公式・ミラー・ソースのダウンロード先。imux、clavue、clavuebot を優先表示。",
+    "categoriesLabel": "ダウンロード分類",
+    "softwareTitle": "おすすめソフトウェア",
+    "softwareBody": "推奨順に並べ、バージョン、対応プラットフォーム、複数のダウンロード先を掲載。"
   }
 }

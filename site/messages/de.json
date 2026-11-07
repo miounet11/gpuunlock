@@ -31,7 +31,8 @@
     "deviceIds": "Geräte-IDs",
     "compares": "Vergleiche",
     "bestFor": "Beste je Arbeitslast",
-    "howWeMeasure": "Wie wir messen"
+    "howWeMeasure": "Wie wir messen",
+    "downloads": "KI-Software-Downloads"
   },
   "home": {
     "title": "GPU Unlock — unterstützte NVIDIA-Karten, gemessene Beschleunigung, Installationsschritte",
@@ -469,5 +470,12 @@
       "unmeasuredCount": "{count} ungemessen",
       "noRated": "hier nichts gemessen"
     }
+  },
+  "downloads": {
+    "title": "KI-Software-Downloads",
+    "body": "Offizielle, Spiegel- und Quelladressen führender KI-Software. Empfohlen: imux, clavue, clavuebot.",
+    "categoriesLabel": "Download-Kategorien",
+    "softwareTitle": "Empfohlene Software",
+    "softwareBody": "Nach Empfehlungspriorität sortiert, mit Version, Plattformen und mehreren Download-Adressen."
   }
 }
