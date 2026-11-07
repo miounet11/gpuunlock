@@ -14,7 +14,15 @@ export const metadata: Metadata = {
   // explicit `index, follow` on this layout landed next to it — every 404 carried both
   // tags, contradicting itself. Absence of the tag means indexable, which is what every
   // real page wants, so the declaration was doing nothing except fighting the 404.
-  icons: { icon: "/favicon.svg" },
+  // Browsers and iOS ask for these two paths unconditionally; the crawl log showed
+  // /favicon.ico 141 times and /apple-touch-icon.png 68 times over 14 days, all 404.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
