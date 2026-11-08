@@ -75,5 +75,10 @@ test("the rewrite only applies to methods whose body is not consumed", () => {
 });
 
 test("the matcher still covers the locale-less root", () => {
-  assert.match(middleware, /matcher: \["\/"/, "the root path must be matched");
+  // Formatting-agnostic on purpose: the matcher grew to three entries, so pinning the
+  // original single-line literal would fail for a cosmetic change while saying nothing
+  // about whether "/" is actually matched.
+  const matcher = middleware.match(/matcher:\s*\[([\s\S]*?)\],\s*\};/)?.[1];
+  assert.ok(matcher, "middleware must export a matcher");
+  assert.match(matcher, /(^|[\s,[])"\/"/, "the root path must be matched");
 });

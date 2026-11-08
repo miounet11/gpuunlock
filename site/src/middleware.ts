@@ -36,5 +36,17 @@ export default function middleware(request: NextRequest): NextResponse {
 }
 
 export const config = {
-  matcher: ["/", "/(en|zh|ja|de|fr|es|pt)/:path*"],
+  // `localePrefix: "always"` puts every page under /<locale>. A request without one used to
+  // skip this middleware entirely — the matcher listed only "/" and the locale pattern — and
+  // fall through to the 404 route: 147 times in 14 days, from YandexBot and ClaudeBot
+  // guessing bare paths (e.g. /id/10de-249c, /downloads). Covering the bare paths lets
+  // next-intl answer with its 301 to the default locale instead.
+  matcher: [
+    "/",
+    "/(en|zh|ja|de|fr|es|pt)/:path*",
+    // Every other page path, excluding what nginx serves directly and what must stay 404
+    // (build assets, the root icons/sitemap/robots/llms files, the IndexNow key, and
+    // /.well-known).
+    "/((?!_next|api|icon\\.ico|favicon|apple-touch-icon|sitemap|robots\\.txt|llms|data/|images/|\\.well-known|[0-9a-f]{32}\\.txt).*)",
+  ],
 };
