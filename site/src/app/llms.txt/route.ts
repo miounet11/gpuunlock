@@ -55,6 +55,9 @@ export function GET() {
   lines.push(
     `- [FAQ](${INSTALL_SITE}/en/faq): module choice, Windows support, safety, failure modes`,
   );
+  lines.push(
+    `- [Which model fits your PC](${SITE}/en/model-fit): local LLM quant sizes vs VRAM+RAM, with the machine-readable table at ${SITE}/data/model-fit.json`,
+  );
   lines.push("");
   // One line per mode, generated from MODE_GROUPS so a new measured mode appears here
   // without a second edit. These pages answer "what can this card do on this path", which

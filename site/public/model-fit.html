@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which model fits your PC?</title>
+<meta name="description" content="Local LLM quant variants sized against VRAM + system RAM">
+<style>
+:root{color-scheme:light dark}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1040px;margin:0 auto;padding:24px;line-height:1.5}
+h1{font-size:1.7rem;margin:0 0 .2rem} h2{font-size:1.15rem;margin:1.8rem 0 .5rem}
+.sub{color:#888;margin:0 0 1.2rem} figure{margin:1rem 0} figure img{max-width:100%;height:auto;border:1px solid #8886}
+figcaption{color:#888;font-size:.85rem}
+table{border-collapse:collapse;width:100%;margin:.4rem 0 1rem;font-size:.9rem}
+th,td{border:1px solid #8886;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#76b90022} small,sup{color:#888}
+.note{background:#76b90012;border-left:3px solid #76b900;padding:10px 14px;margin:1rem 0}
+a{color:#5a8f00} footer{margin-top:2rem;border-top:1px solid #8886;padding-top:1rem;color:#888;font-size:.85rem}
+</style></head><body>
+<h1>Which model fits your PC?</h1>
+<p class="sub">Local LLM quant variants sized against VRAM + system RAM</p>
+<figure><img src="/model-fit.png" alt="Original local LLM sizing chart"><figcaption>Original chart; the tables below are a transcription of it.</figcaption></figure>
+<p class="note">Transcribed from the Project Maya sizing table (project-maya/docs/MEMORY.md). Sizes are approximate; treat this as an index, not a sizing guarantee.</p>
+<p><strong>Runs on legend:</strong> NVIDIA, AMD, Mac* — * unified/shared memory, see Key Takeaways</p>
+<nav><a href="/data/model-fit.json">Machine-readable data (JSON)</a></nav>
+
+<h2>Which model fits your PC</h2>
+<table>
+<thead><tr><th>Model</th><th>Variant / quant</th><th>Download</th><th>Whole model</th><th>VRAM + RAM</th><th>Runs on</th></tr></thead>
+<tbody>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>Maya-XS <small>— a 24 GB GPU + 64 GB RAM, at 128K context</small></td>
+<td>73 GB</td>
+<td>80 GB</td>
+<td>88 GB</td>
+<td>NVIDIA, AMD, Mac*</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>Maya-S24 (for GPUs of 24 GB or less)</td>
+<td>95 GB</td>
+<td>102 GB</td>
+<td>128 GB</td>
+<td>NVIDIA, AMD, Mac*</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>Maya-S (default)</td>
+<td>97 GB</td>
+<td>104 GB</td>
+<td>128 GB</td>
+<td>NVIDIA, AMD, Mac*</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>Maya-M</td>
+<td>116 GB</td>
+<td>124 GB</td>
+<td>160 GB</td>
+<td>NVIDIA, AMD, Mac*</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>Maya-M-Derisked (experimental)</td>
+<td>116 GB</td>
+<td>124 GB</td>
+<td>160 GB</td>
+<td>NVIDIA, AMD, Mac*</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>Maya-L</td>
+<td>156 GB</td>
+<td>164 GB</td>
+<td>192 GB</td>
+<td>NVIDIA, AMD, Mac*</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>EXL3 3.05 bpw (turboderp)</td>
+<td>125 GB</td>
+<td>133 GB</td>
+<td>160 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>EXL3 4.05 bpw (turboderp)</td>
+<td>165 GB</td>
+<td>173 GB</td>
+<td>192 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>Maya-XS<sup>1</sup></td>
+<td>277 GB</td>
+<td>121 GB</td>
+<td>128 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>Maya-S (default)<sup>1</sup></td>
+<td>340 GB</td>
+<td>186 GB</td>
+<td>224 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>UD-IQ1_M (unsloth)<sup>1</sup></td>
+<td>301 GB</td>
+<td>140 GB</td>
+<td>160 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>UD-IQ3_S (unsloth)<sup>1</sup></td>
+<td>424 GB</td>
+<td>263 GB</td>
+<td>288 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>UD-Q8_K_XL (unsloth)<sup>1</sup></td>
+<td>470 GB</td>
+<td>306 GB</td>
+<td>384 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>EXL3 2.9 bpw (LibertAIDAI)</td>
+<td>414 GB</td>
+<td>230 GB</td>
+<td>256 GB</td>
+<td>NVIDIA, AMD (x86-64)</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>EXL3 3.5 bpw (LibertAIDAI)</td>
+<td>461 GB</td>
+<td>280 GB</td>
+<td>320 GB</td>
+<td>NVIDIA, AMD (x86-64)</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>Abliterated Mix-128G (orcarouter)<sup>1</sup></td>
+<td>275 GB</td>
+<td>114 GB</td>
+<td>128 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>Abliterated Mix-256G (orcarouter)<sup>1</sup></td>
+<td>397 GB</td>
+<td>236 GB</td>
+<td>256 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash</td>
+<td>Maya-XS</td>
+<td>93 GB</td>
+<td>100 GB</td>
+<td>128 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash</td>
+<td>Maya-S</td>
+<td>122 GB</td>
+<td>130 GB</td>
+<td>160 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash</td>
+<td>EXL3 3.5 bpw (Mia-AiLab)</td>
+<td>197 GB</td>
+<td>250 GB</td>
+<td>256 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>Qwen-3.8-Flash-Next</td>
+<td>UD-IQ2_XS (unsloth)<sup>2</sup></td>
+<td>80 GB</td>
+<td>47 GB</td>
+<td>64 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+<tr>
+<td>Qwen-3.8-Flash-Next</td>
+<td>CYBER-FROST Q5_K_M<sup>2</sup></td>
+<td>113 GB</td>
+<td>84 GB</td>
+<td>96 GB</td>
+<td>NVIDIA, AMD</td>
+</tr>
+</tbody></table>
+
+<h2>Key takeaways</h2>
+<ul>
+<li>More GPU memory is faster than the same amount in RAM.</li>
+<li>On a Strix Halo, Gorgon Halo or a Mac, the memory is shared: count it once, and keep about 16 GB for the system.</li>
+<li>GLM-5.3-Flash keeps its context in RAM and it is small (about 0.2 GB at the default 32K): longer contexts barely move the numbers.</li>
+<li>What does not fit in VRAM + RAM is read from the SSD while the model answers: it works, but the further below the recommended size you are, the slower it gets.</li>
+</ul>
+
+<h2>Examples (VRAM + RAM)</h2>
+<table>
+<thead><tr><th>PC</th><th>Total</th><th>Fits fully in memory</th><th>Also runs, slower (SSD spill)</th></tr></thead>
+<tbody>
+<tr>
+<td>16 GB GPU + 48 GB RAM</td>
+<td>64 GB</td>
+<td>Qwen UD-IQ2_XS</td>
+<td>GLM Maya-XS, GLM Maya-S24</td>
+</tr>
+<tr>
+<td>24 GB GPU + 64 GB RAM</td>
+<td>88 GB</td>
+<td>GLM Maya-XS, Qwen UD-IQ2_XS</td>
+<td>GLM Maya-S24, Qwen CYBER-FROST</td>
+</tr>
+<tr>
+<td>32 GB GPU + 96 GB RAM, or a 128 GB Strix/Gorgon Halo</td>
+<td>128 GB</td>
+<td>GLM Maya-S / S24, DeepSeek Maya-XS, MiniMax Maya-XS, DeepSeek Mix-128G, Qwen CYBER-FROST</td>
+<td>GLM Maya-M</td>
+</tr>
+<tr>
+<td>48 GB of GPUs + 128 GB RAM</td>
+<td>176 GB</td>
+<td>the above + GLM Maya-M and EXL3 3.05, MiniMax Maya-S, DeepSeek UD-IQ1_M</td>
+<td>GLM Maya-L, DeepSeek Maya-S</td>
+</tr>
+<tr>
+<td>64 GB of GPUs + 128 GB RAM, or a 192 GB Gorgon Halo</td>
+<td>192 GB</td>
+<td>the above + GLM Maya-L and EXL3 4.05</td>
+<td>DeepSeek Maya-S</td>
+</tr>
+<tr>
+<td>64+ GB of GPUs + 192 GB RAM</td>
+<td>256 GB</td>
+<td>the above + DeepSeek Maya-S, EXL3 2.9, Mix-256G, MiniMax EXL3</td>
+<td>DeepSeek UD-IQ3_S, EXL3 3.5</td>
+</tr>
+<tr>
+<td>a large-RAM server (384 GB or more)</td>
+<td>384 GB</td>
+<td>every model, DeepSeek UD-Q8_K_XL included</td>
+<td>-</td>
+</tr>
+</tbody></table>
+
+<h2>The floor</h2>
+<ul>
+<li>Even smaller setups run.</li>
+<li>Need a supported GPU.</li>
+<li>32 GB of RAM.</li>
+</ul>
+
+<h2>Footnotes</h2>
+<ol>
+<li>Mac (Apple Silicon) support is experimental, GLM-5.3-Flash&#x27;s GGUF quants only.</li>
+<li>DeepSeek&#x27;s download includes its n-gram (Engram) tables, which always stay on the SSD and never count toward memory.</li>
+<li>Qwen&#x27;s n-gram table also stays on the SSD.</li>
+</ol>
+
+<footer>Published across the GPU Unlock site fleet · Which model fits your PC?</footer>
+</body></html>

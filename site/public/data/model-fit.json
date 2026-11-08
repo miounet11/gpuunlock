@@ -1,0 +1,57 @@
+{
+  "title": "Which model fits your PC?",
+  "subtitle": "Local LLM quant variants sized against VRAM + system RAM",
+  "source": "Transcribed from the Project Maya sizing table (project-maya/docs/MEMORY.md). Sizes are approximate; treat this as an index, not a sizing guarantee.",
+  "sourceImage": "model-fit.png",
+  "columns": ["model", "quant", "downloadGb", "wholeModelGb", "recommendedGb", "runsOn"],
+  "runsOnLegend": "NVIDIA, AMD, Mac* — * unified/shared memory, see Key Takeaways",
+  "rows": [
+    { "model": "GLM-5.3-Flash", "quant": "Maya-XS", "downloadGb": 73, "wholeModelGb": 80, "recommendedGb": 88, "runsOn": "NVIDIA, AMD, Mac*", "note": "a 24 GB GPU + 64 GB RAM, at 128K context" },
+    { "model": "GLM-5.3-Flash", "quant": "Maya-S24 (for GPUs of 24 GB or less)", "downloadGb": 95, "wholeModelGb": 102, "recommendedGb": 128, "runsOn": "NVIDIA, AMD, Mac*" },
+    { "model": "GLM-5.3-Flash", "quant": "Maya-S (default)", "downloadGb": 97, "wholeModelGb": 104, "recommendedGb": 128, "runsOn": "NVIDIA, AMD, Mac*" },
+    { "model": "GLM-5.3-Flash", "quant": "Maya-M", "downloadGb": 116, "wholeModelGb": 124, "recommendedGb": 160, "runsOn": "NVIDIA, AMD, Mac*" },
+    { "model": "GLM-5.3-Flash", "quant": "Maya-M-Derisked (experimental)", "downloadGb": 116, "wholeModelGb": 124, "recommendedGb": 160, "runsOn": "NVIDIA, AMD, Mac*" },
+    { "model": "GLM-5.3-Flash", "quant": "Maya-L", "downloadGb": 156, "wholeModelGb": 164, "recommendedGb": 192, "runsOn": "NVIDIA, AMD, Mac*" },
+    { "model": "GLM-5.3-Flash", "quant": "EXL3 3.05 bpw (turboderp)", "downloadGb": 125, "wholeModelGb": 133, "recommendedGb": 160, "runsOn": "NVIDIA, AMD" },
+    { "model": "GLM-5.3-Flash", "quant": "EXL3 4.05 bpw (turboderp)", "downloadGb": 165, "wholeModelGb": 173, "recommendedGb": 192, "runsOn": "NVIDIA, AMD" },
+    { "model": "DeepSeek-V4.1-Flash", "quant": "Maya-XS", "downloadGb": 277, "wholeModelGb": 121, "recommendedGb": 128, "runsOn": "NVIDIA, AMD", "footnote": 1 },
+    { "model": "DeepSeek-V4.1-Flash", "quant": "Maya-S (default)", "downloadGb": 340, "wholeModelGb": 186, "recommendedGb": 224, "runsOn": "NVIDIA, AMD", "footnote": 1 },
+    { "model": "DeepSeek-V4.1-Flash", "quant": "UD-IQ1_M (unsloth)", "downloadGb": 301, "wholeModelGb": 140, "recommendedGb": 160, "runsOn": "NVIDIA, AMD", "footnote": 1 },
+    { "model": "DeepSeek-V4.1-Flash", "quant": "UD-IQ3_S (unsloth)", "downloadGb": 424, "wholeModelGb": 263, "recommendedGb": 288, "runsOn": "NVIDIA, AMD", "footnote": 1 },
+    { "model": "DeepSeek-V4.1-Flash", "quant": "UD-Q8_K_XL (unsloth)", "downloadGb": 470, "wholeModelGb": 306, "recommendedGb": 384, "runsOn": "NVIDIA, AMD", "footnote": 1 },
+    { "model": "DeepSeek-V4.1-Flash", "quant": "EXL3 2.9 bpw (LibertAIDAI)", "downloadGb": 414, "wholeModelGb": 230, "recommendedGb": 256, "runsOn": "NVIDIA, AMD (x86-64)" },
+    { "model": "DeepSeek-V4.1-Flash", "quant": "EXL3 3.5 bpw (LibertAIDAI)", "downloadGb": 461, "wholeModelGb": 280, "recommendedGb": 320, "runsOn": "NVIDIA, AMD (x86-64)" },
+    { "model": "DeepSeek-V4.1-Flash", "quant": "Abliterated Mix-128G (orcarouter)", "downloadGb": 275, "wholeModelGb": 114, "recommendedGb": 128, "runsOn": "NVIDIA, AMD", "footnote": 1 },
+    { "model": "DeepSeek-V4.1-Flash", "quant": "Abliterated Mix-256G (orcarouter)", "downloadGb": 397, "wholeModelGb": 236, "recommendedGb": 256, "runsOn": "NVIDIA, AMD", "footnote": 1 },
+    { "model": "MiniMax-M3.1-Flash", "quant": "Maya-XS", "downloadGb": 93, "wholeModelGb": 100, "recommendedGb": 128, "runsOn": "NVIDIA, AMD" },
+    { "model": "MiniMax-M3.1-Flash", "quant": "Maya-S", "downloadGb": 122, "wholeModelGb": 130, "recommendedGb": 160, "runsOn": "NVIDIA, AMD" },
+    { "model": "MiniMax-M3.1-Flash", "quant": "EXL3 3.5 bpw (Mia-AiLab)", "downloadGb": 197, "wholeModelGb": 250, "recommendedGb": 256, "runsOn": "NVIDIA, AMD" },
+    { "model": "Qwen-3.8-Flash-Next", "quant": "UD-IQ2_XS (unsloth)", "downloadGb": 80, "wholeModelGb": 47, "recommendedGb": 64, "runsOn": "NVIDIA, AMD", "footnote": 2 },
+    { "model": "Qwen-3.8-Flash-Next", "quant": "CYBER-FROST Q5_K_M", "downloadGb": 113, "wholeModelGb": 84, "recommendedGb": 96, "runsOn": "NVIDIA, AMD", "footnote": 2 }
+  ],
+  "keyTakeaways": [
+    "More GPU memory is faster than the same amount in RAM.",
+    "On a Strix Halo, Gorgon Halo or a Mac, the memory is shared: count it once, and keep about 16 GB for the system.",
+    "GLM-5.3-Flash keeps its context in RAM and it is small (about 0.2 GB at the default 32K): longer contexts barely move the numbers.",
+    "What does not fit in VRAM + RAM is read from the SSD while the model answers: it works, but the further below the recommended size you are, the slower it gets."
+  ],
+  "examples": [
+    { "pc": "16 GB GPU + 48 GB RAM", "totalGb": 64, "fitsFully": "Qwen UD-IQ2_XS", "alsoRunsSlower": "GLM Maya-XS, GLM Maya-S24" },
+    { "pc": "24 GB GPU + 64 GB RAM", "totalGb": 88, "fitsFully": "GLM Maya-XS, Qwen UD-IQ2_XS", "alsoRunsSlower": "GLM Maya-S24, Qwen CYBER-FROST" },
+    { "pc": "32 GB GPU + 96 GB RAM, or a 128 GB Strix/Gorgon Halo", "totalGb": 128, "fitsFully": "GLM Maya-S / S24, DeepSeek Maya-XS, MiniMax Maya-XS, DeepSeek Mix-128G, Qwen CYBER-FROST", "alsoRunsSlower": "GLM Maya-M" },
+    { "pc": "48 GB of GPUs + 128 GB RAM", "totalGb": 176, "fitsFully": "the above + GLM Maya-M and EXL3 3.05, MiniMax Maya-S, DeepSeek UD-IQ1_M", "alsoRunsSlower": "GLM Maya-L, DeepSeek Maya-S" },
+    { "pc": "64 GB of GPUs + 128 GB RAM, or a 192 GB Gorgon Halo", "totalGb": 192, "fitsFully": "the above + GLM Maya-L and EXL3 4.05", "alsoRunsSlower": "DeepSeek Maya-S" },
+    { "pc": "64+ GB of GPUs + 192 GB RAM", "totalGb": 256, "fitsFully": "the above + DeepSeek Maya-S, EXL3 2.9, Mix-256G, MiniMax EXL3", "alsoRunsSlower": "DeepSeek UD-IQ3_S, EXL3 3.5" },
+    { "pc": "a large-RAM server (384 GB or more)", "totalGb": 384, "fitsFully": "every model, DeepSeek UD-Q8_K_XL included", "alsoRunsSlower": "-" }
+  ],
+  "theFloor": [
+    "Even smaller setups run.",
+    "Need a supported GPU.",
+    "32 GB of RAM."
+  ],
+  "footnotes": [
+    "Mac (Apple Silicon) support is experimental, GLM-5.3-Flash's GGUF quants only.",
+    "DeepSeek's download includes its n-gram (Engram) tables, which always stay on the SSD and never count toward memory.",
+    "Qwen's n-gram table also stays on the SSD."
+  ]
+}

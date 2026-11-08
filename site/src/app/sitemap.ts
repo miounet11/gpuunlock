@@ -75,6 +75,12 @@ const coreSources: Record<string, string[]> = {
     "src/data/downloads.ts",
     "src/app/[locale]/downloads/page.tsx",
   ],
+  // The sizing page is driven by the JSON mirror, not by the device registry. Listing it
+  // here is what puts its seven locale URLs in the core shard so crawlers can find it.
+  "/model-fit": [
+    "public/data/model-fit.json",
+    "src/app/[locale]/model-fit/page.tsx",
+  ],
   // The measurement method page is what an answer engine cites when it needs to know
   // whether a number is comparable. It changes with the harness, not with the data.
   "/how-we-measure": ["src/app/[locale]/how-we-measure/page.tsx"],
