@@ -24,6 +24,18 @@ test("static assets are aliased to the tree the process runs, not the source cop
   );
 });
 
+test("the model-fit chart is served from disk, not dropped by the next deploy", () => {
+  const start = site.indexOf("location ~ ^/(model-fit");
+  assert.ok(start > -1, "the vhost needs a model-fit location");
+  // The names are part of an nginx regex, so the dots are escaped in the file.
+  const block = site.slice(start, site.indexOf("}", start));
+  assert.ok(block.includes("model-fit\\.html"), "the HTML page must be served");
+  assert.ok(block.includes("model-fit\\.png"), "the source image must be served too");
+  assert.ok(block.includes("data/model-fit\\.json"), "the JSON data must be served too");
+  assert.match(block, /root \/opt\/gpuunlock\/\.next\/standalone\/public;/, "read from the postbuild public tree");
+  assert.match(block, /max-age=3600/, "bound the cache so a stale chart is short-lived");
+});
+
 test("www and plain http redirect to the apex over https", () => {
   assert.match(site, /return 301 https:\/\/gpuunlock\.com\$request_uri;/, "http:// must upgrade");
   const www = site.split("server_name www.gpuunlock.com;")[1] ?? "";
