@@ -80,6 +80,22 @@ export const FRIEND_SITES: readonly FriendSite[] = [
     monolingual: true,
     description: "Turn off vendor bloat ads over adb, no root required",
   },
+  {
+    name: "xntou.cn",
+    slug: "xntou",
+    origin: "https://www.xntou.cn",
+    path: "",
+    monolingual: true,
+    description: "Multimodal AI engine for franchise site selection, project vetting and compliance",
+  },
+  {
+    name: "lawshen.cn",
+    slug: "lawshen",
+    origin: "https://www.lawshen.cn",
+    path: "",
+    monolingual: true,
+    description: "Chinese statutes, legal explainers, court and law-firm directory with cited sources",
+  },
 ] as const;
 
 /**

@@ -125,6 +125,10 @@ test("friendUrl builds the URLs the live hosts actually serve", async () => {
   assert.equal(url("https://www.stratat.com", "zh"), "https://www.stratat.com/zh");
   assert.equal(url("https://www.jevcode.ai", "pt"), "https://www.jevcode.ai/pt");
   assert.equal(url("https://gpu-unlock.com", "de"), "https://gpu-unlock.com/de");
+  assert.equal(url("https://www.xntou.cn", "en"), "https://www.xntou.cn/");
+  assert.equal(url("https://www.xntou.cn", "zh"), "https://www.xntou.cn/");
+  assert.equal(url("https://www.lawshen.cn", "en"), "https://www.lawshen.cn/");
+  assert.equal(url("https://www.lawshen.cn", "zh"), "https://www.lawshen.cn/");
 });
 
 test("the install host stays in the data list but out of the rendered group", () => {
