@@ -143,6 +143,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="section">
       <h2>{t("cardsTitle")}</h2>
       <p>{t("cardsBody")}</p>
+      <h3>{t("pickTitle")}</h3>
+      <ul>
+        <li>
+          <Link href="/best/llm-fp16-inference">{t("pickLlm")}</Link>
+        </li>
+        <li>
+          <Link href="/best/fp8-inference">{t("pickFp8")}</Link>
+        </li>
+        <li>
+          <Link href="/best/int8-quantized">{t("pickInt8")}</Link>
+        </li>
+      </ul>
       <ul className="gpu-list">
         {measured.map((d) => (
           <li key={d.slug}>

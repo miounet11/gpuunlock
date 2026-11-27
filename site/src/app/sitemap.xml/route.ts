@@ -7,10 +7,10 @@ import { SITE } from "@/lib/site";
  * silently broke submission for every crawler that follows the robots entry.
  *
  * The shard list is duplicated from `sitemap.ts` deliberately: importing it would pull the
- * whole data graph (and its git calls) into a route that needs nothing but six names.
+ * whole data graph (and its git calls) into a route that needs nothing but eight names.
  * `geo-audit` is what keeps the two lists from drifting.
  */
-const SHARDS = ["core", "cards", "modes", "ids", "compare", "best"] as const;
+const SHARDS = ["core", "cards", "modes", "ids", "compare", "best", "builds", "tools"] as const;
 
 export const dynamic = "force-static";
 

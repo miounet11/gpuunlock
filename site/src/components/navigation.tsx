@@ -13,3 +13,12 @@ export function Navigation({ label }: { label: string }) {
     </Link>
   );
 }
+
+/** Locale-aware entry for the parts-list pages. The path is not pinned to /en. */
+export function BuildsLink({ label }: { label: string }) {
+  return (
+    <Link className="nav-link" href="/builds">
+      {label}
+    </Link>
+  );
+}

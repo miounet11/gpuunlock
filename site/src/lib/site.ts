@@ -8,6 +8,30 @@ export const SITE_NAME = "GPU Unlock";
  */
 export const INSTALL_SITE = "https://gpu-unlock.com";
 
+/**
+ * Friend links rendered in the shared footer. These are display-only outbound links, not
+ * routes: each href is the final canonical URL (including the trailing slash the two
+ * partner sites require), so they are kept as literals instead of going through absUrl or
+ * localeUrl, and they never enter the sitemap or robots. SITE and INSTALL_SITE appear once
+ * each — the list is deduplicated and its order is fixed for the footer test to pin.
+ */
+export interface FriendLink {
+  label: string;
+  href: string;
+  group: "partner" | "own";
+}
+
+export const FRIEND_LINKS: readonly FriendLink[] = [
+  { label: "xntou.cn", href: "https://www.xntou.cn/", group: "partner" },
+  { label: "lawshen.cn", href: "https://www.lawshen.cn/", group: "partner" },
+  { label: "gpuunlock.com", href: SITE, group: "own" },
+  { label: "gpu-unlock.com", href: INSTALL_SITE, group: "own" },
+  { label: "stratat.com", href: "https://www.stratat.com", group: "own" },
+  { label: "cleanyourtv.cc", href: "https://www.cleanyourtv.cc", group: "own" },
+  { label: "jevcode.ai", href: "https://www.jevcode.ai", group: "own" },
+  { label: "androidadcleaner.com", href: "https://www.androidadcleaner.com", group: "own" },
+] as const;
+
 export const REPOS = {
   ampere: "https://github.com/Zagitta/gpu-unlock",
   ada: "https://github.com/JustAResearcher/gpu-unlock-ada",

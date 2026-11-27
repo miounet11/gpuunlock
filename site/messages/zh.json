@@ -34,7 +34,9 @@
     "howWeMeasure": "我们如何测量",
     "downloads": "AI 软件下载",
     "footerFriend_xntou": "星网数科多模态智能引擎：加盟选址、项目决策与招商视觉合规",
-    "footerFriend_lawshen": "法律条文查询、普法解读与法院律所名录，公开内容均标出处"
+    "footerFriend_lawshen": "法律条文查询、普法解读与法院律所名录，公开内容均标出处",
+    "builds": "装机配置",
+    "tools": "图形工具"
   },
   "home": {
     "title": "GPU Unlock — 支持的 NVIDIA 显卡、实测提速与安装步骤",
@@ -78,7 +80,11 @@
     "chartPeak": "峰值",
     "faqExpand": "全部展开",
     "faqCollapse": "全部收起",
-    "chartTranscribed": "转述"
+    "chartTranscribed": "转述",
+    "pickTitle": "按用途选卡",
+    "pickLlm": "FP16 大模型推理",
+    "pickFp8": "FP8 推理",
+    "pickInt8": "INT8 与 INT4 推理"
   },
   "gpus": {
     "title": "支持的 NVIDIA 显卡",
@@ -125,7 +131,21 @@
       "emptyTitle": "没有匹配该筛选条件的显卡。",
       "emptyBody": "试试更短的关键词，或清除筛选查看完整列表。",
       "clear": "清除筛选",
-      "noGain": "—"
+      "noGain": "—",
+      "filterVram": "显存",
+      "filterArch": "架构",
+      "filterTdp": "功耗",
+      "vramAll": "全部显存",
+      "archAll": "全部架构",
+      "tdpAll": "全部功耗",
+      "vramUnknown": "显存未公布",
+      "tdpUnknown": "功耗未公布",
+      "tdpLe200": "200 W 及以下",
+      "tdpMid": "201–300 W",
+      "tdpHigh": "301 W 及以上",
+      "colVram": "显存",
+      "colArch": "架构",
+      "colTdp": "功耗"
     },
     "statIds": "接受的 PCI ID 数量",
     "statDescribed": "张已记录显卡",
@@ -479,5 +499,247 @@
     "categoriesLabel": "下载分类",
     "softwareTitle": "推荐软件",
     "softwareBody": "按推荐优先级排序，每项提供版本、平台与多个下载地址。"
+  },
+  "specs": {
+    "title": "硬件规格",
+    "intro": "本卡厂商公开的产品规格，不是解锁测试结果；实测增益在独立章节展示。",
+    "colSpec": "规格项",
+    "colValue": "数值",
+    "notPublished": "未公布",
+    "source": "规格来源",
+    "sourceNote": "来源链接指向厂商或公开规格数据库。缺失值显示为“— / 未公布”，不做估算。",
+    "architecture": "架构",
+    "vram": "显存容量",
+    "vramType": "显存类型",
+    "cudaCores": "CUDA 核心",
+    "smCount": "SM 数量",
+    "tdpW": "整卡典型功耗",
+    "recommendedPsuW": "建议整机电源",
+    "bus": "总线接口",
+    "memoryBusBits": "显存位宽",
+    "launchYear": "发布年份",
+    "chip": "芯片",
+    "pciId": "PCI ID",
+    "length": "公版长度"
+  },
+  "builds": {
+    "title": "整机配置示例",
+    "intro": "围绕本站收录显卡整理的组装配置。每套列出配件，并明确标注是否有已发布的性能数据；本站不提供任何预测数值。",
+    "colPart": "部件",
+    "colChoice": "选型",
+    "colNote": "说明",
+    "cpu": "处理器",
+    "motherboard": "主板",
+    "memory": "内存",
+    "gpu": "显卡",
+    "storage": "存储",
+    "psu": "电源",
+    "cooler": "CPU 散热器",
+    "case": "机箱",
+    "performanceTitle": "性能依据",
+    "performanceNote": "本站只发布来自上游证据目录的同卡、解锁前后实测数据。除非下方条目明确引用，否则整套主机没有系统级实测成绩。",
+    "noData": "该配置暂无已发布的实测数据",
+    "seeGpu": "查看显卡详情与实测",
+    "purpose": "用途",
+    "compareTitle": "对比这套配置中的显卡",
+    "purposes": {
+      "local-llm": "本地大模型推理",
+      "tensor-work": "Tensor / GEMM 实验",
+      "multi-gpu": "多显卡工作站",
+      "budget": "高性价比装机",
+      "portable": "小体积主机",
+      "legacy": "Turing / 旧平台"
+    },
+    "metaKeywords": "装机配置|RTX 3090 工作站|RTX 4090 装机|预算推理主机|显卡配置单",
+    "priceTitle": "价格区间",
+    "priceNote": "按 {asOf} 的公开零售价估算，地区差异很大。这不是实测数据。",
+    "compatibilityTitle": "兼容性提醒",
+    "partsTitle": "配件",
+    "imageCaption": "示意图，不是实物照片，也不是性能图表。",
+    "imageAltWorkstation": "深色背景上的双显卡工作站机箱示意图",
+    "imageAltBudget": "深色背景上的紧凑预算主机示意图",
+    "imageAltLlm": "深色背景上的双显卡推理主机示意图",
+    "imageAltCooling": "深色背景上的工作站机箱风道示意图",
+    "backToList": "全部配置",
+    "noPublishedFigure": "未发布数据",
+    "perCardNote": "下面的数字是同卡实测，不是整机得分。",
+    "splitHarnessNote": "不同 harness 的行分表列出。",
+    "unlockNoGame": "解锁不会提高游戏帧率。本配置不发布帧率数字。",
+    "tierLabel": "档位",
+    "sourceLabel": "来源",
+    "transcribed": "转录自上游表格",
+    "measured": "由本项目硬件实测",
+    "colMode": "模式",
+    "colIters": "迭代次数",
+    "colStock": "解锁前",
+    "colUnlocked": "解锁后",
+    "colUnit": "单位",
+    "colRatio": "比值",
+    "tiers": {
+      "entry": "入门",
+      "mainstream": "主流",
+      "high": "高端",
+      "workstation": "工作站"
+    },
+    "useCases": {
+      "llm": "本地大模型推理",
+      "gaming": "游戏",
+      "rendering": "渲染",
+      "workstation": "工作站",
+      "budget": "预算"
+    },
+    "items": {
+      "single-3090-llm": {
+        "title": "单卡 RTX 3090 本地推理",
+        "summary": "一张 24 GB 的 Ampere 卡、主流 AM5 处理器，以及足以在显卡之外放下模型的系统内存。没有整机级实测。",
+        "c1": "GeForce RTX 3090 公版长 313 mm，通常占三个插槽。先确认机箱长度和与相邻插槽的空隙。",
+        "c2": "整卡功耗 350 W。该卡公布的整机电源建议是 750 W；这份清单用 850 W，给处理器和硬盘留余量。",
+        "c3": "一条 PCIe 4.0 x16 即可。本站没有这张卡的同卡实测。"
+      },
+      "dual-4090-workstation": {
+        "title": "双卡 RTX 4090 工作站",
+        "summary": "两张 RTX 4090 放在 Threadripper 平台上，通道、供电和风道都留有余地。实测仍按单卡引用。",
+        "c1": "两张 RTX 4090 需要两个物理 x16 插槽。很多消费级主板在插满后会降到 x8；Threadripper 能留出更多通道。",
+        "c2": "每张公版长 304 mm、厚三个插槽、450 W。卡与卡之间留空隙，并在 BIOS 里打开 above-4G decoding。",
+        "c3": "RTX 4090 的同卡数据在本页引用。没有整机合计数字。"
+      },
+      "4070ti-super-llm": {
+        "title": "RTX 4070 Ti SUPER 轻量推理主机",
+        "summary": "一张 16 GB 的 Ada 卡，适合较小的本地模型。已公布的同卡数据从基准表引用。",
+        "c1": "这张 285 W 的卡，公布的整机电源建议是 700 W。清单使用 750 W。",
+        "c2": "非公版的长度和厚度并不相同。买三槽散热器之前先看机箱。",
+        "c3": "这张卡已公布的行显示在下方，并按 harness 分表。"
+      },
+      "2080ti-turing-entry": {
+        "title": "RTX 2080 Ti Turing 入门主机",
+        "summary": "一张 11 GB 的 Turing 卡，配上一代 AM4 主板。Turing 模块与 Ampere/Ada 模块不是同一个项目。",
+        "c1": "这张卡使用单独的 Turing 模块，不是合并后的 Ampere/Ada 模块。",
+        "c2": "公版长 267 mm，功耗 250 W。公布的整机电源建议是 650 W。",
+        "c3": "这张卡的行转录自上游表格。本配置本身没有新增测量。"
+      },
+      "4090-threadripper-creator": {
+        "title": "RTX 4090 与 Threadripper 创作机",
+        "summary": "一张 RTX 4090 配多核 Threadripper，用于渲染和创作。配图是风道示意，不是基准图。",
+        "c1": "处理器和一张 450 W 的显卡共用一个机箱。使用网状前面板，不要让冷排挡住显卡进风。",
+        "c2": "公版卡长 304 mm。确认冷排和硬盘笼还留得出这段长度。",
+        "c3": "这是一份创作工作站的配件清单。没有公布帧率。"
+      },
+      "3060-12gb-budget-llm": {
+        "title": "RTX 3060 12 GB 预算推理主机",
+        "summary": "本站列出的最便宜的 12 GB 卡，配一块小型 AM4 主板。列入的原因是显存容量。没有公布速度数字。",
+        "c1": "这块 170 W 的卡，公布的整机电源建议是 550 W。",
+        "c2": "列入这张卡是因为 12 GB 显存。非公版长度不一，先看机箱。",
+        "c3": "这张卡没有已公布的同卡实测，这里也不做估算。"
+      },
+      "dual-3090-vram": {
+        "title": "双 RTX 3090 显存堆叠",
+        "summary": "两张 24 GB 卡，便于把更大的模型拆到两块板上。没有公布这一对卡的合计吞吐。",
+        "c1": "两张三槽卡需要第二插槽不被挡住。这块 AM5 主板上，两个插槽都占用时第二槽以 x8 运行。这是链路宽度，不是成绩。",
+        "c2": "两张 350 W 的卡加上处理器，需要 1200 W 电源，并且两卡之间留出通风空隙。",
+        "c3": "显存按卡相加。没有公布合计吞吐。"
+      },
+      "gaming-no-unlock": {
+        "title": "通用游戏机，不依赖解锁",
+        "summary": "围绕 RTX 3080 10 GB 的主流游戏主机。解锁不会提高游戏帧率，本页也不做预测。",
+        "c1": "解锁改变的是张量速率限制。它不会提高游戏帧率，本页也不发布帧率数字。",
+        "c2": "GeForce RTX 3080 公版长 285 mm，功耗 320 W。公布的整机电源建议是 750 W。",
+        "c3": "这张卡没有已公布的同卡实测。"
+      }
+    }
+  },
+  "tools": {
+    "title": "图形工具",
+    "description": "基于本站已核实数据的交互工具，不预测、不猜测。",
+    "workspace": {
+      "unpublished": "未公布",
+      "empty": "没有匹配的数据",
+      "loading": "加载中",
+      "resultCount": "结果数",
+      "selectCard": "选择显卡",
+      "selectCards": "选择显卡（最多4张）",
+      "search": "搜索",
+      "searchPlaceholder": "型号、芯片或 PCI ID",
+      "module": "模块",
+      "harness": "测试口径",
+      "all": "全部",
+      "useCase": "用途",
+      "tier": "档位",
+      "maxPrice": "最高价格（美元）",
+      "software": "软件",
+      "kind": "来源类型",
+      "psu": "电源功率（W）",
+      "otherW": "其他部件功耗（W）",
+      "gpu": "显卡",
+      "apply": "应用到链接",
+      "reset": "重置",
+      "copy": "复制",
+      "copied": "已复制",
+      "download": "下载 .txt",
+      "estimateNote": "仅按已公布 TDP 计算，不是实测结果，也不是兼容性结论。",
+      "noPrediction": "仅展示已发布数据，不预测帧率或收益。",
+      "shareTitle": "分享配置",
+      "shareHint": "选择显卡以生成可分享链接。",
+      "exportTitle": "导出摘要",
+      "exportHint": "选择显卡、配置和软件，导出纯文本摘要。",
+      "exportRun": "导出",
+      "colSpec": "规格",
+      "colValue": "数值",
+      "colCard": "显卡",
+      "colMode": "模式",
+      "colHarness": "口径",
+      "colStock": "默认",
+      "colUnlocked": "解锁后",
+      "colGain": "增益",
+      "colSource": "来源",
+      "colBuild": "配置",
+      "colParts": "部件",
+      "colLink": "链接",
+      "headroom": "余量",
+      "total": "总功耗",
+      "vram": "显存",
+      "tdp": "功耗"
+    },
+    "items": {
+      "pci-lookup": {
+        "label": "PCI 兼容速查",
+        "hint": "查询已接受的 PCI ID"
+      },
+      "module-guide": {
+        "label": "merged / Turing 模块导航",
+        "hint": "按解锁模块查卡"
+      },
+      "spec-compare": {
+        "label": "显卡规格对比",
+        "hint": "对比已公布的显卡规格"
+      },
+      "bench-compare": {
+        "label": "同口径实测对比",
+        "hint": "按同一测试口径对比"
+      },
+      "build-filter": {
+        "label": "装机配置筛选",
+        "hint": "筛选八套示例配置"
+      },
+      "build-compare": {
+        "label": "装机清单对比",
+        "hint": "并排对比装机清单"
+      },
+      "power-budget": {
+        "label": "电源余量估算",
+        "hint": "仅按已公布 TDP 计算"
+      },
+      "download-source": {
+        "label": "下载来源选择",
+        "hint": "官方 / 镜像 / GitHub / 替代来源"
+      },
+      "share-link": {
+        "label": "配置链接分享",
+        "hint": "生成可分享链接"
+      },
+      "export-summary": {
+        "label": "结果摘要导出",
+        "hint": "下载纯文本摘要"
+      }
+    }
   }
 }

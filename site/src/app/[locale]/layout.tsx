@@ -5,8 +5,9 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SITE_NAME, REPOS, INSTALL_SITE } from "@/lib/site";
 import { FRIEND_SITES, friendUrl } from "@/data/friends";
+import { FriendLinks } from "@/app/layout";
 import { NavShell } from "@/components/nav-shell";
-import { Navigation } from "@/components/navigation";
+import { BuildsLink, Navigation } from "@/components/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 
@@ -83,6 +84,10 @@ export default async function LocaleLayout({
                 <Link href="/gpus" className="nav-link">
                   {nav.gpus ?? "Cards"}
                 </Link>
+                <BuildsLink label={nav.builds ?? "Builds"} />
+                <Link href="/tools" className="nav-link">
+                  {nav.tools ?? "Tools"}
+                </Link>
                 <Link href="/benchmarks" className="nav-link">
                   {nav.benchmarks ?? "Benchmarks"}
                 </Link>
@@ -134,6 +139,9 @@ export default async function LocaleLayout({
                     </li>
                     <li>
                       <Link href="/gpus">{nav.gpus ?? "Cards"}</Link>
+                    </li>
+                    <li>
+                      <Link href="/builds">{nav.builds ?? "Builds"}</Link>
                     </li>
                     <li>
                       <Link href="/benchmarks">{nav.benchmarks ?? "Benchmarks"}</Link>
@@ -202,6 +210,7 @@ export default async function LocaleLayout({
                       </li>
                     ))}
                   </ul>
+                  <FriendLinks />
                 </div>
                 <div>
                   {/* All three upstream projects are credited here: the merged Ampere/Ada

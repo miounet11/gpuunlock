@@ -1,0 +1,22 @@
+{
+  "endpoint": "https://ttqq.inping.com/v1/images/generations",
+  "model": "clavue-img",
+  "images": [
+    {
+      "file": "build-workstation.webp",
+      "prompt": "Isometric product diagram of a dual graphics-card workstation chassis, open side panel, two large triple-slot cards with a gap between them, dark charcoal background, muted copper and cool steel palette, soft studio light, no logo, no text, no watermark, 16:9"
+    },
+    {
+      "file": "build-budget.webp",
+      "prompt": "Isometric product diagram of a compact budget desktop PC, small mid-tower, a single modest graphics card, dark charcoal background, muted copper and cool steel palette, soft studio light, no logo, no text, no watermark, 16:9"
+    },
+    {
+      "file": "build-llm-rig.webp",
+      "prompt": "Isometric product diagram of a dual graphics-card inference computer, two tall cards stacked in a roomy tower with clear airflow between them, dark charcoal background, muted copper and cool steel palette, soft studio light, no logo, no text, no watermark, 16:9"
+    },
+    {
+      "file": "build-cooling.webp",
+      "prompt": "Isometric cutaway diagram of airflow through a workstation case, front intake, top radiator, a single large graphics card with unobstructed intake, cool air in blue-gray and warm exhaust in muted copper, dark charcoal background, no logo, no text, no watermark, 16:9"
+    }
+  ]
+}

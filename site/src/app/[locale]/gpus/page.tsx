@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { DEVICES, acceptedCount, type DeviceStatus } from "@/data/devices";
+import { SPEC_BY_SLUG } from "@/data/specs";
 import { isTranscribed } from "@/data/intents";
 import { GpuExplorer, type GpuExplorerLabels } from "@/components/gpu-explorer";
 import { breadcrumbLd, jsonLdGraph, pageLd } from "@/lib/jsonld";
@@ -27,6 +28,7 @@ export default async function GpusIndex({ params }: { params: Promise<{ locale: 
   const t = await getTranslations("gpus");
   const tExplorer = await getTranslations("gpus.explorer");
   const tBest = await getTranslations("geo.best");
+  const tSpecs = await getTranslations("specs");
 
   const labels: GpuExplorerLabels = {
     searchPlaceholder: tExplorer("searchPlaceholder"),
@@ -45,6 +47,21 @@ export default async function GpusIndex({ params }: { params: Promise<{ locale: 
     emptyBody: tExplorer("emptyBody"),
     clear: tExplorer("clear"),
     noGain: tExplorer("noGain"),
+    filterVram: tExplorer("filterVram"),
+    filterArch: tExplorer("filterArch"),
+    filterTdp: tExplorer("filterTdp"),
+    vramAll: tExplorer("vramAll"),
+    archAll: tExplorer("archAll"),
+    tdpAll: tExplorer("tdpAll"),
+    vramUnknown: tExplorer("vramUnknown"),
+    tdpUnknown: tExplorer("tdpUnknown"),
+    tdpLe200: tExplorer("tdpLe200"),
+    tdpMid: tExplorer("tdpMid"),
+    tdpHigh: tExplorer("tdpHigh"),
+    colVram: tExplorer("colVram"),
+    colArch: tExplorer("colArch"),
+    colTdp: tExplorer("colTdp"),
+    missing: `— / ${tSpecs("notPublished")}`,
     transcribed: tBest("provTranscribed"),
     status: {
       measured: t("status.measured"),
@@ -71,6 +88,9 @@ export default async function GpusIndex({ params }: { params: Promise<{ locale: 
     sources: [],
     // Derived, not copied: BENCH_RUNS remains the only place that says a run was transcribed.
     transcribed: isTranscribed(d.slug),
+    vramGB: SPEC_BY_SLUG.get(d.slug)?.vramGB ?? null,
+    architecture: SPEC_BY_SLUG.get(d.slug)?.architecture ?? null,
+    tdpW: SPEC_BY_SLUG.get(d.slug)?.tdpW ?? null,
   }));
 
   return (

@@ -34,7 +34,9 @@
     "howWeMeasure": "How we measure",
     "downloads": "AI software downloads",
     "footerFriend_xntou": "Multimodal AI engine for franchise site selection, project vetting and compliance",
-    "footerFriend_lawshen": "Chinese statutes, legal explainers, court and law-firm directory with cited sources"
+    "footerFriend_lawshen": "Chinese statutes, legal explainers, court and law-firm directory with cited sources",
+    "builds": "Builds",
+    "tools": "Tools"
   },
   "home": {
     "title": "GPU Unlock — which NVIDIA cards are supported, and the measured numbers",
@@ -78,7 +80,11 @@
     "chartPeak": "peak",
     "faqExpand": "Expand all",
     "faqCollapse": "Collapse all",
-    "chartTranscribed": "transcribed"
+    "chartTranscribed": "transcribed",
+    "pickTitle": "Pick a card by workload",
+    "pickLlm": "FP16 LLM inference",
+    "pickFp8": "FP8 inference",
+    "pickInt8": "INT8 and INT4 inference"
   },
   "gpus": {
     "title": "Supported NVIDIA cards",
@@ -125,7 +131,21 @@
       "emptyTitle": "No card matches that filter.",
       "emptyBody": " Try a shorter search, or clear the filters to see the full list.",
       "clear": "Clear filters",
-      "noGain": "—"
+      "noGain": "—",
+      "filterVram": "Video memory",
+      "filterArch": "Architecture",
+      "filterTdp": "Board power",
+      "vramAll": "Any video memory",
+      "archAll": "Any architecture",
+      "tdpAll": "Any board power",
+      "vramUnknown": "Video memory not published",
+      "tdpUnknown": "Board power not published",
+      "tdpLe200": "200 W or less",
+      "tdpMid": "201–300 W",
+      "tdpHigh": "301 W and above",
+      "colVram": "VRAM",
+      "colArch": "Architecture",
+      "colTdp": "TDP"
     },
     "statIds": "PCI IDs accepted",
     "statDescribed": "cards described",
@@ -479,5 +499,247 @@
     "categoriesLabel": "Download categories",
     "softwareTitle": "Recommended software",
     "softwareBody": "Ranked by recommendation priority. Every entry lists its version, platforms and multiple download addresses."
+  },
+  "specs": {
+    "title": "Hardware specifications",
+    "intro": "Vendor-published product facts for this board. These are not unlock results; measured gains are kept in a separate section.",
+    "colSpec": "Specification",
+    "colValue": "Value",
+    "notPublished": "not published",
+    "source": "Specification source",
+    "sourceNote": "Source links point to the vendor or a public specification database. A missing value is shown as “— / not published”, never estimated.",
+    "architecture": "Architecture",
+    "vram": "Video memory",
+    "vramType": "Memory type",
+    "cudaCores": "CUDA cores",
+    "smCount": "SMs",
+    "tdpW": "Typical board power",
+    "recommendedPsuW": "Recommended system power",
+    "bus": "Bus interface",
+    "memoryBusBits": "Memory bus",
+    "launchYear": "Launch year",
+    "chip": "Chip",
+    "pciId": "PCI ID",
+    "length": "Reference board length"
+  },
+  "builds": {
+    "title": "Example PC builds",
+    "intro": "Assembled configurations built around the cards on this site. Each one lists its parts and states plainly whether a performance figure has been published — none of the numbers here are predicted.",
+    "colPart": "Component",
+    "colChoice": "Choice",
+    "colNote": "Note",
+    "cpu": "CPU",
+    "motherboard": "Motherboard",
+    "memory": "Memory",
+    "gpu": "Graphics card",
+    "storage": "Storage",
+    "psu": "Power supply",
+    "cooler": "CPU cooler",
+    "case": "Case",
+    "performanceTitle": "Performance evidence",
+    "performanceNote": "This site only publishes same-card, stock-versus-unlocked measurements from the upstream evidence folders. A complete build has no published system-level benchmark here unless a row below cites one.",
+    "noData": "No published measurement for this configuration",
+    "seeGpu": "Card details and measurements",
+    "purpose": "Use case",
+    "compareTitle": "Compare the cards in this build",
+    "purposes": {
+      "local-llm": "Local LLM inference",
+      "tensor-work": "Tensor / GEMM experiments",
+      "multi-gpu": "Multi-GPU workstation",
+      "budget": "Budget build",
+      "portable": "Small form factor",
+      "legacy": "Turing / legacy platform"
+    },
+    "metaKeywords": "PC build|RTX 3090 workstation|RTX 4090 build|budget LLM PC|GPU parts list",
+    "priceTitle": "Price range",
+    "priceNote": "Public retail estimate as of {asOf}. Prices vary by region. This is not a measurement.",
+    "compatibilityTitle": "Compatibility notes",
+    "partsTitle": "Parts",
+    "imageCaption": "Diagram only. Not a photograph of a physical product and not a performance chart.",
+    "imageAltWorkstation": "Diagram of a dual-GPU workstation chassis on a dark background",
+    "imageAltBudget": "Diagram of a compact budget desktop on a dark background",
+    "imageAltLlm": "Diagram of a dual-GPU inference computer on a dark background",
+    "imageAltCooling": "Diagram of airflow through a workstation case on a dark background",
+    "backToList": "All builds",
+    "noPublishedFigure": "No published figure",
+    "perCardNote": "Figures below are same-card measurements. They are not a score for the whole PC.",
+    "splitHarnessNote": "Rows from different harnesses stay in separate tables.",
+    "unlockNoGame": "The unlock does not raise game frame rates. No frame rate is published for this build.",
+    "tierLabel": "Tier",
+    "sourceLabel": "Source",
+    "transcribed": "transcribed from the upstream table",
+    "measured": "measured on this project's hardware",
+    "colMode": "Mode",
+    "colIters": "Iterations",
+    "colStock": "Stock",
+    "colUnlocked": "Unlocked",
+    "colUnit": "Unit",
+    "colRatio": "Ratio",
+    "tiers": {
+      "entry": "Entry",
+      "mainstream": "Mainstream",
+      "high": "High",
+      "workstation": "Workstation"
+    },
+    "useCases": {
+      "llm": "Local LLM inference",
+      "gaming": "Gaming",
+      "rendering": "Rendering",
+      "workstation": "Workstation",
+      "budget": "Budget"
+    },
+    "items": {
+      "single-3090-llm": {
+        "title": "Single RTX 3090 for local inference",
+        "summary": "One 24 GB Ampere card, a mainstream AM5 CPU, and enough system memory to hold a model beside the GPU. No system-level benchmark is published.",
+        "c1": "The GeForce RTX 3090 reference board is 313 mm long and usually three slots thick. Confirm case clearance and the gap to the next slot.",
+        "c2": "Board power is 350 W. The published system recommendation for this card is 750 W; the list uses 850 W so the CPU and drives have headroom.",
+        "c3": "A PCIe 4.0 x16 slot is enough. This site has no same-card measurement for this board."
+      },
+      "dual-4090-workstation": {
+        "title": "Dual RTX 4090 workstation",
+        "summary": "Two RTX 4090 boards on a Threadripper platform with room for lanes, power and airflow. Measurements stay per card.",
+        "c1": "Two RTX 4090 boards need two physical x16 slots. Many consumer boards fall back to x8 when both slots are filled; Threadripper keeps more lanes.",
+        "c2": "Each reference board is 304 mm long, three slots thick and 450 W. Leave a gap between the cards and enable above-4G decoding.",
+        "c3": "Same-card rows for the RTX 4090 are cited on this page. No combined-system figure is published."
+      },
+      "4070ti-super-llm": {
+        "title": "RTX 4070 Ti SUPER light inference PC",
+        "summary": "A 16 GB Ada card for smaller local models, with the published same-card rows linked from the benchmark tables.",
+        "c1": "The published system recommendation for this 285 W card is 700 W. The list uses 750 W.",
+        "c2": "Partner cards differ in length and thickness. Check the case before buying a triple-slot cooler.",
+        "c3": "Published rows for this board are shown below, in separate tables per harness."
+      },
+      "2080ti-turing-entry": {
+        "title": "RTX 2080 Ti Turing entry PC",
+        "summary": "An 11 GB Turing card on a last-generation AM4 board. The Turing module is a separate project from the Ampere and Ada module.",
+        "c1": "This card uses the separate Turing module, not the merged Ampere/Ada module.",
+        "c2": "The reference board is 267 mm long and 250 W. The published system recommendation is 650 W.",
+        "c3": "Rows for this card are transcribed from the upstream table. This build adds no measurement of its own."
+      },
+      "4090-threadripper-creator": {
+        "title": "RTX 4090 Threadripper creator PC",
+        "summary": "One RTX 4090 beside a high-core Threadripper for rendering and creation. The picture is an airflow diagram, not a benchmark.",
+        "c1": "The CPU and a 450 W GPU share one case. Use a mesh front and keep the radiator from blocking the GPU intake.",
+        "c2": "The reference card is 304 mm long. Confirm that the radiator and drive cages leave that much room.",
+        "c3": "This is a parts list for a creator workstation. No frame rate is published."
+      },
+      "3060-12gb-budget-llm": {
+        "title": "RTX 3060 12 GB budget inference PC",
+        "summary": "The least expensive 12 GB card on this site, on a small AM4 board. It is listed for memory capacity. No speed figure is published.",
+        "c1": "The published system recommendation for the 170 W board is 550 W.",
+        "c2": "12 GB of video memory is why this card is listed. Partner length varies, so check the case.",
+        "c3": "No same-card measurement is published for this card, and none is estimated here."
+      },
+      "dual-3090-vram": {
+        "title": "Dual RTX 3090 memory stack",
+        "summary": "Two 24 GB cards so a larger model can be split across boards. Throughput for the pair is not published.",
+        "c1": "Two triple-slot cards need a second slot that is not blocked. On this AM5 board the second slot runs at x8 when both are occupied. That describes the link width, not a score.",
+        "c2": "Two 350 W boards plus the CPU need a 1200 W supply and an empty slot of air between the cards.",
+        "c3": "Memory capacity adds per card. No combined throughput figure is published."
+      },
+      "gaming-no-unlock": {
+        "title": "General gaming PC, no unlock dependency",
+        "summary": "A mainstream gaming PC around an RTX 3080 10 GB. The unlock does not raise game frame rates, and this page does not predict any.",
+        "c1": "The unlock changes tensor rate limits. It does not raise game frame rates, and this page publishes no frame-rate figure.",
+        "c2": "The GeForce RTX 3080 reference board is 285 mm long and 320 W. The published system recommendation is 750 W.",
+        "c3": "No same-card measurement is published for this card."
+      }
+    }
+  },
+  "tools": {
+    "title": "Tools",
+    "description": "Interactive tools built on the same verified data as the rest of the site. No prediction, no guesswork.",
+    "workspace": {
+      "unpublished": "not published",
+      "empty": "No matching data",
+      "loading": "Loading",
+      "resultCount": "Results",
+      "selectCard": "Select card",
+      "selectCards": "Select cards (max 4)",
+      "search": "Search",
+      "searchPlaceholder": "Model, chip or PCI ID",
+      "module": "Module",
+      "harness": "Harness",
+      "all": "All",
+      "useCase": "Use case",
+      "tier": "Tier",
+      "maxPrice": "Max price (USD)",
+      "software": "Software",
+      "kind": "Source kind",
+      "psu": "PSU watts",
+      "otherW": "Other components watts",
+      "gpu": "GPU",
+      "apply": "Apply to URL",
+      "reset": "Reset",
+      "copy": "Copy",
+      "copied": "Copied",
+      "download": "Download .txt",
+      "estimateNote": "Arithmetic on published TDP, not a measurement or compatibility verdict.",
+      "noPrediction": "Published rows only. No predicted FPS or gain.",
+      "shareTitle": "Share a configuration",
+      "shareHint": "Select cards to build a shareable link.",
+      "exportTitle": "Export a summary",
+      "exportHint": "Select cards, builds and software to export a plain-text summary.",
+      "exportRun": "Export",
+      "colSpec": "Specification",
+      "colValue": "Value",
+      "colCard": "Card",
+      "colMode": "Mode",
+      "colHarness": "Harness",
+      "colStock": "Stock",
+      "colUnlocked": "Unlocked",
+      "colGain": "Gain",
+      "colSource": "Source",
+      "colBuild": "Build",
+      "colParts": "Parts",
+      "colLink": "Link",
+      "headroom": "Headroom",
+      "total": "Total draw",
+      "vram": "VRAM",
+      "tdp": "TDP"
+    },
+    "items": {
+      "pci-lookup": {
+        "label": "PCI compatibility lookup",
+        "hint": "Look up accepted PCI IDs"
+      },
+      "module-guide": {
+        "label": "merged / Turing module guide",
+        "hint": "Find cards by unlock module"
+      },
+      "spec-compare": {
+        "label": "GPU specification compare",
+        "hint": "Compare published GPU specifications"
+      },
+      "bench-compare": {
+        "label": "Same-harness measurements compare",
+        "hint": "Compare rows from the same harness"
+      },
+      "build-filter": {
+        "label": "PC build filter",
+        "hint": "Filter the eight example builds"
+      },
+      "build-compare": {
+        "label": "PC build parts compare",
+        "hint": "Compare parts lists side by side"
+      },
+      "power-budget": {
+        "label": "Power headroom estimate",
+        "hint": "Arithmetic on published TDP only"
+      },
+      "download-source": {
+        "label": "Download source selector",
+        "hint": "Official / mirror / GitHub / alternative"
+      },
+      "share-link": {
+        "label": "Configuration link sharing",
+        "hint": "Build a shareable URL"
+      },
+      "export-summary": {
+        "label": "Result summary export",
+        "hint": "Download a plain-text summary"
+      }
+    }
   }
 }

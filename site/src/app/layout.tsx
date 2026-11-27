@@ -1,6 +1,28 @@
 import type { Metadata } from "next";
-import { SITE, SITE_NAME } from "@/lib/site";
+import { SITE, SITE_NAME, FRIEND_LINKS } from "@/lib/site";
 import "./globals.css";
+
+/**
+ * The curated link list, rendered inside the locale layout's footer. It lives in the root
+ * layout so every locale shares one definition; the hrefs come straight from FRIEND_LINKS,
+ * already canonical, so no absUrl/localeUrl prefixing can change them.
+ */
+export function FriendLinks() {
+  return (
+    <div className="friend-links">
+      <h3>友情链接</h3>
+      <ul>
+        {FRIEND_LINKS.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} target="_blank" rel="noopener" data-group={link.group}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

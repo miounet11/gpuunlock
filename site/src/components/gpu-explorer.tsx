@@ -23,6 +23,22 @@ export interface GpuExplorerLabels {
   emptyBody: string;
   clear: string;
   noGain: string;
+  filterVram: string;
+  filterArch: string;
+  filterTdp: string;
+  vramAll: string;
+  archAll: string;
+  tdpAll: string;
+  vramUnknown: string;
+  tdpUnknown: string;
+  tdpLe200: string;
+  tdpMid: string;
+  tdpHigh: string;
+  colVram: string;
+  colArch: string;
+  colTdp: string;
+  /** Null spec fields. Never a zero. */
+  missing: string;
   status: Record<DeviceStatus, string>;
   /** Qualifier for a card whose rows are a transcription. The status badge alone reads
    *  "measured" for the 2080 Ti, which is what this table used to show on its own. */
@@ -43,7 +59,12 @@ const STATUS_ORDER: Record<DeviceStatus, number> = {
  */
 /** `transcribed` is derived from BENCH_RUNS on the server rather than stored on `Device`,
  *  so there is still one source of truth for provenance. */
-export type ExplorerDevice = Device & { transcribed?: boolean };
+export type ExplorerDevice = Device & {
+  transcribed?: boolean;
+  vramGB: number | null;
+  architecture: string | null;
+  tdpW: number | null;
+};
 
 export function GpuExplorer({
   devices,
@@ -54,8 +75,23 @@ export function GpuExplorer({
 }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<DeviceStatus | "all">("all");
+  const [vram, setVram] = useState("all");
+  const [arch, setArch] = useState("all");
+  const [tdp, setTdp] = useState("all");
   const [sort, setSort] = useState<SortKey>("status");
   const [desc, setDesc] = useState(false);
+
+  const vramOptions = useMemo(() => {
+    const values = new Set<number>();
+    for (const d of devices) if (d.vramGB !== null) values.add(d.vramGB);
+    return [...values].sort((a, b) => a - b);
+  }, [devices]);
+
+  const archOptions = useMemo(() => {
+    const values = new Set<string>();
+    for (const d of devices) if (d.architecture) values.add(d.architecture);
+    return [...values].sort();
+  }, [devices]);
 
   const counts = useMemo(() => {
     const map = new Map<DeviceStatus, number>();
@@ -67,12 +103,22 @@ export function GpuExplorer({
     const q = query.trim().toLowerCase();
     const filtered = devices.filter((d) => {
       if (status !== "all" && d.status !== status) return false;
+      if (vram === "unknown" && d.vramGB !== null) return false;
+      if (vram !== "all" && vram !== "unknown" && d.vramGB !== Number(vram)) return false;
+      if (arch !== "all" && d.architecture !== arch) return false;
+      if (tdp === "unknown" && d.tdpW !== null) return false;
+      if (tdp === "le200" && !(d.tdpW !== null && d.tdpW <= 200)) return false;
+      if (tdp === "mid" && !(d.tdpW !== null && d.tdpW > 200 && d.tdpW <= 300)) return false;
+      if (tdp === "high" && !(d.tdpW !== null && d.tdpW > 300)) return false;
       if (!q) return true;
       return (
         d.name.toLowerCase().includes(q) ||
         d.chip.toLowerCase().includes(q) ||
         d.pciId.toLowerCase().includes(q) ||
-        d.notes.toLowerCase().includes(q)
+        d.notes.toLowerCase().includes(q) ||
+        (d.architecture ?? "").toLowerCase().includes(q) ||
+        String(d.vramGB ?? "").includes(q) ||
+        String(d.tdpW ?? "").includes(q)
       );
     });
 
@@ -92,7 +138,7 @@ export function GpuExplorer({
           return (STATUS_ORDER[a.status] - STATUS_ORDER[b.status]) * dir || a.name.localeCompare(b.name);
       }
     });
-  }, [devices, query, status, sort, desc]);
+  }, [devices, query, status, vram, arch, tdp, sort, desc]);
 
   const toggleSort = (key: SortKey) => {
     if (sort === key) {
@@ -156,6 +202,30 @@ export function GpuExplorer({
               </button>
             ))}
         </div>
+        <select aria-label={labels.filterVram} value={vram} onChange={(e) => setVram(e.target.value)}>
+          <option value="all">{labels.vramAll}</option>
+          {vramOptions.map((n) => (
+            <option key={n} value={String(n)}>
+              {n} GB
+            </option>
+          ))}
+          <option value="unknown">{labels.vramUnknown}</option>
+        </select>
+        <select aria-label={labels.filterArch} value={arch} onChange={(e) => setArch(e.target.value)}>
+          <option value="all">{labels.archAll}</option>
+          {archOptions.map((name) => (
+            <option key={name} value={name}>
+              {name}
+            </option>
+          ))}
+        </select>
+        <select aria-label={labels.filterTdp} value={tdp} onChange={(e) => setTdp(e.target.value)}>
+          <option value="all">{labels.tdpAll}</option>
+          <option value="le200">{labels.tdpLe200}</option>
+          <option value="mid">{labels.tdpMid}</option>
+          <option value="high">{labels.tdpHigh}</option>
+          <option value="unknown">{labels.tdpUnknown}</option>
+        </select>
         <span className="result-count" aria-live="polite">
           {rows.length === 1
             ? labels.resultOne.replace("{count}", String(rows.length))
@@ -174,6 +244,9 @@ export function GpuExplorer({
               onClick={() => {
                 setQuery("");
                 setStatus("all");
+                setVram("all");
+                setArch("all");
+                setTdp("all");
               }}
             >
               {labels.clear}
@@ -188,6 +261,9 @@ export function GpuExplorer({
                 <th scope="col">{sortBtn("name", labels.sortName)}</th>
                 <th scope="col">{sortBtn("chip", labels.sortChip)}</th>
                 <th scope="col">{sortBtn("pciId", labels.sortPci)}</th>
+                <th scope="col">{labels.colVram}</th>
+                <th scope="col">{labels.colArch}</th>
+                <th scope="col">{labels.colTdp}</th>
                 <th scope="col">{sortBtn("status", labels.sortStatus)}</th>
                 <th scope="col" className="num">
                   {sortBtn("gain", labels.sortGain)}
@@ -206,6 +282,9 @@ export function GpuExplorer({
                   <td>
                     <span className="mono">{d.pciId}</span>
                   </td>
+                  <td>{d.vramGB === null ? labels.missing : `${d.vramGB} GB`}</td>
+                  <td>{d.architecture ?? labels.missing}</td>
+                  <td>{d.tdpW === null ? labels.missing : `${d.tdpW} W`}</td>
                   <td>
                     <span className={`badge ${d.status}`}>{labels.status[d.status]}</span>
                     {d.transcribed && (

@@ -34,7 +34,9 @@
     "howWeMeasure": "測定方法",
     "downloads": "AI ソフトウェア ダウンロード",
     "footerFriend_xntou": "フランチャイズ立地選定・案件評価・コンプライアンス向けマルチモーダル AI",
-    "footerFriend_lawshen": "中国の法令検索・法律解説・裁判所および法律事務所ディレクトリ（出典明記）"
+    "footerFriend_lawshen": "中国の法令検索・法律解説・裁判所および法律事務所ディレクトリ（出典明記）",
+    "builds": "構成例",
+    "tools": "ツール"
   },
   "home": {
     "title": "GPU Unlock — 対応 NVIDIA カード、実測の高速化、導入手順",
@@ -78,7 +80,11 @@
     "chartPeak": "最大",
     "faqExpand": "すべて開く",
     "faqCollapse": "すべて閉じる",
-    "chartTranscribed": "転記"
+    "chartTranscribed": "転記",
+    "pickTitle": "用途からカードを選ぶ",
+    "pickLlm": "FP16 LLM 推論",
+    "pickFp8": "FP8 推論",
+    "pickInt8": "INT8 と INT4 推論"
   },
   "gpus": {
     "title": "対応 NVIDIA カード",
@@ -125,7 +131,21 @@
       "emptyTitle": "条件に一致するカードはありません。",
       "emptyBody": "検索語を短くするか、絞り込みを解除してください。",
       "clear": "絞り込みを解除",
-      "noGain": "—"
+      "noGain": "—",
+      "filterVram": "ビデオメモリ",
+      "filterArch": "アーキテクチャ",
+      "filterTdp": "ボード電力",
+      "vramAll": "すべての容量",
+      "archAll": "すべてのアーキテクチャ",
+      "tdpAll": "すべての電力",
+      "vramUnknown": "容量は未公開",
+      "tdpUnknown": "電力は未公開",
+      "tdpLe200": "200 W 以下",
+      "tdpMid": "201–300 W",
+      "tdpHigh": "301 W 以上",
+      "colVram": "VRAM",
+      "colArch": "アーキテクチャ",
+      "colTdp": "TDP"
     },
     "statIds": "受け付ける PCI ID",
     "statDescribed": "記録済みカード",
@@ -479,5 +499,247 @@
     "categoriesLabel": "ダウンロード分類",
     "softwareTitle": "おすすめソフトウェア",
     "softwareBody": "推奨順に並べ、バージョン、対応プラットフォーム、複数のダウンロード先を掲載。"
+  },
+  "specs": {
+    "title": "ハードウェア仕様",
+    "intro": "このボードのメーカー公開製品仕様です。アンロック結果ではなく、実測ゲインは別セクションに記載します。",
+    "colSpec": "項目",
+    "colValue": "値",
+    "notPublished": "未公開",
+    "source": "仕様の出典",
+    "sourceNote": "出典はベンダーまたは公開の仕様データベースです。欠測は「— / 未公開」と表示し、推定しません。",
+    "architecture": "アーキテクチャ",
+    "vram": "ビデオメモリ",
+    "vramType": "メモリ種別",
+    "cudaCores": "CUDA コア",
+    "smCount": "SM 数",
+    "tdpW": "ボード消費電力",
+    "recommendedPsuW": "推奨システム電源",
+    "bus": "バスインターフェース",
+    "memoryBusBits": "メモリバス",
+    "launchYear": "発売年",
+    "chip": "チップ",
+    "pciId": "PCI ID",
+    "length": "リファレンス基板の長さ"
+  },
+  "builds": {
+    "title": "PC 構成例",
+    "intro": "このサイトで扱うカードを中心に組み立てた構成です。各パーツを記載し、性能データが公開されているかを明示します。予測値は掲載しません。",
+    "colPart": "パーツ",
+    "colChoice": "選択",
+    "colNote": "メモ",
+    "cpu": "CPU",
+    "motherboard": "マザーボード",
+    "memory": "メモリ",
+    "gpu": "グラフィックカード",
+    "storage": "ストレージ",
+    "psu": "電源",
+    "cooler": "CPU クーラー",
+    "case": "ケース",
+    "performanceTitle": "性能の根拠",
+    "performanceNote": "当サイトは上流の証拠フォルダーにある同一カード・解锁前後の実測のみを公開します。以下の行で出典を明示しない限り、システム全体のベンチマークは未公開です。",
+    "noData": "この構成の公開済み実測はありません",
+    "seeGpu": "カード詳細と実測を見る",
+    "purpose": "用途",
+    "compareTitle": "この構成のカードを比較",
+    "purposes": {
+      "local-llm": "ローカル LLM 推論",
+      "tensor-work": "Tensor / GEMM 実験",
+      "multi-gpu": "マルチ GPU ワークステーション",
+      "budget": "コスパ重視構成",
+      "portable": "小型フォームファクター",
+      "legacy": "Turing / 旧プラットフォーム"
+    },
+    "metaKeywords": "PC構成|RTX 3090 ワークステーション|RTX 4090 構成|予算 LLM PC|GPU 部品表",
+    "priceTitle": "価格の目安",
+    "priceNote": "{asOf} 時点の公開小売価格による見積もりです。地域差が大きく、測定値ではありません。",
+    "compatibilityTitle": "互換性の注意",
+    "partsTitle": "パーツ",
+    "imageCaption": "模式図です。実物の写真でも性能グラフでもありません。",
+    "imageAltWorkstation": "暗い背景のデュアル GPU ワークステーション筐体の模式図",
+    "imageAltBudget": "暗い背景の小型予算デスクトップの模式図",
+    "imageAltLlm": "暗い背景のデュアル GPU 推論機の模式図",
+    "imageAltCooling": "暗い背景のワークステーション筐体の風路模式図",
+    "backToList": "すべての構成",
+    "noPublishedFigure": "公開された数値はない",
+    "perCardNote": "以下の数値は同一カードの測定であり、PC 全体のスコアではありません。",
+    "splitHarnessNote": "異なる harness の行は別の表に分けます。",
+    "unlockNoGame": "アンロックはゲームのフレームレートを上げません。この構成にフレームレートの公表値はありません。",
+    "tierLabel": "区分",
+    "sourceLabel": "出典",
+    "transcribed": "上流の表から転記",
+    "measured": "このプロジェクトのハードウェアで測定",
+    "colMode": "モード",
+    "colIters": "反復回数",
+    "colStock": "純正",
+    "colUnlocked": "アンロック後",
+    "colUnit": "単位",
+    "colRatio": "比率",
+    "tiers": {
+      "entry": "入門",
+      "mainstream": "主流",
+      "high": "ハイエンド",
+      "workstation": "ワークステーション"
+    },
+    "useCases": {
+      "llm": "ローカル LLM 推論",
+      "gaming": "ゲーム",
+      "rendering": "レンダリング",
+      "workstation": "ワークステーション",
+      "budget": "予算"
+    },
+    "items": {
+      "single-3090-llm": {
+        "title": "ローカル推論向けシングル RTX 3090",
+        "summary": "24 GB の Ampere カード 1 枚、主流の AM5 CPU、GPU の外にモデルを置くためのシステムメモリ。システム全体の測定値は公開していません。",
+        "c1": "GeForce RTX 3090 のリファレンスは長さ 313 mm で、通常 3 スロット厚です。ケースのクリアランスと隣のスロットとの隙間を確認してください。",
+        "c2": "ボード電力は 350 W です。このカードの公開されたシステム電源の推奨は 750 W で、一覧では CPU とドライブの余力として 850 W を使います。",
+        "c3": "PCIe 4.0 x16 が 1 本あれば足ります。このボードの同一カード測定はこのサイトにありません。"
+      },
+      "dual-4090-workstation": {
+        "title": "デュアル RTX 4090 ワークステーション",
+        "summary": "Threadripper 上の RTX 4090 を 2 枚。レーン、電力、気流に余裕を持たせます。測定はカードごとです。",
+        "c1": "RTX 4090 を 2 枚使うには物理 x16 スロットが 2 本必要です。コンシューマ向け基板の多くは両方使うと x8 になります。Threadripper はレーンをより多く残せます。",
+        "c2": "リファレンスは各 304 mm、3 スロット厚、450 W です。カードの間を空け、BIOS で above-4G decoding を有効にしてください。",
+        "c3": "RTX 4090 の同一カードの行はこのページで引用します。システム合計の数値は公開していません。"
+      },
+      "4070ti-super-llm": {
+        "title": "RTX 4070 Ti SUPER の軽量推論 PC",
+        "summary": "小さめのローカルモデル向けの 16 GB Ada カードです。公開済みの同一カードの行はベンチマーク表から引きます。",
+        "c1": "この 285 W のカードについて公開されているシステム電源の推奨は 700 W です。一覧では 750 W を使います。",
+        "c2": "パートナーカードは長さと厚さが違います。3 スロットのクーラーを買う前にケースを確認してください。",
+        "c3": "このボードの公開済みの行は下に、harness ごとの表に分けて示します。"
+      },
+      "2080ti-turing-entry": {
+        "title": "RTX 2080 Ti Turing 入門 PC",
+        "summary": "11 GB の Turing カードと前世代の AM4 基板です。Turing モジュールは Ampere/Ada モジュールとは別のプロジェクトです。",
+        "c1": "このカードは統合 Ampere/Ada モジュールではなく、別の Turing モジュールを使います。",
+        "c2": "リファレンスは長さ 267 mm、250 W です。公開されたシステム電源の推奨は 650 W です。",
+        "c3": "このカードの行は上流の表から転記したものです。この構成自体は測定を追加しません。"
+      },
+      "4090-threadripper-creator": {
+        "title": "RTX 4090 と Threadripper の制作機",
+        "summary": "レンダリングと制作向けに、多コア Threadripper と RTX 4090 を 1 枚。図は風路の模式図であり、ベンチマークではありません。",
+        "c1": "CPU と 450 W の GPU が同じケースに入ります。メッシュ前面を使い、ラジエーターが GPU の吸気を塞がないようにしてください。",
+        "c2": "リファレンスカードは長さ 304 mm です。ラジエーターとドライブケージがその長さを残すか確認してください。",
+        "c3": "これは制作ワークステーションの部品表です。フレームレートは公開していません。"
+      },
+      "3060-12gb-budget-llm": {
+        "title": "RTX 3060 12 GB の予算推論 PC",
+        "summary": "このサイトで最も安い 12 GB カードを、小型の AM4 基板に載せます。載せる理由はメモリ容量です。速度の数値は公開していません。",
+        "c1": "この 170 W のボードについて公開されているシステム電源の推奨は 550 W です。",
+        "c2": "このカードを載せる理由は 12 GB のビデオメモリです。パートナー品の長さは違うのでケースを確認してください。",
+        "c3": "このカードの同一カード測定は公開されておらず、ここでも推定しません。"
+      },
+      "dual-3090-vram": {
+        "title": "デュアル RTX 3090 のメモリ積み増し",
+        "summary": "24 GB カードを 2 枚使い、より大きいモデルをボード間で分割できます。2 枚合わせたスループットは公開していません。",
+        "c1": "3 スロットカードが 2 枚なら、2 本目のスロットが塞がれていない必要があります。この AM5 基板では両方使うと 2 本目は x8 です。これはリンク幅の説明であり、スコアではありません。",
+        "c2": "350 W のボード 2 枚と CPU には 1200 W の電源と、カード間の空冷用の隙間が必要です。",
+        "c3": "メモリ容量はカードごとに足します。合計スループットは公開していません。"
+      },
+      "gaming-no-unlock": {
+        "title": "アンロックに依存しない汎用ゲーム PC",
+        "summary": "RTX 3080 10 GB を中心にした主流のゲーム PC です。アンロックはゲームのフレームレートを上げず、このページも予測しません。",
+        "c1": "アンロックが変えるのはテンソルのレート制限です。ゲームのフレームレートは上がらず、このページもフレームレートを公開しません。",
+        "c2": "GeForce RTX 3080 のリファレンスは長さ 285 mm、320 W です。公開されたシステム電源の推奨は 750 W です。",
+        "c3": "このカードの同一カード測定は公開されていません。"
+      }
+    }
+  },
+  "tools": {
+    "title": "ツール",
+    "description": "サイトの検証済みデータに基づく対話型ツール。予測や推測はしません。",
+    "workspace": {
+      "unpublished": "未公開",
+      "empty": "一致するデータがありません",
+      "loading": "読み込み中",
+      "resultCount": "件数",
+      "selectCard": "GPU を選択",
+      "selectCards": "GPU を選択（最大4）",
+      "search": "検索",
+      "searchPlaceholder": "モデル・チップ・PCI ID",
+      "module": "モジュール",
+      "harness": "計測条件",
+      "all": "すべて",
+      "useCase": "用途",
+      "tier": "グレード",
+      "maxPrice": "上限価格（USD）",
+      "software": "ソフトウェア",
+      "kind": "入手元",
+      "psu": "電源 W",
+      "otherW": "他パーツ W",
+      "gpu": "GPU",
+      "apply": "URL に反映",
+      "reset": "リセット",
+      "copy": "コピー",
+      "copied": "コピー済み",
+      "download": ".txt を保存",
+      "estimateNote": "公開済み TDP による試算であり、実測値でも互換性の判定でもありません。",
+      "noPrediction": "公開済みデータのみ。FPS や向上率の予測はしません。",
+      "shareTitle": "構成を共有",
+      "shareHint": "GPU を選んで共有リンクを作成します。",
+      "exportTitle": "摘要を書き出す",
+      "exportHint": "GPU・構成・ソフトを選び、テキスト摘要を書き出します。",
+      "exportRun": "書き出す",
+      "colSpec": "仕様",
+      "colValue": "値",
+      "colCard": "GPU",
+      "colMode": "モード",
+      "colHarness": "条件",
+      "colStock": "既定",
+      "colUnlocked": "解除後",
+      "colGain": "向上率",
+      "colSource": "出典",
+      "colBuild": "構成",
+      "colParts": "パーツ",
+      "colLink": "リンク",
+      "headroom": "余裕",
+      "total": "合計消費電力",
+      "vram": "VRAM",
+      "tdp": "TDP"
+    },
+    "items": {
+      "pci-lookup": {
+        "label": "PCI 互換性ルックアップ",
+        "hint": "採用済み PCI ID を検索"
+      },
+      "module-guide": {
+        "label": "merged / Turing モジュール案内",
+        "hint": "モジュール別の GPU を検索"
+      },
+      "spec-compare": {
+        "label": "GPU 仕様比較",
+        "hint": "公開済み仕様を比較"
+      },
+      "bench-compare": {
+        "label": "同一条件の計測比較",
+        "hint": "同じ計測条件で比較"
+      },
+      "build-filter": {
+        "label": "PC 構成フィルター",
+        "hint": "8 つの構成例を絞り込む"
+      },
+      "build-compare": {
+        "label": "PC 構成部品比較",
+        "hint": "パーツ一覧を並べて比較"
+      },
+      "power-budget": {
+        "label": "電源余裕の試算",
+        "hint": "公開済み TDP のみで試算"
+      },
+      "download-source": {
+        "label": "ダウンロード元の選択",
+        "hint": "公式 / ミラー / GitHub / 代替"
+      },
+      "share-link": {
+        "label": "構成リンクの共有",
+        "hint": "共有用 URL を作成"
+      },
+      "export-summary": {
+        "label": "結果サマリーの書き出し",
+        "hint": "テキスト摘要を保存"
+      }
+    }
   }
 }

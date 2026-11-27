@@ -3,9 +3,11 @@ import { readFileSync } from "node:fs";
 import type { MetadataRoute } from "next";
 import { DEVICES } from "@/data/devices";
 import { BENCH_RUNS } from "@/data/benchmarks";
+import { BUILDS } from "@/data/builds";
 import { measuredGroups } from "@/data/modes";
 import { BEST_FOR, COMPARISONS, PCI_INTENTS } from "@/data/intents";
 import { SITE } from "@/lib/site";
+import { TOOL_IDS } from "@/lib/tools/definitions";
 import {
   messagesFor,
   newestFromManifest,
@@ -58,9 +60,24 @@ const LOCALES = ["en", "zh", "ja", "de", "fr", "es", "pt"] as const;
 // lastmod, not drag the whole sitemap forward.
 const DATA = ["src/data/devices.ts", "src/data/benchmarks.ts"];
 const INTENT_DATA = ["src/data/intents.ts", "src/data/families.ts"];
+const BUILD_DETAIL = [
+  "src/data/builds.ts",
+  "src/data/devices.ts",
+  "src/data/benchmarks.ts",
+  "src/data/specs.ts",
+  "src/app/[locale]/builds/[slug]/page.tsx",
+];
+const buildSource = BUILD_DETAIL;
 const coreSources: Record<string, string[]> = {
   "": [...DATA, "src/app/[locale]/page.tsx"],
-  "/gpus": [...DATA, "src/app/[locale]/gpus/page.tsx"],
+  "/gpus": [...DATA, "src/data/specs.ts", "src/app/[locale]/gpus/page.tsx"],
+  "/builds": [
+    "src/data/builds.ts",
+    "src/data/devices.ts",
+    "src/data/benchmarks.ts",
+    "src/app/[locale]/builds/page.tsx",
+  ],
+  ...Object.fromEntries(BUILDS.map((b) => [`/builds/${b.slug}`, BUILD_DETAIL])),
   // The two hubs name every long-tail child, so a crawler that lands here reaches the
   // ID and comparison sets without waiting for a sitemap pass.
   "/id": [...INTENT_DATA, ...DATA, "src/app/[locale]/id/page.tsx"],
@@ -84,8 +101,13 @@ const coreSources: Record<string, string[]> = {
   // The measurement method page is what an answer engine cites when it needs to know
   // whether a number is comparable. It changes with the harness, not with the data.
   "/how-we-measure": ["src/app/[locale]/how-we-measure/page.tsx"],
+  "/tools": [
+    "src/lib/tools/definitions.ts",
+    "src/lib/tools/calculators.ts",
+    "src/app/[locale]/tools/page.tsx",
+  ],
 };
-const cardSource = [...DATA, "src/app/[locale]/gpus/[slug]/page.tsx"];
+const cardSource = [...DATA, "src/data/specs.ts", "src/app/[locale]/gpus/[slug]/page.tsx"];
 const modeSource = [
   "src/data/modes.ts",
   ...DATA,
@@ -98,6 +120,12 @@ const compareSource = [
   "src/app/[locale]/compare/[pair]/page.tsx",
 ];
 const bestSource = [...INTENT_DATA, ...DATA, "src/app/[locale]/best/[useCase]/page.tsx"];
+const toolSource = [
+  "src/lib/tools/definitions.ts",
+  "src/lib/tools/calculators.ts",
+  "src/components/tools/ToolWorkspace.tsx",
+  "src/app/[locale]/tools/[tool]/page.tsx",
+];
 
 /**
  * Six shards instead of one file. The old single sitemap was ~900 URLs and grew with
@@ -105,7 +133,7 @@ const bestSource = [...INTENT_DATA, ...DATA, "src/app/[locale]/best/[useCase]/pa
  * `lastModified` per submission. Sharding by page type keeps each file small, and lets
  * the long-tail shards be re-fetched without re-reading the card list.
  */
-const SHARDS = ["core", "cards", "modes", "ids", "compare", "best"] as const;
+const SHARDS = ["core", "cards", "modes", "ids", "compare", "best", "builds", "tools"] as const;
 export type ShardId = (typeof SHARDS)[number];
 
 export async function generateSitemaps() {
@@ -128,6 +156,10 @@ function shardPaths(id: ShardId): string[] {
       return COMPARISONS.map((c) => `/compare/${c.slug}`);
     case "best":
       return BEST_FOR.map((b) => `/best/${b.slug}`);
+    case "builds":
+      return BUILDS.map((b) => `/builds/${b.slug}`);
+    case "tools":
+      return TOOL_IDS.map((id) => `/tools/${id}`);
   }
 }
 
@@ -148,6 +180,10 @@ function shardSource(id: ShardId, path: string): string[] {
       return compareSource;
     case "best":
       return bestSource;
+    case "builds":
+      return buildSource;
+    case "tools":
+      return toolSource;
   }
 }
 

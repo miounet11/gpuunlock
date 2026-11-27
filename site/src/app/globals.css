@@ -1056,6 +1056,32 @@ pre:hover .copy-btn,
   margin: 1rem 0;
 }
 
+/* Parts-list hub: each build is a self-contained card with a thumbnail. */
+.usecase-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.usecase-list > li {
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.usecase-list figure {
+  margin: 0.8rem 0 0;
+}
+
+.usecase-list img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
 .gpu-row {
   display: flex;
   align-items: center;

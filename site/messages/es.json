@@ -34,7 +34,9 @@
     "howWeMeasure": "Cómo medimos",
     "downloads": "Descargas de software de IA",
     "footerFriend_xntou": "Motor de IA multimodal para selección de franquicias, ubicación y cumplimiento",
-    "footerFriend_lawshen": "Leyes chinas, divulgación jurídica y directorio de tribunales y despachos con fuentes citadas"
+    "footerFriend_lawshen": "Leyes chinas, divulgación jurídica y directorio de tribunales y despachos con fuentes citadas",
+    "builds": "Equipos",
+    "tools": "Herramientas"
   },
   "home": {
     "title": "GPU Unlock — tarjetas NVIDIA compatibles, aceleraciones medidas y pasos de instalación",
@@ -78,7 +80,11 @@
     "chartPeak": "máximo",
     "faqExpand": "Expandir todo",
     "faqCollapse": "Contraer todo",
-    "chartTranscribed": "transcrito"
+    "chartTranscribed": "transcrito",
+    "pickTitle": "Elegir una tarjeta según el uso",
+    "pickLlm": "Inferencia LLM en FP16",
+    "pickFp8": "Inferencia FP8",
+    "pickInt8": "Inferencia INT8 e INT4"
   },
   "gpus": {
     "title": "Tarjetas NVIDIA compatibles",
@@ -125,7 +131,21 @@
       "emptyTitle": "Ninguna tarjeta coincide con ese filtro.",
       "emptyBody": " Prueba una búsqueda más corta o borra los filtros.",
       "clear": "Borrar filtros",
-      "noGain": "—"
+      "noGain": "—",
+      "filterVram": "Memoria de vídeo",
+      "filterArch": "Arquitectura",
+      "filterTdp": "Potencia de la tarjeta",
+      "vramAll": "Cualquier memoria",
+      "archAll": "Cualquier arquitectura",
+      "tdpAll": "Cualquier potencia",
+      "vramUnknown": "Memoria no publicada",
+      "tdpUnknown": "Potencia no publicada",
+      "tdpLe200": "200 W o menos",
+      "tdpMid": "201–300 W",
+      "tdpHigh": "301 W o más",
+      "colVram": "VRAM",
+      "colArch": "Arquitectura",
+      "colTdp": "TDP"
     },
     "statIds": "PCI IDs aceptados",
     "statDescribed": "tarjetas descritas",
@@ -479,5 +499,247 @@
     "categoriesLabel": "Categorías de descarga",
     "softwareTitle": "Software recomendado",
     "softwareBody": "Ordenado por prioridad de recomendación, con versión, plataformas y varias direcciones de descarga."
+  },
+  "specs": {
+    "title": "Especificaciones de hardware",
+    "intro": "Datos de producto publicados por el fabricante para esta tarjeta. No son resultados de desbloqueo; las ganancias medidas están en una sección aparte.",
+    "colSpec": "Especificación",
+    "colValue": "Valor",
+    "notPublished": "no publicado",
+    "source": "Fuente de las especificaciones",
+    "sourceNote": "Las fuentes apuntan al fabricante o a una base pública. Un valor ausente se muestra como «— / no publicado», nunca como una estimación.",
+    "architecture": "Arquitectura",
+    "vram": "Memoria de vídeo",
+    "vramType": "Tipo de memoria",
+    "cudaCores": "Núcleos CUDA",
+    "smCount": "SM",
+    "tdpW": "Potencia típica de la tarjeta",
+    "recommendedPsuW": "Fuente recomendada",
+    "bus": "Interfaz de bus",
+    "memoryBusBits": "Bus de memoria",
+    "launchYear": "Año de lanzamiento",
+    "chip": "Chip",
+    "pciId": "PCI ID",
+    "length": "Longitud de referencia"
+  },
+  "builds": {
+    "title": "Configuraciones de PC de ejemplo",
+    "intro": "Configuraciones ensambladas en torno a las tarjetas de este sitio. Cada una lista sus componentes e indica claramente si se ha publicado una cifra de rendimiento; aquí no se predicen valores.",
+    "colPart": "Componente",
+    "colChoice": "Elección",
+    "colNote": "Nota",
+    "cpu": "CPU",
+    "motherboard": "Placa base",
+    "memory": "Memoria",
+    "gpu": "Tarjeta gráfica",
+    "storage": "Almacenamiento",
+    "psu": "Fuente de alimentación",
+    "cooler": "Disipador CPU",
+    "case": "Caja",
+    "performanceTitle": "Evidencia de rendimiento",
+    "performanceNote": "Este sitio solo publica mediciones de la misma tarjeta antes y después del desbloqueo procedentes de las carpetas de evidencia upstream. Un sistema completo no tiene aquí ningún benchmark publicado salvo que una fila inferior lo cite.",
+    "noData": "No hay medición publicada para esta configuración",
+    "seeGpu": "Detalles de la tarjeta y mediciones",
+    "purpose": "Uso",
+    "compareTitle": "Comparar las tarjetas de esta configuración",
+    "purposes": {
+      "local-llm": "Inferencia LLM local",
+      "tensor-work": "Experimentos Tensor / GEMM",
+      "multi-gpu": "Estación de trabajo multi-GPU",
+      "budget": "Configuración económica",
+      "portable": "Formato compacto",
+      "legacy": "Turing / plataforma antigua"
+    },
+    "metaKeywords": "configuración de PC|estación RTX 3090|equipo RTX 4090|PC LLM económico|lista de componentes GPU",
+    "priceTitle": "Rango de precio",
+    "priceNote": "Estimación según precios públicos de {asOf}. La variación regional es grande. No es una medición.",
+    "compatibilityTitle": "Compatibilidad",
+    "partsTitle": "Componentes",
+    "imageCaption": "Solo un diagrama. No es una foto del producto ni un gráfico de rendimiento.",
+    "imageAltWorkstation": "Diagrama de una torre de trabajo con dos GPU sobre fondo oscuro",
+    "imageAltBudget": "Diagrama de un equipo compacto y económico sobre fondo oscuro",
+    "imageAltLlm": "Diagrama de un equipo de inferencia con dos GPU sobre fondo oscuro",
+    "imageAltCooling": "Diagrama del flujo de aire en una torre de trabajo sobre fondo oscuro",
+    "backToList": "Todos los equipos",
+    "noPublishedFigure": "Sin cifra publicada",
+    "perCardNote": "Las cifras de abajo son mediciones de la misma tarjeta, no una puntuación del PC completo.",
+    "splitHarnessNote": "Las filas de distintos harness van en tablas separadas.",
+    "unlockNoGame": "El unlock no sube la tasa de fotogramas en juegos. Este equipo no publica ninguna cifra de fotogramas.",
+    "tierLabel": "Nivel",
+    "sourceLabel": "Fuente",
+    "transcribed": "transcrito de la tabla original",
+    "measured": "medido en el hardware de este proyecto",
+    "colMode": "Modo",
+    "colIters": "Iteraciones",
+    "colStock": "Original",
+    "colUnlocked": "Desbloqueado",
+    "colUnit": "Unidad",
+    "colRatio": "Relación",
+    "tiers": {
+      "entry": "Entrada",
+      "mainstream": "Gama media",
+      "high": "Alta",
+      "workstation": "Estación de trabajo"
+    },
+    "useCases": {
+      "llm": "Inferencia LLM local",
+      "gaming": "Juego",
+      "rendering": "Render",
+      "workstation": "Estación de trabajo",
+      "budget": "Presupuesto"
+    },
+    "items": {
+      "single-3090-llm": {
+        "title": "Una RTX 3090 para inferencia local",
+        "summary": "Una tarjeta Ampere de 24 GB, una CPU AM5 habitual y memoria de sistema suficiente para un modelo junto a la GPU. No hay una medición de todo el equipo.",
+        "c1": "La placa de referencia GeForce RTX 3090 mide 313 mm y suele ocupar tres ranuras. Compruebe el espacio de la caja y el hueco hasta la ranura siguiente.",
+        "c2": "La potencia de la placa es de 350 W. La recomendación de sistema publicada para esta tarjeta es de 750 W; la lista usa 850 W para dejar margen a la CPU y a los discos.",
+        "c3": "Basta una ranura PCIe 4.0 x16. Este sitio no tiene una medición de la misma tarjeta para esta placa."
+      },
+      "dual-4090-workstation": {
+        "title": "Estación de trabajo con dos RTX 4090",
+        "summary": "Dos RTX 4090 en una plataforma Threadripper, con margen de líneas, alimentación y aire. Las mediciones siguen siendo por tarjeta.",
+        "c1": "Dos RTX 4090 necesitan dos ranuras x16 físicas. Muchas placas de consumo bajan a x8 cuando ambas están ocupadas; Threadripper conserva más líneas.",
+        "c2": "Cada placa de referencia mide 304 mm, ocupa tres ranuras y son 450 W. Deje un hueco entre las tarjetas y active above-4G decoding en la BIOS.",
+        "c3": "Las filas de la misma RTX 4090 se citan en esta página. No hay una cifra del sistema completo."
+      },
+      "4070ti-super-llm": {
+        "title": "PC de inferencia ligera con RTX 4070 Ti SUPER",
+        "summary": "Una tarjeta Ada de 16 GB para modelos locales más pequeños. Las filas publicadas de la misma tarjeta salen de las tablas de medición.",
+        "c1": "La recomendación de sistema publicada para esta tarjeta de 285 W es de 700 W. La lista usa 750 W.",
+        "c2": "Las tarjetas de socios cambian de largo y de grosor. Revise la caja antes de un disipador de tres ranuras.",
+        "c3": "Las filas publicadas de esta placa aparecen abajo, en una tabla por cada harness."
+      },
+      "2080ti-turing-entry": {
+        "title": "PC de entrada Turing con RTX 2080 Ti",
+        "summary": "Una tarjeta Turing de 11 GB en una placa AM4 de la generación anterior. El módulo Turing es un proyecto distinto del módulo Ampere/Ada.",
+        "c1": "Esta tarjeta usa el módulo Turing separado, no el módulo Ampere/Ada unificado.",
+        "c2": "La placa de referencia mide 267 mm y 250 W. La recomendación de sistema publicada es de 650 W.",
+        "c3": "Las filas de esta tarjeta están transcritas de la tabla original. Esta configuración no añade una medición propia."
+      },
+      "4090-threadripper-creator": {
+        "title": "PC de creación con RTX 4090 y Threadripper",
+        "summary": "Una RTX 4090 junto a un Threadripper de muchos núcleos, para render y creación. La imagen es un diagrama de aire, no un benchmark.",
+        "c1": "La CPU y una GPU de 450 W comparten la caja. Use un frontal de malla y no deje que el radiador tape la entrada de la GPU.",
+        "c2": "La tarjeta de referencia mide 304 mm. Confirme que el radiador y las bahías dejan ese largo.",
+        "c3": "Esto es una lista de piezas para una estación de creación. No se publica una tasa de fotogramas."
+      },
+      "3060-12gb-budget-llm": {
+        "title": "PC de inferencia económico con RTX 3060 12 GB",
+        "summary": "La tarjeta de 12 GB más barata de este sitio, en una placa AM4 pequeña. Está por la capacidad de memoria. No hay una cifra de velocidad publicada.",
+        "c1": "La recomendación de sistema publicada para esta placa de 170 W es de 550 W.",
+        "c2": "Los 12 GB de memoria de vídeo son el motivo de esta tarjeta. El largo de los socios varía: revise la caja.",
+        "c3": "No hay una medición publicada de la misma tarjeta, y aquí no se estima ninguna."
+      },
+      "dual-3090-vram": {
+        "title": "Dos RTX 3090 para sumar memoria",
+        "summary": "Dos tarjetas de 24 GB para repartir un modelo más grande. No se publica el rendimiento del par.",
+        "c1": "Dos tarjetas de tres ranuras necesitan una segunda ranura libre. En esta placa AM5, la segunda ranura funciona a x8 cuando ambas están ocupadas. Eso describe el ancho del enlace, no una puntuación.",
+        "c2": "Dos placas de 350 W más la CPU piden una fuente de 1200 W y un hueco de aire entre las tarjetas.",
+        "c3": "La memoria se suma por tarjeta. No hay una cifra de rendimiento combinado."
+      },
+      "gaming-no-unlock": {
+        "title": "PC de juego general, sin depender del unlock",
+        "summary": "Un PC de juego de gama media en torno a una RTX 3080 de 10 GB. El unlock no sube los fotogramas, y esta página no predice ninguno.",
+        "c1": "El unlock cambia los límites de tasa tensorial. No sube los fotogramas en juegos, y esta página no publica esa cifra.",
+        "c2": "La placa de referencia GeForce RTX 3080 mide 285 mm y 320 W. La recomendación de sistema publicada es de 750 W.",
+        "c3": "No hay una medición publicada de la misma tarjeta."
+      }
+    }
+  },
+  "tools": {
+    "title": "Herramientas",
+    "description": "Herramientas interactivas basadas en los mismos datos verificados. Sin predicciones.",
+    "workspace": {
+      "unpublished": "no publicado",
+      "empty": "No hay datos coincidentes",
+      "loading": "Cargando",
+      "resultCount": "Resultados",
+      "selectCard": "Elegir tarjeta",
+      "selectCards": "Elegir tarjetas (máx. 4)",
+      "search": "Buscar",
+      "searchPlaceholder": "Modelo, chip o ID PCI",
+      "module": "Módulo",
+      "harness": "Método",
+      "all": "Todos",
+      "useCase": "Uso",
+      "tier": "Nivel",
+      "maxPrice": "Precio máx. (USD)",
+      "software": "Software",
+      "kind": "Tipo de fuente",
+      "psu": "Fuente W",
+      "otherW": "Otros componentes W",
+      "gpu": "GPU",
+      "apply": "Aplicar a URL",
+      "reset": "Restablecer",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "download": "Descargar .txt",
+      "estimateNote": "Cálculo con TDP publicados; no es una medición ni un juicio de compatibilidad.",
+      "noPrediction": "Solo datos publicados. Sin predicciones de FPS ni de ganancia.",
+      "shareTitle": "Compartir configuración",
+      "shareHint": "Selecciona tarjetas para crear un enlace compartible.",
+      "exportTitle": "Exportar resumen",
+      "exportHint": "Selecciona tarjetas, configuraciones y software para exportar texto.",
+      "exportRun": "Exportar",
+      "colSpec": "Especificación",
+      "colValue": "Valor",
+      "colCard": "Tarjeta",
+      "colMode": "Modo",
+      "colHarness": "Método",
+      "colStock": "Stock",
+      "colUnlocked": "Desbloqueado",
+      "colGain": "Ganancia",
+      "colSource": "Fuente",
+      "colBuild": "Config",
+      "colParts": "Componentes",
+      "colLink": "Enlace",
+      "headroom": "Margen",
+      "total": "Consumo total",
+      "vram": "VRAM",
+      "tdp": "TDP"
+    },
+    "items": {
+      "pci-lookup": {
+        "label": "Consulta de compatibilidad PCI",
+        "hint": "Buscar IDs PCI aceptados"
+      },
+      "module-guide": {
+        "label": "Guía de módulos merged / Turing",
+        "hint": "Buscar tarjetas por módulo"
+      },
+      "spec-compare": {
+        "label": "Comparador de especificaciones GPU",
+        "hint": "Comparar especificaciones publicadas"
+      },
+      "bench-compare": {
+        "label": "Comparación de medidas con el mismo método",
+        "hint": "Comparar medidas del mismo método"
+      },
+      "build-filter": {
+        "label": "Filtro de configuraciones PC",
+        "hint": "Filtrar ocho configuraciones"
+      },
+      "build-compare": {
+        "label": "Comparación de componentes PC",
+        "hint": "Comparar listas de componentes"
+      },
+      "power-budget": {
+        "label": "Estimación de margen de fuente",
+        "hint": "Solo cálculo con TDP publicados"
+      },
+      "download-source": {
+        "label": "Selección de fuente de descarga",
+        "hint": "Oficial / espejo / GitHub / alternativo"
+      },
+      "share-link": {
+        "label": "Compartir enlace de configuración",
+        "hint": "Crear enlace compartible"
+      },
+      "export-summary": {
+        "label": "Exportar resumen",
+        "hint": "Descargar resumen de texto"
+      }
+    }
   }
 }

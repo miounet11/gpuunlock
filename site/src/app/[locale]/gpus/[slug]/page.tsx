@@ -6,6 +6,7 @@ import { BENCH_RUNS, splitByHarness } from "@/data/benchmarks";
 import { MODE_GROUPS, groupForRow } from "@/data/modes";
 import { familyCoverage, familyOf, referenceCardFor } from "@/data/families";
 import { comparisonsFor, pciIdsOnChip, pciSlug } from "@/data/intents";
+import { SPEC_BY_SLUG } from "@/data/specs";
 import { breadcrumbLd, jsonLdGraph, nodeId, pageLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { SITE, installUrl } from "@/lib/site";
@@ -58,6 +59,7 @@ export default async function DevicePage({
   const tStatus = await getTranslations("gpus");
   const tGeoId = await getTranslations("geo.id");
   const tGeoCmp = await getTranslations("geo.compare");
+  const tSpecs = await getTranslations("specs");
   const run = BENCH_RUNS.find((r) => r.cardSlug === d.slug);
   const url = `${SITE}/${locale}/gpus/${d.slug}`;
 
@@ -175,9 +177,7 @@ export default async function DevicePage({
         <span className={`badge ${d.status}`}>{tStatus(`status.${d.status}`)}</span>
       </p>
 
-      {/* Only fields this repository can stand behind. Board spec sheets (SM count, TDP,
-          VRAM) are deliberately absent: they would have to come from memory or an
-          uncited external database, and a wrong number there reads as fact. */}
+      {/* Module status only. Cited vendor specifications are the next section. */}
       <h2>{t("factsTitle")}</h2>
       <table className="facts">
         <tbody>
@@ -228,6 +228,58 @@ export default async function DevicePage({
           )}
         </tbody>
       </table>
+
+      {(() => {
+        const spec = SPEC_BY_SLUG.get(d.slug);
+        if (!spec) return null;
+        const missing = `— / ${tSpecs("notPublished")}`;
+        const value = (n: number | null, unit = "") => (n === null ? missing : `${n}${unit}`);
+        const text = (s: string | null) => s ?? missing;
+        const rows: [string, string][] = [
+          [tSpecs("chip"), spec.chip],
+          [tSpecs("pciId"), d.pciId],
+          [tSpecs("architecture"), spec.architecture],
+          [tSpecs("vram"), value(spec.vramGB, " GB")],
+          [tSpecs("vramType"), text(spec.vramType)],
+          [tSpecs("cudaCores"), value(spec.cudaCores)],
+          [tSpecs("smCount"), value(spec.smCount)],
+          [tSpecs("tdpW"), value(spec.tdpW, " W")],
+          [tSpecs("recommendedPsuW"), value(spec.recommendedPsuW, " W")],
+          [tSpecs("bus"), text(spec.bus)],
+          [tSpecs("memoryBusBits"), value(spec.memoryBusBits, "-bit")],
+          [tSpecs("length"), value(spec.lengthMm, " mm")],
+          [tSpecs("launchYear"), value(spec.launchYear)],
+        ];
+        return (
+          <section className="section">
+            <h2>{tSpecs("title")}</h2>
+            <p>{tSpecs("intro")}</p>
+            <div className="table-wrap">
+              <table className="facts">
+                <thead>
+                  <tr>
+                    <th scope="col">{tSpecs("colSpec")}</th>
+                    <th scope="col">{tSpecs("colValue")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map(([label, val]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      <td>{val}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {spec.notes ? <p className="meta">{spec.notes}</p> : null}
+            <p className="meta">
+              {tSpecs("source")}: <a href={spec.source}>{spec.source}</a>
+            </p>
+            <p className="meta">{tSpecs("sourceNote")}</p>
+          </section>
+        );
+      })()}
 
       <h2>{t("statusTitle")}</h2>
       <p>{d.notes}</p>
