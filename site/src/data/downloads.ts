@@ -19,6 +19,21 @@ export type DownloadLink = {
   platform?: string;
 };
 
+/** Same-origin preview. `src` is a site path, never an object-storage URL. */
+export type DownloadMedia = {
+  slot: string;
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+};
+
+export type DownloadChangelog = {
+  version: string;
+  publishedAt: string;
+  notes: string;
+};
+
 export type Software = {
   id: string;
   name: string;
@@ -29,6 +44,10 @@ export type Software = {
   version: string;
   platforms: string[];
   links: DownloadLink[];
+  /** Optional 3–4 image strip. Older rows omit it. */
+  media?: DownloadMedia[];
+  /** Optional version badges. Older rows omit it. */
+  changelog?: DownloadChangelog[];
 };
 
 export const DOWNLOADS = [

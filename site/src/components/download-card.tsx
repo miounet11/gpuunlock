@@ -1,3 +1,4 @@
+import { DownloadEntryExtras } from "@/app/downloads/entry-extras";
 import type { Software } from "@/data/downloads";
 
 /** One software: name, recommendation flag, version/platforms, all addresses. */
@@ -29,6 +30,7 @@ export function DownloadCard({ software }: { software: Software }) {
           </li>
         ))}
       </ul>
+      <DownloadEntryExtras software={software} />
     </article>
   );
 }
