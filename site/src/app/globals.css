@@ -1824,3 +1824,109 @@ pre:hover .copy-btn,
     grid-template-columns: 1fr;
   }
 }
+
+/* Sponsor / Clavue partner placements */
+.clavue-partner { margin-top: var(--section-gap); }
+.clavue-partner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+.clavue-partner-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.clavue-partner-card { display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+.clavue-partner-card h2 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+.clavue-partner-vpn {
+  background: linear-gradient(180deg, rgba(106, 169, 232, 0.22), var(--surface) 70%);
+  border-color: rgba(106, 169, 232, 0.45);
+}
+.clavue-partner-img {
+  background: linear-gradient(180deg, rgba(87, 214, 141, 0.24), var(--surface) 70%);
+  border-color: var(--accent-dim);
+}
+.clavue-partner-label {
+  align-self: flex-start;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: var(--info-soft);
+  color: var(--info);
+}
+.clavue-partner-label-alt { background: var(--accent-soft); color: var(--accent); }
+.clavue-partner-note { margin-top: 0.9rem; color: var(--muted); }
+.clavue-partner-note a { color: var(--accent); }
+
+/* Clavue imux / clavuebot recommendation cards */
+.clavue-recommend {
+  margin-top: var(--section-gap-lg);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(87, 214, 141, 0.2), transparent 45%),
+    var(--surface);
+  padding: clamp(1.2rem, 2.2vw, 1.7rem);
+}
+.clavue-recommend-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+.clavue-recommend-head h2 { margin: 0; font-size: clamp(1.2rem, 2.8vw, 1.6rem); letter-spacing: -0.02em; }
+.clavue-recommend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+.clavue-recommend-card { position: relative; overflow: hidden; }
+.clavue-recommend-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), rgba(87, 214, 141, 0));
+}
+
+@media (max-width: 760px) {
+  .clavue-partner-grid { grid-template-columns: 1fr; }
+}
+
+/* Baidu 4-image lightweight WebP quad */
+.media-quad-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.media-quad-fig {
+  margin: 0;
+  border: 1px solid var(--border, #263244);
+  border-radius: 12px;
+  padding: 0.6rem;
+  background: var(--surface, rgba(15, 23, 42, 0.35));
+}
+.media-quad-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.media-quad-fig figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .media-quad-grid {
+    grid-template-columns: 1fr;
+  }
+}

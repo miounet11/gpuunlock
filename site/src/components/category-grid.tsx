@@ -17,9 +17,11 @@ export function CategoryGrid({ label = "分类" }: { label?: string }) {
           <img
             className="download-category-image"
             src={category.image}
-            alt=""
+            alt={`${category.title} — ${category.scope}`}
             width={1200}
             height={630}
+            loading="lazy"
+            decoding="async"
           />
           <div className="download-category-body">
             <span className="badge measured">{category.scope}</span>

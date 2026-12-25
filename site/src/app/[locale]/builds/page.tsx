@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { BUILDS } from "@/data/builds";
 import { getDevice } from "@/data/devices";
 import { breadcrumbLd, itemListLd, jsonLdGraph, pageLd } from "@/lib/jsonld";
+import { MediaQuad, mediaQuadUrls } from "@/components/media-quad";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -15,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: t("title"),
     description: t("intro"),
     keywords: t("metaKeywords").split("|").map((s) => s.trim()),
+    images: mediaQuadUrls("builds"),
   });
 }
 
@@ -23,10 +25,10 @@ function money(n: number): string {
 }
 
 const IMAGE_ALT: Record<string, string> = {
-  "/images/builds/build-workstation.webp": "imageAltWorkstation",
-  "/images/builds/build-budget.webp": "imageAltBudget",
-  "/images/builds/build-llm-rig.webp": "imageAltLlm",
-  "/images/builds/build-cooling.webp": "imageAltCooling",
+  "/images/clavue/clavue-imux.webp": "imageAltWorkstation",
+  "/images/clavue/clavue-budget.webp": "imageAltBudget",
+  "/images/clavue/clavue-imux-secondary.webp": "imageAltLlm",
+  "/images/clavue/clavue-cooling.webp": "imageAltCooling",
 };
 
 export default async function BuildsIndex({ params }: { params: Promise<{ locale: string }> }) {
@@ -34,6 +36,7 @@ export default async function BuildsIndex({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const t = await getTranslations("builds");
   const url = `${SITE}/${locale}/builds`;
+  const quadImages = mediaQuadUrls("builds");
 
   return (
     <div className="container page">
@@ -42,10 +45,13 @@ export default async function BuildsIndex({ params }: { params: Promise<{ locale
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             jsonLdGraph([
-              pageLd(locale, "/builds", t("title"), {
-                description: t("intro"),
-                type: "CollectionPage",
-              }),
+              {
+                ...pageLd(locale, "/builds", t("title"), {
+                  description: t("intro"),
+                  type: "CollectionPage",
+                }),
+                image: quadImages,
+              },
               breadcrumbLd(locale, [
                 { name: "GPU Unlock", path: "" },
                 { name: t("title"), path: "/builds" },
@@ -73,6 +79,8 @@ export default async function BuildsIndex({ params }: { params: Promise<{ locale
         <h1>{t("title")}</h1>
         <p className="page-intro">{t("intro")}</p>
       </header>
+
+      <MediaQuad topic="builds" locale={locale} />
 
       <ul className="usecase-list">
         {BUILDS.map((b) => {
