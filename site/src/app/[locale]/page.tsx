@@ -5,8 +5,6 @@ import { BENCH_RUNS } from "@/data/benchmarks";
 import { isTranscribed } from "@/data/intents";
 import { GainChart } from "@/components/gain-chart";
 import { CategoryGrid } from "@/components/category-grid";
-import { ClavueRecommend } from "@/components/clavue-recommend";
-import { PartnerPromo } from "@/components/partner-promo";
 import { Header } from "@/components/header";
 import { MediaQuad, mediaQuadUrls } from "@/components/media-quad";
 import { jsonLdGraph, organizationLd, pageLd, websiteLd } from "@/lib/jsonld";
@@ -242,12 +240,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </li>
       </ul>
       </section>
-
-      {/* Sponsor admission: Clavue imux / clavuebot 推荐 + Algorithm/ZippDesk 外援激活 */}
-      <PartnerPromo />
-
-      {/* 独立推荐卡片：Clavue imux / clavuebot */}
-      <ClavueRecommend />
 
       {/* Fleet-wide download hub: the shared category and the recommended trio
           are visible from the home page of every locale. */}

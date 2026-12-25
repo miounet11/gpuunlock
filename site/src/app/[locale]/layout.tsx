@@ -91,6 +91,9 @@ export default async function LocaleLayout({
                 <Link href="/benchmarks" className="nav-link">
                   {nav.benchmarks ?? "Benchmarks"}
                 </Link>
+                <Link href="/ai-games" className="nav-link">
+                  {locale === "zh" ? "AI游戏" : "AI Games"}
+                </Link>
                 {/* Windows is a separate EFI implementation, not a fourth Linux module,
                     so it gets its own entry rather than a row in the card list. */}
                 <Link href="/windows" className="nav-link">
@@ -136,6 +139,9 @@ export default async function LocaleLayout({
                   <ul>
                     <li>
                       <Link href="/downloads">{nav.downloads ?? "AI software downloads"}</Link>
+                    </li>
+                    <li>
+                      <Link href="/ai-games">{locale === "zh" ? "AI 小游戏算力指南" : "AI Games GPU Guide"}</Link>
                     </li>
                     <li>
                       <Link href="/gpus">{nav.gpus ?? "Cards"}</Link>

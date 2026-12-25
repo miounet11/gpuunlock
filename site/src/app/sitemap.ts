@@ -92,6 +92,10 @@ const coreSources: Record<string, string[]> = {
     "src/data/downloads.ts",
     "src/app/[locale]/downloads/page.tsx",
   ],
+  "/ai-games": [
+    "src/data/ai-games.ts",
+    "src/app/[locale]/ai-games/page.tsx",
+  ],
   // The sizing page is driven by the JSON mirror, not by the device registry. Listing it
   // here is what puts its seven locale URLs in the core shard so crawlers can find it.
   "/model-fit": [
